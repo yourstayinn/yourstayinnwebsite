@@ -5,9 +5,10 @@ import logoOnLight from '../assets/brand/logo-on-light.png';
 
 interface Props {
   variant: 'on-dark' | 'on-light';
+  size?: 'header' | 'footer';
 }
 
-const { variant } = Astro.props;
+const { variant, size = 'footer' } = Astro.props;
 const src = variant === 'on-dark' ? logoOnDark : logoOnLight;
 const widths = [240, 360, 480];
 
@@ -23,7 +24,7 @@ const webp = await sources('webp');
 const png = await getImage({ src, width: 480, format: 'png' });
 ---
 
-<span class="logo-frame">
+<span class:list={['logo-frame', size === 'header' && 'is-header']}>
   <picture>
     <source type="image/avif" srcset={avif} sizes="220px" />
     <source type="image/webp" srcset={webp} sizes="220px" />

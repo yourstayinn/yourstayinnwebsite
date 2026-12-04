@@ -2,7 +2,7 @@
 import BaseLayout from '../layouts/BaseLayout.astro';
 import Photo from '../components/Photo.astro';
 import Comparison from '../components/Comparison.astro';
-import { site, includedServices, steps, areas, telHref } from '../lib/site';
+import { site, includedServices, steps, telHref } from '../lib/site';
 import { faqNode } from '../lib/seo';
 import { getCollection } from 'astro:content';
 import livingRoom from '../assets/placeholders/living-room.jpg';
@@ -21,18 +21,18 @@ const faqLd = faqNode(
 ---
 
 <BaseLayout
-  title="Short-let management near Milton Keynes | YourStayInn"
-  description="Fully managed Airbnb and serviced accommodation for landlords in Milton Keynes, Bedford and Northampton. Request a free revenue forecast."
+  title="Airbnb management for landlords | YourStayInn"
+  description="Fully managed short-let and Airbnb management for landlords in the UK. Request a free revenue forecast."
   extraLd={[faqLd]}
 >
   <section class="wrap hero">
     <div class="hero-copy">
       <p class="eyebrow">For landlords</p>
-      <h1>Airbnb and serviced accommodation management in Milton Keynes, Bedford and Northampton.</h1>
+      <h1>Airbnb and serviced accommodation management, fully looked after.</h1>
       <p class="lede">Fully managed, end to end, from listing to linen. You simply receive your income each month.</p>
       <div class="cluster">
-        <a class="btn" href="/free-revenue-forecast/">{site.ctaForecastLong}</a>
-        <a class="btn btn-ghost" href="/how-it-works/">How it works</a>
+        <a class="btn" href="#start-forecast">Get My Free Revenue Forecast</a>
+        <a class="btn btn-ghost" href="#how-it-works">How it works</a>
       </div>
       <ul class="proof">
         <li>
@@ -62,11 +62,26 @@ const faqLd = faqNode(
     />
   </section>
 
+  <section class="section section-compact" aria-labelledby="platforms-heading">
+    <div class="wrap">
+      <h2 id="platforms-heading">Where guests already look</h2>
+      <p class="lede">A managed home can be offered on the booking sites guests already use.</p>
+      <ul class="platform-strip">
+        <li>Airbnb</li>
+        <li>Booking.com</li>
+        <li>Vrbo</li>
+        <li>Expedia</li>
+        <li>SilverDoor</li>
+      </ul>
+      <p class="platform-note">Examples of reach. The channels for your property are agreed with you. This is not a partnership or a live listing.</p>
+    </div>
+  </section>
+
   <section class="section section-stone">
     <div class="wrap-narrow">
       <h2>Why landlords are switching</h2>
       <p>Costs of owning a rental have risen, and the rules for private tenancies in England are changing. Many landlords are looking again at how a property is let. Short-term and serviced stays work differently from a standard tenancy. They are not right for every home, and this is not legal advice.</p>
-      <p>If you want the day-to-day handled locally, within about 45 minutes of Milton Keynes, start with a forecast. We will tell you honestly if your property is not a fit. Read the <a href="/guides/short-let-rules-england/">short-let rules guide</a> for the current public position.</p>
+      <p>YourStayInn is based around Bedford and Milton Keynes and works with landlords across the UK. If you want the day-to-day handled, start with a forecast. We will tell you honestly if your property is not a fit. Read the <a href="/guides/short-let-rules-england/">short-let rules guide</a> for the current public position.</p>
     </div>
   </section>
 
@@ -76,7 +91,7 @@ const faqLd = faqNode(
       <p class="lede">A standard tenancy means one rent and one household. Professionally managed short-term letting works in a different way. Here is what changes when YourStayInn looks after your property.</p>
       <Comparison />
       <p class="footnote">Short-term letting isn't right for every property. Your free revenue forecast will show whether it suits yours, and we'll tell you honestly if it doesn't.</p>
-      <a class="btn" href="/free-revenue-forecast/">{site.ctaForecastLong}</a>
+      <a class="btn" href="#start-forecast">Get My Free Revenue Forecast</a>
     </div>
   </section>
 
@@ -110,7 +125,7 @@ const faqLd = faqNode(
     </div>
   </section>
 
-  <section class="section section-stone">
+  <section class="section section-stone" id="how-it-works">
     <div class="wrap">
       <h2>How it works</h2>
       <ol class="steps">
@@ -124,64 +139,14 @@ const faqLd = faqNode(
           </li>
         ))}
       </ol>
-      <p><a href="/how-it-works/">See the full journey</a></p>
-    </div>
-  </section>
-
-  <section class="section">
-    <div class="wrap">
-      <h2>Areas we cover</h2>
-      <p class="lede">Three towns at launch. If you are within about 45 minutes of Milton Keynes, tell us the postcode.</p>
-      <div class="area-grid">
-        {areas.map((area) => (
-          <a class="area-card" href={`/locations/${area.slug}/`}>
-            <p class="kicker">{area.county}</p>
-            <h3>{area.town}</h3>
-            <p>{area.summary}</p>
-            <span>View {area.town}</span>
-          </a>
-        ))}
-      </div>
-      <p>Within about 45 minutes of Milton Keynes? <a href="/free-revenue-forecast/">Send your postcode with a forecast request</a>.</p>
-    </div>
-  </section>
-
-  <section class="section section-stone">
-    <div class="wrap fees-teaser">
-      <div>
-        <h2>One management fee, agreed in writing before you sign.</h2>
-        <p>The written agreement sets the fee and what it covers. You see that before you sign.</p>
-        {site.showFees && <p>The management fee is {site.managementFee}. {site.feeVatNote}</p>}
-        <a class="btn" href="/management-fees/">How fees work</a>
-      </div>
-      <div class="card">
-        <h3>Before you sign</h3>
-        <p>What the service includes, whether the fee is calculated on gross or net booking revenue, and how VAT is treated.</p>
-      </div>
-    </div>
-  </section>
-
-  <section class="section">
-    <div class="wrap founder">
-      <div class="monogram" aria-hidden="true">TW</div>
-      <div>
-        <h2>A local company, with a named founder.</h2>
-        <p>{site.founderName} is the founder of {site.legalName}. {site.entityStatement}</p>
-        {(site.companyNumber || site.registeredOffice) && (
-          <p>
-            {site.companyNumber ? `Company number ${site.companyNumber}.` : ''}
-            {site.registeredOffice ? ` ${site.registeredOffice}.` : ''}
-          </p>
-        )}
-        <a href="/about/">About YourStayInn</a>
-      </div>
+      <a class="btn" href="#start-forecast">Get My Free Revenue Forecast</a>
     </div>
   </section>
 
   <section class="section section-navy">
     <div class="wrap">
       <p class="eyebrow">For guests</p>
-      <h2>Staying in Milton Keynes, Bedford or Northampton for work?</h2>
+      <h2>Staying for work?</h2>
       <p class="lede">Contractors, corporate stays, relocation and leisure. Tell us the dates and the town and we will come back to you.</p>
       <a class="btn btn-white" href="/stay/">Book Your Stay</a>
     </div>
@@ -203,33 +168,18 @@ const faqLd = faqNode(
   </section>
 
   <section class="section section-stone" id="start-forecast">
-    <div class="wrap split">
+    <div class="wrap forecast-start">
       <div>
-        <h2>Start your free revenue forecast</h2>
-        <p>Share a few details here. You will add the rest on the next page. Nothing is sent until you submit the full form.</p>
+        <h2>Where is the property?</h2>
+        <p>A postcode or town is enough to start. You add the rest on the next page. There is no instant figure, and no obligation.</p>
         <p>Or call <a href={telHref()}>{site.phoneDisplay}</a>.</p>
       </div>
-      <form class="form-card" action="/free-revenue-forecast/" method="get">
-        <div class="fields">
-          <label class="field"><span>Name</span><input name="name" required autocomplete="name" /></label>
-          <label class="field"><span>Email</span><input name="email" type="email" required autocomplete="email" /></label>
-          <label class="field"><span>Phone</span><input name="phone" type="tel" required autocomplete="tel" /></label>
-          <label class="field"><span>Postcode</span><input name="postcode" required autocomplete="postal-code" /></label>
-          <label class="field">
-            <span>Bedrooms</span>
-            <select name="bedrooms" required>
-              <option value="">Choose one</option>
-              <option>Studio</option>
-              <option>1</option>
-              <option>2</option>
-              <option>3</option>
-              <option>4</option>
-              <option>5</option>
-              <option>6+</option>
-            </select>
-          </label>
-          <button class="btn" type="submit">Continue to the full form</button>
-        </div>
+      <form action="/free-revenue-forecast/" method="get">
+        <label class="field">
+          <span>Postcode or town</span>
+          <input name="postcode" required autocomplete="postal-code" />
+        </label>
+        <button class="btn" type="submit">Get My Free Revenue Forecast</button>
       </form>
     </div>
   </section>

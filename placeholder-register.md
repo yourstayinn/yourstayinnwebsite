@@ -12,13 +12,14 @@ Items still needed before launch. Supplied items are marked supplied.
 | P06 | Trust | A real, dated case study | Tharusha | Not on the site. |
 | P07 | Stats | Occupancy and direct-booking share, from YourStayInn’s own records | Tharusha | Hidden. `showStats` is false. Values in settings are empty. |
 | P08 | Fees | Fee percentage, VAT treatment, onboarding cost, minimum term | Tharusha | Hidden. `showFees` is false. The settings file holds `managementFee` for a later switch. It is not rendered. |
-| P09 | Services | The actual list behind “20+ platforms” | Tharusha | The phrase is used as the approved service description. The platform names are not listed. Confirm before launch. |
+| P09 | Services | The actual list behind “20+ platforms” | Tharusha | Homepage shows Airbnb, Booking.com, Vrbo, Expedia and SilverDoor as text wordmarks only, pending approval. Not partnerships and not confirmed live listings. Official logo files were not used. |
 | P10 | Location pages | Local photographs for Milton Keynes, Bedford and Northampton | Tharusha | Not used. Town pages are text so a stock skyline is not presented as the town. |
 | P11 | How it works and forecast | Go-live timeframe and forecast turnaround | Tharusha | Not stated as a number of days. Public copy says the date is agreed after the forecast. |
 | P12 | Book Your Stay | Photographs of real guest-ready properties | Tharusha | Stock placeholders. Apartment: Unsplash `1502672260266-1c1ef2d93688`. Bedroom: Unsplash `1522771739844-6a9f6d5f14af`. Both [Unsplash Licence](https://unsplash.com/license). Not YourStayInn properties. |
 | P13 | Footer | Social profile URLs | Tharusha | None supplied. No icons shown. |
 | P14 | Privacy | ICO registration number and a solicitor’s review of the legal pages | Tharusha | Needed. The public pages do not say they are drafts. |
 | P15 | Guest care | Confirm whether guest communication is staffed out of hours | Tharusha | Copy says guests are contacted during the stay. It does not promise a staffed 24-hour desk. |
+| P16 | Homepage platform strip | Confirm which booking platforms may be named, and supply approved logo files if wordmarks should be replaced | Tharusha | Text wordmarks only: Airbnb, Booking.com, Vrbo, Expedia, SilverDoor. Official logos were not copied, because brand rules generally forbid using them to imply a partnership. |
 
 ## Photographs
 

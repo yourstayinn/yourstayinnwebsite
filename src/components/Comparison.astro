@@ -28,29 +28,20 @@ const rows = [
 ];
 ---
 
-<div class="compare">
-  <div class="compare-head">
-    <div></div>
-    <div>Traditional buy-to-let</div>
-    <div class="is-ours">Managed by YourStayInn</div>
-  </div>
+<div class="diff-list">
   {rows.map((row) => (
-    <div class="compare-row">
+    <article class="diff">
       <h3>{row.label}</h3>
-      <div class="cell">
-        <p class="cell-label">Traditional buy-to-let</p>
-        <div class="cell-body">
-          <svg width="20" height="20" viewBox="0 0 20 20" aria-hidden="true"><circle cx="10" cy="10" r="7" fill="none" stroke="#5c6b80" stroke-width="1.5" /></svg>
+      <div class="diff-pair">
+        <div>
+          <p class="diff-kicker">Traditional buy-to-let</p>
           <p>{row.traditional}</p>
         </div>
-      </div>
-      <div class="cell is-ours">
-        <p class="cell-label">Managed by YourStayInn</p>
-        <div class="cell-body">
-          <svg width="20" height="20" viewBox="0 0 20 20" aria-hidden="true"><path d="M4 10.5 8 14.5 16 6" fill="none" stroke="#C8AD7F" stroke-width="1.8" /></svg>
+        <div class="diff-ours">
+          <p class="diff-kicker">Managed by YourStayInn</p>
           <p>{row.managed}</p>
         </div>
       </div>
-    </div>
+    </article>
   ))}
 </div>

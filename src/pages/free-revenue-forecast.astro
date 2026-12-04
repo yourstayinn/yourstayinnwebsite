@@ -18,7 +18,7 @@ const values = {
 
 <BaseLayout
   title="Free revenue forecast for landlords | YourStayInn"
-  description="Request a free revenue forecast for a property near Milton Keynes, Bedford or Northampton. No instant calculator and no obligation."
+  description="Request a free revenue forecast for your property. No instant calculator and no obligation."
   crumbs={crumbs}
 >
   <PageHero
@@ -29,8 +29,25 @@ const values = {
   <div class="section">
     <div class="wrap">
       <div class="form-card">
+        <p class="carried" data-carried hidden></p>
         <ForecastForm values={values} />
       </div>
+      <script>
+        const params = new URLSearchParams(window.location.search);
+        const postcode = params.get('postcode')?.trim() ?? '';
+        if (postcode) {
+          const input = document.querySelector('input[name="postcode"]');
+          if (input instanceof HTMLInputElement) {
+            input.value = postcode;
+            input.setAttribute('value', postcode);
+          }
+          const note = document.querySelector('[data-carried]');
+          if (note) {
+            note.textContent = `Property location: ${postcode}`;
+            if (note instanceof HTMLElement) note.hidden = false;
+          }
+        }
+      </script>
       <p class="footnote">We prepare the forecast and send it to you. There is no instant figure.</p>
     </div>
   </div>
