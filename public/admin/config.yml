@@ -1,0 +1,112 @@
+local_backend: true
+publish_mode: editorial_workflow
+
+backend:
+  name: github
+  repo: yourstayinn/yourstayinnwebsite
+  branch: main
+  base_url: https://REPLACE_WITH_NETLIFY_SITE_ORIGIN
+  auth_endpoint: api/decap-auth
+  site_domain: yourstayinn.com
+
+media_folder: src/assets/uploads
+public_folder: /src/assets/uploads
+
+collections:
+  - name: settings
+    label: Site settings
+    files:
+      - label: General
+        name: general
+        file: src/content/settings/site.json
+        format: json
+        fields:
+          - { label: Business name, name: businessName, widget: string }
+          - { label: Legal name, name: legalName, widget: string }
+          - { label: Site URL, name: siteUrl, widget: string }
+          - { label: Entity statement, name: entityStatement, widget: text }
+          - { label: Phone display, name: phoneDisplay, widget: string }
+          - { label: Phone tel link, name: phoneTel, widget: string }
+          - { label: Phone raw, name: phoneRaw, widget: string }
+          - { label: Email, name: email, widget: string }
+          - { label: WhatsApp E.164, name: whatsappE164, widget: string }
+          - { label: WhatsApp display, name: whatsappDisplay, widget: string }
+          - { label: WhatsApp prefilled message, name: whatsappMessage, widget: string }
+          - { label: CTA short, name: ctaForecast, widget: string }
+          - { label: CTA long, name: ctaForecastLong, widget: string }
+          - { label: Show fee figure, name: showFees, widget: boolean, hint: "Keep false until the fee and VAT treatment are confirmed." }
+          - { label: Management fee, name: managementFee, widget: string, hint: "Stored for later. Not shown while Show fee figure is off." }
+          - { label: Fee VAT note, name: feeVatNote, widget: string }
+          - { label: Show stats, name: showStats, widget: boolean }
+          - label: Stats
+            name: stats
+            widget: object
+            fields:
+              - { label: Direct booking share, name: directBookingShare, widget: string }
+              - { label: Occupancy, name: occupancy, widget: string }
+          - { label: Show testimonials, name: showTestimonials, widget: boolean }
+          - { label: Company number, name: companyNumber, widget: string }
+          - { label: Registered office, name: registeredOffice, widget: string }
+          - { label: VAT number, name: vatNumber, widget: string }
+          - { label: ICO number, name: icoNumber, widget: string }
+          - { label: Founder name, name: founderName, widget: string }
+          - { label: Service areas, name: serviceAreas, widget: list }
+          - { label: Owner login URL, name: ownerLoginUrl, widget: string }
+          - { label: Opening hours, name: openingHours, widget: string }
+  - name: guides
+    label: Guides
+    folder: src/content/guides
+    create: true
+    slug: "{{slug}}"
+    extension: md
+    format: frontmatter
+    identifier_field: title
+    fields:
+      - { label: Title, name: title, widget: string }
+      - { label: SEO title, name: seoTitle, widget: string, hint: "60 characters or fewer" }
+      - { label: Meta description, name: description, widget: text, hint: "155 characters or fewer" }
+      - { label: Published, name: pubDate, widget: datetime, date_format: "YYYY-MM-DD", time_format: false }
+      - { label: Updated, name: updatedDate, widget: datetime, date_format: "YYYY-MM-DD", time_format: false }
+      - { label: Category, name: category, widget: select, options: [fees, rules, setup, income] }
+      - { label: Author, name: author, widget: string, default: "YourStayInn" }
+      - { label: Body, name: body, widget: markdown }
+  - name: locations
+    label: Locations
+    folder: src/content/locations
+    create: true
+    extension: md
+    format: frontmatter
+    identifier_field: town
+    fields:
+      - { label: Town, name: town, widget: string }
+      - { label: County, name: county, widget: string }
+      - { label: SEO title, name: seoTitle, widget: string }
+      - { label: Meta description, name: description, widget: text }
+      - { label: Intro, name: intro, widget: text }
+      - { label: Order, name: order, widget: number }
+      - { label: Body, name: body, widget: markdown }
+  - name: faqs
+    label: FAQs
+    folder: src/content/faqs
+    create: true
+    extension: md
+    format: frontmatter
+    identifier_field: question
+    fields:
+      - { label: Question, name: question, widget: string }
+      - { label: Audience, name: audience, widget: select, options: [landlord, guest] }
+      - { label: Order, name: order, widget: number }
+      - { label: Answer, name: body, widget: markdown }
+  - name: legal
+    label: Legal pages
+    folder: src/content/legal
+    create: false
+    extension: md
+    format: frontmatter
+    identifier_field: title
+    fields:
+      - { label: Title, name: title, widget: string }
+      - { label: SEO title, name: seoTitle, widget: string }
+      - { label: Meta description, name: description, widget: text }
+      - { label: Updated, name: updatedDate, widget: datetime, date_format: "YYYY-MM-DD", time_format: false }
+      - { label: Body, name: body, widget: markdown }

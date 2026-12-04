@@ -1,0 +1,40 @@
+---
+import { getCollection, render } from 'astro:content';
+import PageShell from '../../components/PageShell.astro';
+import { articleNode } from '../../lib/seo';
+
+export async function getStaticPaths() {
+  const guides = await getCollection('guides');
+  return guides.map((entry) => ({
+    params: { slug: entry.id },
+    props: { entry },
+  }));
+}
+
+const { entry } = Astro.props;
+const { Content } = await render(entry);
+const crumbs = [
+  { name: 'Home', href: '/' },
+  { name: 'Guides', href: '/guides/' },
+  { name: entry.data.title, href: `/guides/${entry.id}/` },
+];
+const published = entry.data.pubDate.toISOString();
+const modified = entry.data.updatedDate.toISOString();
+---
+
+<PageShell
+  title={entry.data.title}
+  seoTitle={entry.data.seoTitle}
+  description={entry.data.description}
+  lede={`By ${entry.data.author}. Updated ${entry.data.updatedDate.toLocaleDateString('en-GB', { day: 'numeric', month: 'long', year: 'numeric' })}.`}
+  crumbs={crumbs}
+  extraLd={[articleNode({
+    title: entry.data.title,
+    description: entry.data.description,
+    pathname: `/guides/${entry.id}/`,
+    published,
+    modified,
+  })]}
+>
+  <Content />
+</PageShell>

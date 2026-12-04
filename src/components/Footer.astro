@@ -1,0 +1,62 @@
+---
+import Logo from './Logo.astro';
+import { site, telHref, mailHref, whatsappHref } from '../lib/site';
+---
+
+<footer class="site-footer">
+  <div class="wrap footer-grid">
+    <div>
+      <a class="logo-link" href="/" aria-label="YourStayInn, home">
+        <Logo variant="on-dark" />
+      </a>
+      <p>Full service short-let & Airbnb management in the UK</p>
+      <p>
+        <a href={telHref()}>{site.phoneDisplay}</a><br />
+        <a href={mailHref()}>{site.email}</a><br />
+        <a href={whatsappHref()} rel="noopener">WhatsApp {site.whatsappDisplay}</a>
+      </p>
+    </div>
+    <div>
+      <h2>Landlords</h2>
+      <ul>
+        <li><a href="/airbnb-management/">Airbnb management</a></li>
+        <li><a href="/serviced-accommodation-management/">Serviced accommodation</a></li>
+        <li><a href="/direct-bookings/">Direct bookings</a></li>
+        <li><a href="/how-it-works/">How it works</a></li>
+        <li><a href="/management-fees/">Management fees</a></li>
+        <li><a href="/free-revenue-forecast/">Free revenue forecast</a></li>
+      </ul>
+    </div>
+    <div>
+      <h2>Areas and guides</h2>
+      <ul>
+        <li><a href="/locations/">Areas we cover</a></li>
+        <li><a href="/locations/milton-keynes/">Milton Keynes</a></li>
+        <li><a href="/locations/bedford/">Bedford</a></li>
+        <li><a href="/locations/northampton/">Northampton</a></li>
+        <li><a href="/guides/">Landlord guides</a></li>
+        <li><a href="/faqs/">FAQs</a></li>
+      </ul>
+    </div>
+    <div>
+      <h2>Guests and legal</h2>
+      <ul>
+        <li><a href="/stay/">Book Your Stay</a></li>
+        <li><a href="/contact/">Contact</a></li>
+        <li><a href="/about/">About</a></li>
+        <li><a href="/privacy-policy/">Privacy</a></li>
+        <li><a href="/cookie-policy/">Cookies</a></li>
+        <li><a href="/terms/">Terms</a></li>
+        <li><a href="/complaints/">Complaints</a></li>
+        <li><a href="/accessibility/">Accessibility</a></li>
+      </ul>
+    </div>
+  </div>
+  <div class="wrap footer-base">
+    <p>
+      © {new Date().getFullYear()} {site.legalName}.
+      {site.companyNumber ? ` Company number ${site.companyNumber}.` : ''}
+      {site.registeredOffice ? ` ${site.registeredOffice}.` : ''}
+    </p>
+  </div>
+</footer>

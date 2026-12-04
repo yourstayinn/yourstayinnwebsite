@@ -1,0 +1,43 @@
+---
+import Honeypot from './Honeypot.astro';
+---
+
+<form name="guest-enquiry" method="POST" action="/thank-you/stay/" data-netlify="true" netlify-honeypot="bot-field">
+  <input type="hidden" name="form-name" value="guest-enquiry" />
+  <input type="hidden" name="subject" value="New guest enquiry (%{submissionId})" />
+  <Honeypot />
+  <div class="fields two">
+    <label class="field"><span>Name</span><input name="name" required autocomplete="name" /></label>
+    <label class="field"><span>Email</span><input name="email" type="email" required autocomplete="email" /></label>
+    <label class="field"><span>Phone</span><input name="phone" type="tel" required autocomplete="tel" /></label>
+    <label class="field">
+      <span>Town</span>
+      <select name="town" required>
+        <option value="">Choose one</option>
+        <option>Milton Keynes</option>
+        <option>Bedford</option>
+        <option>Northampton</option>
+        <option>Somewhere else nearby</option>
+      </select>
+    </label>
+    <label class="field"><span>Dates</span><input name="dates" required placeholder="For example, 12 to 20 March" /></label>
+    <label class="field"><span>Number of guests</span><input name="guests" type="number" min="1" max="20" required /></label>
+    <label class="field">
+      <span>Type of stay</span>
+      <select name="purpose" required>
+        <option value="">Choose one</option>
+        <option>Contractor</option>
+        <option>Corporate</option>
+        <option>Relocation</option>
+        <option>Leisure</option>
+        <option>Other</option>
+      </select>
+    </label>
+  </div>
+  <label class="field"><span>Message</span><textarea name="message" required></textarea></label>
+  <label class="choice consent">
+    <input type="checkbox" name="consent" value="yes" required />
+    <span>I agree to YourStayInn contacting me about this stay. This is an enquiry, not a confirmed booking. See our <a href="/privacy-policy/">privacy policy</a>.</span>
+  </label>
+  <div class="form-nav"><button class="btn" type="submit">Send stay enquiry</button></div>
+</form>

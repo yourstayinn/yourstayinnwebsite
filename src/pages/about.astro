@@ -1,0 +1,43 @@
+---
+import PageShell from '../components/PageShell.astro';
+import Logo from '../components/Logo.astro';
+import { site } from '../lib/site';
+const crumbs = [
+  { name: 'Home', href: '/' },
+  { name: 'About', href: '/about/' },
+];
+---
+
+<PageShell
+  title="About YourStayInn"
+  seoTitle="About YourStayInn Ltd | YourStayInn"
+  description="YourStayInn Ltd manages short lets and serviced accommodation for landlords near Milton Keynes, Bedford and Northampton."
+  lede={site.entityStatement}
+  crumbs={crumbs}
+>
+  <Logo variant="on-light" />
+  <h2>Who runs it</h2>
+  <div class="founder">
+    <div class="monogram" aria-hidden="true">TW</div>
+    <div>
+      <p>{site.founderName} is the founder of {site.legalName}.</p>
+    </div>
+  </div>
+  <h2>How we want to work</h2>
+  <ul>
+    <li>Local enough to know Milton Keynes, Bedford and Northampton, not a national call centre.</li>
+    <li>Honest about a property that should stay on a long let.</li>
+    <li>End to end, so you are not coordinating cleans and guests yourself.</li>
+    <li>Direct bookings as well as the booking platforms.</li>
+  </ul>
+  {(site.companyNumber || site.registeredOffice || site.vatNumber) && (
+    <>
+      <h2>Company details</h2>
+      <p>
+        {site.companyNumber ? `Company number ${site.companyNumber}. ` : ''}
+        {site.registeredOffice ? `Registered office: ${site.registeredOffice}. ` : ''}
+        {site.vatNumber ? `VAT number ${site.vatNumber}.` : ''}
+      </p>
+    </>
+  )}
+</PageShell>

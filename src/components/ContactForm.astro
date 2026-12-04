@@ -1,0 +1,29 @@
+---
+import Honeypot from './Honeypot.astro';
+---
+
+<form name="landlord-enquiry" method="POST" action="/thank-you/enquiry/" data-netlify="true" netlify-honeypot="bot-field">
+  <input type="hidden" name="form-name" value="landlord-enquiry" />
+  <input type="hidden" name="subject" value="New landlord enquiry (%{submissionId})" />
+  <Honeypot />
+  <div class="fields two">
+    <label class="field"><span>Name</span><input name="name" required autocomplete="name" /></label>
+    <label class="field"><span>Email</span><input name="email" type="email" required autocomplete="email" /></label>
+    <label class="field"><span>Phone</span><input name="phone" type="tel" required autocomplete="tel" /></label>
+    <label class="field">
+      <span>Reason</span>
+      <select name="reason" required>
+        <option value="">Choose one</option>
+        <option>New management enquiry</option>
+        <option>I already work with YourStayInn</option>
+        <option>Something else</option>
+      </select>
+    </label>
+  </div>
+  <label class="field"><span>Message</span><textarea name="message" required></textarea></label>
+  <label class="choice consent">
+    <input type="checkbox" name="consent" value="yes" required />
+    <span>I agree to YourStayInn contacting me about this enquiry. See our <a href="/privacy-policy/">privacy policy</a>.</span>
+  </label>
+  <div class="form-nav"><button class="btn" type="submit">Send enquiry</button></div>
+</form>

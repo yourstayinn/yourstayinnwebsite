@@ -1,0 +1,21 @@
+---
+import PageShell from '../components/PageShell.astro';
+
+const crumbs = [
+  { name: 'Home', href: '/' },
+  { name: 'Services', href: '/services/' },
+];
+---
+
+<PageShell
+  title="Services"
+  seoTitle="Services | YourStayInn"
+  description="Airbnb management and serviced accommodation management from YourStayInn."
+  lede="Two management services."
+  crumbs={crumbs}
+>
+  <ul class="link-list">
+    <li><a href="/airbnb-management/">Airbnb management for landlords</a></li>
+    <li><a href="/serviced-accommodation-management/">Serviced accommodation management</a></li>
+  </ul>
+</PageShell>

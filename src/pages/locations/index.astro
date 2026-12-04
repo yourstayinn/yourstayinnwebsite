@@ -1,0 +1,31 @@
+---
+import PageShell from '../../components/PageShell.astro';
+import { getCollection } from 'astro:content';
+
+const locations = (await getCollection('locations')).sort((a, b) => a.data.order - b.data.order);
+const crumbs = [
+  { name: 'Home', href: '/' },
+  { name: 'Areas', href: '/locations/' },
+];
+---
+
+<PageShell
+  title="Areas we cover"
+  seoTitle="Areas we cover around Milton Keynes | YourStayInn"
+  description="Short-let management in Milton Keynes, Bedford and Northampton. If you are within about 45 minutes of Milton Keynes, ask us."
+  lede="Milton Keynes, Bedford and Northampton. If you are within about 45 minutes of Milton Keynes, send us the postcode."
+  crumbs={crumbs}
+>
+  <div class="area-grid">
+    {locations.map((location) => (
+      <a class="area-card" href={`/locations/${location.id}/`}>
+        <p class="kicker">{location.data.county}</p>
+        <h3>{location.data.town}</h3>
+        <p>{location.data.intro}</p>
+        <span>Airbnb management in {location.data.town}</span>
+      </a>
+    ))}
+  </div>
+  <h2>Within about 45 minutes of Milton Keynes?</h2>
+  <p>Send the postcode with a <a href="/free-revenue-forecast/">forecast request</a>. We will tell you if we can look after the property properly. Distance on its own is not a yes.</p>
+</PageShell>

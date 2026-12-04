@@ -1,0 +1,54 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import PageHero from '../components/PageHero.astro';
+import ForecastForm from '../components/ForecastForm.astro';
+
+const crumbs = [
+  { name: 'Home', href: '/' },
+  { name: 'Free revenue forecast', href: '/free-revenue-forecast/' },
+];
+const values = {
+  name: Astro.url.searchParams.get('name') ?? '',
+  email: Astro.url.searchParams.get('email') ?? '',
+  phone: Astro.url.searchParams.get('phone') ?? '',
+  postcode: Astro.url.searchParams.get('postcode') ?? '',
+  bedrooms: Astro.url.searchParams.get('bedrooms') ?? '',
+};
+---
+
+<BaseLayout
+  title="Free revenue forecast for landlords | YourStayInn"
+  description="Request a free revenue forecast for your property. No instant calculator and no obligation."
+  crumbs={crumbs}
+>
+  <PageHero
+    title="Free revenue forecast"
+    lede="Tell us about the property. We prepare the forecast and send it to you. There is no instant figure, and no obligation to go ahead."
+    crumbs={crumbs}
+  />
+  <div class="section">
+    <div class="wrap">
+      <div class="form-card">
+        <p class="carried" data-carried hidden></p>
+        <ForecastForm values={values} />
+      </div>
+      <script>
+        const params = new URLSearchParams(window.location.search);
+        const postcode = params.get('postcode')?.trim() ?? '';
+        if (postcode) {
+          const input = document.querySelector('input[name="postcode"]');
+          if (input instanceof HTMLInputElement) {
+            input.value = postcode;
+            input.setAttribute('value', postcode);
+          }
+          const note = document.querySelector('[data-carried]');
+          if (note) {
+            note.textContent = `Property location: ${postcode}`;
+            if (note instanceof HTMLElement) note.hidden = false;
+          }
+        }
+      </script>
+      <p class="footnote">We prepare the forecast and send it to you. There is no instant figure.</p>
+    </div>
+  </div>
+</BaseLayout>

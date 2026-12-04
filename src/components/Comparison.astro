@@ -1,0 +1,47 @@
+---
+const rows = [
+  {
+    label: 'How income is set',
+    traditional: 'Rent agreed at the start and usually reviewed once a year',
+    managed: 'Nightly rates reviewed regularly to reflect local demand, events and the time of year',
+  },
+  {
+    label: 'Who stays',
+    traditional: 'One household on a tenancy agreement',
+    managed: 'Vetted contractors, corporate guests, relocating professionals and leisure travellers',
+  },
+  {
+    label: 'Between occupants',
+    traditional: 'No rent while the property sits empty',
+    managed: 'Marketed across 20+ booking platforms and our own direct bookings to help fill the calendar',
+  },
+  {
+    label: 'Seeing your property',
+    traditional: 'Inspections can be months apart',
+    managed: 'Professionally cleaned and checked after every stay',
+  },
+  {
+    label: 'Your time',
+    traditional: 'You or your agent deal with repairs, arrears and tenancy paperwork',
+    managed: 'We run everything day to day. You receive one clear monthly statement and payout',
+  },
+];
+---
+
+<div class="diff-list">
+  {rows.map((row) => (
+    <article class="diff">
+      <h3>{row.label}</h3>
+      <div class="diff-pair">
+        <div class="diff-traditional">
+          <p class="diff-kicker">Traditional buy-to-let</p>
+          <p>{row.traditional}</p>
+        </div>
+        <div class="diff-ours">
+          <p class="diff-kicker">Managed by YourStayInn</p>
+          <p>{row.managed}</p>
+        </div>
+      </div>
+    </article>
+  ))}
+</div>

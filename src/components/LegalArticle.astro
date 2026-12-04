@@ -1,0 +1,28 @@
+---
+import { getEntry, render } from 'astro:content';
+import PageShell from './PageShell.astro';
+
+interface Props {
+  id: string;
+}
+const { id } = Astro.props;
+const entry = await getEntry('legal', id);
+if (!entry) throw new Error(`Missing legal entry: ${id}`);
+const { Content } = await render(entry);
+const crumbs = [
+  { name: 'Home', href: '/' },
+  { name: entry.data.title, href: `/${id}/` },
+];
+---
+
+<PageShell
+  title={entry.data.title}
+  seoTitle={entry.data.seoTitle}
+  description={entry.data.description}
+  lede={entry.data.description}
+  crumbs={crumbs}
+  showCta={false}
+>
+  <p>Last updated {entry.data.updatedDate.toLocaleDateString('en-GB', { day: 'numeric', month: 'long', year: 'numeric' })}.</p>
+  <Content />
+</PageShell>
