@@ -1,0 +1,29 @@
+---
+import { getEntry, render } from 'astro:content';
+import PageShell from './PageShell.astro';
+
+interface Props {
+  id: string;
+}
+const { id } = Astro.props;
+const entry = await getEntry('legal', id);
+if (!entry) throw new Error(`Missing legal entry: ${id}`);
+const { Content } = await render(entry);
+const crumbs = [
+  { name: 'Home', href: '/' },
+  { name: entry.data.title, href: `/${id}/` },
+];
+---
+
+<PageShell
+  title={entry.data.title}
+  seoTitle={entry.data.seoTitle}
+  description={entry.data.description}
+  lede="Draft for review before launch. Company number, registered office and ICO registration are still to be confirmed."
+  crumbs={crumbs}
+  showCta={false}
+>
+  <p class="note">This page is a working draft, not a final legal document. Please have it reviewed before the site goes live.</p>
+  <p>Last updated {entry.data.updatedDate.toLocaleDateString('en-GB', { day: 'numeric', month: 'long', year: 'numeric' })}.</p>
+  <Content />
+</PageShell>

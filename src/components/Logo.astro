@@ -1,0 +1,38 @@
+---
+import { getImage } from 'astro:assets';
+import logoOnDark from '../assets/brand/logo-on-dark.png';
+import logoOnLight from '../assets/brand/logo-on-light.png';
+
+interface Props {
+  variant: 'on-dark' | 'on-light';
+}
+
+const { variant } = Astro.props;
+const src = variant === 'on-dark' ? logoOnDark : logoOnLight;
+const widths = [240, 360, 480];
+
+async function sources(format: 'avif' | 'webp' | 'png') {
+  const images = await Promise.all(
+    widths.map((width) => getImage({ src, width, format, quality: 90 })),
+  );
+  return images.map((image) => `${image.src} ${image.attributes.width}w`).join(', ');
+}
+
+const avif = await sources('avif');
+const webp = await sources('webp');
+const png = await getImage({ src, width: 480, format: 'png' });
+---
+
+<span class="logo-frame">
+  <picture>
+    <source type="image/avif" srcset={avif} sizes="220px" />
+    <source type="image/webp" srcset={webp} sizes="220px" />
+    <img
+      src={png.src}
+      alt="YourStayInn"
+      width="2000"
+      height="2000"
+      decoding="async"
+    />
+  </picture>
+</span>

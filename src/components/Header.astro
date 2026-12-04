@@ -1,0 +1,119 @@
+---
+import Logo from './Logo.astro';
+import { site, telHref } from '../lib/site';
+
+const path = Astro.url.pathname;
+const current = (href: string) => (href === '/' ? path === '/' : path === href || path.startsWith(href));
+
+const services = [
+  { href: '/airbnb-management/', label: 'Airbnb management' },
+  { href: '/serviced-accommodation-management/', label: 'Serviced accommodation' },
+  { href: '/direct-bookings/', label: 'Direct bookings' },
+];
+const locations = [
+  { href: '/locations/', label: 'All areas' },
+  { href: '/locations/milton-keynes/', label: 'Milton Keynes' },
+  { href: '/locations/bedford/', label: 'Bedford' },
+  { href: '/locations/northampton/', label: 'Northampton' },
+];
+---
+
+<header class="site-header on-navy">
+  <a class="skip" href="#main">Skip to content</a>
+  <div class="header-bar">
+    <a class="logo-link" href="/" aria-label="YourStayInn, home">
+      <Logo variant="on-dark" />
+    </a>
+    <nav class="desktop-nav" aria-label="Primary">
+      <details class="nav-drop">
+        <summary>Services</summary>
+        <div class="nav-panel">
+          {services.map((item) => (
+            <a href={item.href} aria-current={current(item.href) ? 'page' : undefined}>{item.label}</a>
+          ))}
+        </div>
+      </details>
+      <a href="/how-it-works/" aria-current={current('/how-it-works/') ? 'page' : undefined}>How it works</a>
+      <a href="/management-fees/" aria-current={current('/management-fees/') ? 'page' : undefined}>Fees</a>
+      <details class="nav-drop">
+        <summary>Locations</summary>
+        <div class="nav-panel">
+          {locations.map((item) => (
+            <a href={item.href} aria-current={current(item.href) ? 'page' : undefined}>{item.label}</a>
+          ))}
+        </div>
+      </details>
+      <a href="/guides/" aria-current={current('/guides/') ? 'page' : undefined}>Guides</a>
+      <a href="/about/" aria-current={current('/about/') ? 'page' : undefined}>About</a>
+    </nav>
+    <div class="header-tools">
+      <a class="tool-link" href="/stay/">Book Your Stay</a>
+      <a class="header-phone" href={telHref()}>{site.phoneDisplay}</a>
+      <a class="btn btn-white header-cta" href="/free-revenue-forecast/">
+        <span class="header-cta-short">Free forecast</span>
+        <span class="header-cta-full">{site.ctaForecast}</span>
+      </a>
+      <button class="menu-btn" type="button" aria-expanded="false" aria-controls="mobile-nav" data-menu>
+        Menu
+      </button>
+    </div>
+  </div>
+  <nav id="mobile-nav" class="mobile-nav" data-menu-panel hidden aria-label="Mobile">
+    <a href="/airbnb-management/">Airbnb management</a>
+    <a class="sub" href="/serviced-accommodation-management/">Serviced accommodation</a>
+    <a class="sub" href="/direct-bookings/">Direct bookings</a>
+    <a href="/how-it-works/">How it works</a>
+    <a href="/management-fees/">Fees</a>
+    <a href="/locations/">Locations</a>
+    <a class="sub" href="/locations/milton-keynes/">Milton Keynes</a>
+    <a class="sub" href="/locations/bedford/">Bedford</a>
+    <a class="sub" href="/locations/northampton/">Northampton</a>
+    <a href="/guides/">Guides</a>
+    <a href="/about/">About</a>
+    <a href="/faqs/">FAQs</a>
+    <a href="/contact/">Contact</a>
+    <a href="/stay/">Book Your Stay</a>
+    <a href={telHref()}>Call {site.phoneDisplay}</a>
+  </nav>
+</header>
+
+<style>
+  .header-cta-full { display: none; }
+  @media (min-width: 72rem) {
+    .header-cta-short { display: none; }
+    .header-cta-full { display: inline; }
+  }
+</style>
+
+<script>
+  const button = document.querySelector('[data-menu]');
+  const panel = document.querySelector('[data-menu-panel]');
+  if (button instanceof HTMLButtonElement && panel instanceof HTMLElement) {
+    const close = () => {
+      panel.hidden = true;
+      button.setAttribute('aria-expanded', 'false');
+    };
+    button.addEventListener('click', () => {
+      const open = button.getAttribute('aria-expanded') === 'true';
+      panel.hidden = open;
+      button.setAttribute('aria-expanded', open ? 'false' : 'true');
+      if (!open) {
+        const first = panel.querySelector('a');
+        if (first instanceof HTMLElement) first.focus();
+      }
+    });
+    panel.querySelectorAll('a').forEach((link) => link.addEventListener('click', close));
+    document.addEventListener('keydown', (event) => {
+      if (event.key === 'Escape') close();
+    });
+  }
+
+  document.querySelectorAll('details.nav-drop').forEach((details) => {
+    details.addEventListener('toggle', () => {
+      if (!(details instanceof HTMLDetailsElement) || !details.open) return;
+      document.querySelectorAll('details.nav-drop').forEach((other) => {
+        if (other !== details && other instanceof HTMLDetailsElement) other.open = false;
+      });
+    });
+  });
+</script>

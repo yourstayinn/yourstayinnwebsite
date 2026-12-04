@@ -1,0 +1,37 @@
+---
+import PageShell from '../../components/PageShell.astro';
+import { getCollection } from 'astro:content';
+
+const guides = (await getCollection('guides')).sort((a, b) => a.data.title.localeCompare(b.data.title));
+const labels: Record<string, string> = {
+  fees: 'Fees',
+  rules: 'Rules',
+  setup: 'Setup',
+  income: 'Income',
+};
+const crumbs = [
+  { name: 'Home', href: '/' },
+  { name: 'Guides', href: '/guides/' },
+];
+---
+
+<PageShell
+  title="Guides for landlords"
+  seoTitle="Guides for short-let landlords | YourStayInn"
+  description="Practical guides on fees, rules, setup and income for landlords considering short lets near Milton Keynes."
+  lede="Draft guides for decisions landlords actually make. They are not legal or tax advice."
+  crumbs={crumbs}
+  showCta={true}
+>
+  <ul class="guide-list">
+    {guides.map((guide) => (
+      <li>
+        <a href={`/guides/${guide.id}/`}>
+          <span class="kicker">{labels[guide.data.category]}</span>
+          <strong>{guide.data.title}</strong>
+          <p>{guide.data.description}</p>
+        </a>
+      </li>
+    ))}
+  </ul>
+</PageShell>

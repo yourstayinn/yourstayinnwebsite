@@ -1,0 +1,25 @@
+---
+import PageShell from '../components/PageShell.astro';
+import { serviceNode } from '../lib/seo';
+const crumbs = [
+  { name: 'Home', href: '/' },
+  { name: 'Direct bookings', href: '/direct-bookings/' },
+];
+---
+
+<PageShell
+  title="Direct bookings for landlords"
+  seoTitle="Direct bookings for landlords | YourStayInn"
+  description="Why direct bookings matter for landlords. Repeat corporate guests and less reliance on one platform, without unpublished percentages."
+  lede="A stay that comes straight to us is not tied to a single booking site. That is the point of direct bookings."
+  crumbs={crumbs}
+  extraLd={[serviceNode('Direct bookings', 'Direct booking management for short lets', '/direct-bookings/')]}
+>
+  <h2>Why they matter</h2>
+  <p>If every night depends on one platform, a rule change or a ranking drop lands entirely on you. Direct enquiries, especially from a contractor team or a company that already knows the property, give you another route.</p>
+  <p>On those stays you are not paying that platform’s commission. We will not put a percentage on that saving until it comes from YourStayInn’s own records.</p>
+  <h2>What guests do today</h2>
+  <p>There is no booking engine on this website yet. A guest uses <a href="/stay/">Book Your Stay</a>, tells us the town and the dates, and we reply. A confirmed stay is agreed with you through the management service. An enquiry is not a reservation.</p>
+  <h2>What does not change</h2>
+  <p>Direct guests are still vetted. The property is still cleaned between stays. You still get one monthly statement. Read <a href="/guides/how-direct-bookings-work/">the guide</a> for a longer explanation.</p>
+</PageShell>

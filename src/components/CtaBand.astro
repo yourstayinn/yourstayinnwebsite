@@ -1,0 +1,23 @@
+---
+import { site } from '../lib/site';
+interface Props {
+  title?: string;
+  text?: string;
+}
+const {
+  title = 'See whether short letting suits your property',
+  text = 'The forecast is prepared by us. There is no instant calculator and no obligation.',
+} = Astro.props;
+---
+
+<section class="section section-navy">
+  <div class="wrap">
+    <p class="eyebrow">Next step</p>
+    <h2>{title}</h2>
+    <p class="lede">{text}</p>
+    <div class="cluster">
+      <a class="btn btn-white" href="/free-revenue-forecast/">{site.ctaForecastLong}</a>
+      <a class="btn btn-ghost-light" href="/contact/">Contact us</a>
+    </div>
+  </div>
+</section>

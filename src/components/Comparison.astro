@@ -1,0 +1,65 @@
+---
+const rows = [
+  {
+    label: 'How income is set',
+    traditional: 'Rent agreed at the start and usually reviewed once a year',
+    managed: 'Nightly rates reviewed regularly to reflect local demand, events and the time of year',
+  },
+  {
+    label: 'Who stays',
+    traditional: 'One household on a tenancy agreement',
+    managed: 'Vetted contractors, corporate guests, relocating professionals and leisure travellers',
+  },
+  {
+    label: 'Between occupants',
+    traditional: 'No rent while the property sits empty',
+    managed: 'Marketed across 20+ booking platforms and our own direct bookings to help fill the calendar',
+  },
+  {
+    label: 'Seeing your property',
+    traditional: 'Inspections can be months apart',
+    managed: 'Professionally cleaned and checked after every stay',
+  },
+  {
+    label: 'Your time',
+    traditional: 'You or your agent deal with repairs, arrears and tenancy paperwork',
+    managed: 'We run everything day to day. You receive one clear monthly statement and payout',
+  },
+  {
+    label: 'Flexibility',
+    traditional: 'Little access while a tenancy is in place',
+    managed: 'Option to block dates for your own use, by agreement',
+    pending: true,
+  },
+];
+---
+
+<div class="compare">
+  <div class="compare-head">
+    <div></div>
+    <div>Traditional buy-to-let</div>
+    <div class="is-ours">Managed by YourStayInn</div>
+  </div>
+  {rows.map((row) => (
+    <div class="compare-row">
+      <h3>{row.label}{row.pending ? ' (pending confirmation)' : ''}</h3>
+      <div class="cell">
+        <p class="cell-label">Traditional buy-to-let</p>
+        <div class="cell-body">
+          <svg width="20" height="20" viewBox="0 0 20 20" aria-hidden="true"><circle cx="10" cy="10" r="7" fill="none" stroke="#5c6b80" stroke-width="1.5" /></svg>
+          <p>{row.traditional}</p>
+        </div>
+      </div>
+      <div class="cell is-ours">
+        <p class="cell-label">Managed by YourStayInn</p>
+        <div class="cell-body">
+          <svg width="20" height="20" viewBox="0 0 20 20" aria-hidden="true"><path d="M4 10.5 8 14.5 16 6" fill="none" stroke="#C8AD7F" stroke-width="1.8" /></svg>
+          <p>{row.managed}</p>
+        </div>
+      </div>
+      {row.pending && (
+        <p class="pending">Pending confirmation. Whether owners can block dates for their own use has not been confirmed. This row is not a commitment.</p>
+      )}
+    </div>
+  ))}
+</div>

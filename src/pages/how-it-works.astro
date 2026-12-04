@@ -1,0 +1,38 @@
+---
+import PageShell from '../components/PageShell.astro';
+import { steps } from '../lib/site';
+const crumbs = [
+  { name: 'Home', href: '/' },
+  { name: 'How it works', href: '/how-it-works/' },
+];
+---
+
+<PageShell
+  title="How short-let management works"
+  seoTitle="How short-let management works | YourStayInn"
+  description="Four steps from a free revenue forecast to monthly payouts. No fixed go-live promise until we agree a date with you."
+  lede="A forecast, a written agreement, a listing prepared properly, then a monthly payout. We agree the launch date with you."
+  crumbs={crumbs}
+>
+  <ol class="steps">
+    {steps.map((step) => (
+      <li>
+        <span class="step-n">{step.n}</span>
+        <div>
+          <h3>{step.title}</h3>
+          <p>{step.text}</p>
+        </div>
+      </li>
+    ))}
+  </ol>
+  <h2>What we ask for before launch</h2>
+  <ul>
+    <li>The address, postcode and a simple description of the property</li>
+    <li>Access for photographs, or photos you already have</li>
+    <li>What you know about mortgage, leasehold, insurance and planning consent</li>
+    <li>House rules you want guests to follow</li>
+    <li>A signed agreement, with the fee confirmed in writing</li>
+  </ul>
+  <p>We do not publish a fixed number of days from signature to first guest. That timeframe is still to be confirmed. We would rather agree a realistic date than print one we cannot keep.</p>
+  <p>The forecast is prepared by us. There is no automated calculator on this site.</p>
+</PageShell>

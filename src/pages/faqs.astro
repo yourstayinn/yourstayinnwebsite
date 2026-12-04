@@ -1,0 +1,41 @@
+---
+import PageShell from '../components/PageShell.astro';
+import { getCollection } from 'astro:content';
+import { faqNode } from '../lib/seo';
+
+const faqs = (await getCollection('faqs')).sort((a, b) => a.data.order - b.data.order);
+const landlords = faqs.filter((entry) => entry.data.audience === 'landlord');
+const guests = faqs.filter((entry) => entry.data.audience === 'guest');
+const crumbs = [
+  { name: 'Home', href: '/' },
+  { name: 'FAQs', href: '/faqs/' },
+];
+---
+
+<PageShell
+  title="Questions, answered"
+  seoTitle="Landlord questions, answered | YourStayInn"
+  description="Answers for landlords and guests about areas, forecasts, fees, direct bookings and how to request a stay."
+  lede="Plain answers. Where a number is not confirmed, we say so."
+  crumbs={crumbs}
+  extraLd={[faqNode(faqs.map((entry) => ({ question: entry.data.question, answer: entry.body ?? '' })))]}
+>
+  <h2>For landlords</h2>
+  <div class="faq-list">
+    {landlords.map((entry) => (
+      <details>
+        <summary>{entry.data.question}</summary>
+        <p>{entry.body}</p>
+      </details>
+    ))}
+  </div>
+  <h2>For guests</h2>
+  <div class="faq-list">
+    {guests.map((entry) => (
+      <details>
+        <summary>{entry.data.question}</summary>
+        <p>{entry.body}</p>
+      </details>
+    ))}
+  </div>
+</PageShell>

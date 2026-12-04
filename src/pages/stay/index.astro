@@ -1,0 +1,38 @@
+---
+import PageShell from '../../components/PageShell.astro';
+import GuestForm from '../../components/GuestForm.astro';
+import Photo from '../../components/Photo.astro';
+import apartment from '../../assets/placeholders/apartment.jpg';
+import bedroom from '../../assets/placeholders/bedroom.jpg';
+const crumbs = [
+  { name: 'Home', href: '/' },
+  { name: 'Book Your Stay', href: '/stay/' },
+];
+---
+
+<PageShell
+  title="Book your stay"
+  seoTitle="Book a short stay | YourStayInn"
+  description="Enquire about a serviced stay in Milton Keynes, Bedford or Northampton. Contractors, corporate, relocation and leisure."
+  lede="Tell us the town and the dates. We will reply. This form does not confirm a booking."
+  crumbs={crumbs}
+  showCta={false}
+>
+  <div class="split">
+    <Photo src={apartment} alt="Bright living room with a grey sofa, bookshelves and houseplants." sizes="(min-width: 960px) 480px, 100vw" ratio="4 / 3" />
+    <Photo src={bedroom} alt="Bed with white linen, a wooden bedside table and a small lamp." sizes="(min-width: 960px) 480px, 100vw" ratio="3 / 2" />
+  </div>
+  <p class="note">These photographs are licensed stock placeholders. They are not YourStayInn properties.</p>
+  <h2>Who the stays are for</h2>
+  <ul>
+    <li>Contractors on a job</li>
+    <li>Corporate guests</li>
+    <li>People relocating</li>
+    <li>Leisure stays</li>
+  </ul>
+  <p>We cover Milton Keynes, Bedford and Northampton. There is no live availability calendar yet, and no prices on this page.</p>
+  <div class="form-card">
+    <h2>Guest enquiry</h2>
+    <GuestForm />
+  </div>
+</PageShell>
