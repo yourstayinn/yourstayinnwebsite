@@ -2,15 +2,22 @@
 import BaseLayout from '../layouts/BaseLayout.astro';
 import Photo from '../components/Photo.astro';
 import Comparison from '../components/Comparison.astro';
+import Testimonials from '../components/Testimonials.astro';
 import { site, includedServices, steps, telHref } from '../lib/site';
 import { faqNode } from '../lib/seo';
 import { getCollection } from 'astro:content';
 import livingRoom from '../assets/placeholders/living-room.jpg';
 
-const faqs = (await getCollection('faqs'))
-  .filter((entry) => entry.data.audience === 'landlord')
-  .sort((a, b) => a.data.order - b.data.order)
-  .slice(0, 7);
+const faqOrder = [
+  'What is included in the management service?',
+  'How is the management fee agreed?',
+  'Is short-term letting right for every property?',
+  'How do I get a revenue forecast?',
+];
+const faqEntries = await getCollection('faqs');
+const faqs = faqOrder
+  .map((question) => faqEntries.find((entry) => entry.data.question === question))
+  .filter((entry) => entry !== undefined);
 
 const faqLd = faqNode(
   faqs.map((entry) => ({
@@ -31,7 +38,7 @@ const faqLd = faqNode(
       <h1>Airbnb and serviced accommodation management, fully looked after.</h1>
       <p class="lede">Fully managed, end to end, from listing to linen. You simply receive your income each month.</p>
       <div class="cluster">
-        <a class="btn" href="#start-forecast">Get My Free Revenue Forecast</a>
+        <a class="btn btn-enquiry" href="#start-forecast">Get My Free Revenue Forecast</a>
         <a class="btn btn-ghost" href="#how-it-works">How it works</a>
       </div>
       <ul class="proof">
@@ -65,10 +72,10 @@ const faqLd = faqNode(
   <section class="platform-banner-section" aria-label="Booking platforms">
     <div class="wrap">
       <ul class="platform-banner">
-        <li><img src="/platforms/airbnb.svg" alt="Airbnb" width="320" height="100" /></li>
+        <li><img class="is-airbnb" src="/platforms/airbnb.svg" alt="Airbnb" width="320" height="100" /></li>
         <li><img src="/platforms/booking.svg" alt="Booking.com" width="400" height="66" /></li>
         <li>
-          <img src="/platforms/vrbo.svg" alt="Vrbo" width="125" height="40" />
+          <img class="is-vrbo" src="/platforms/vrbo.svg" alt="Vrbo" width="125" height="40" />
           <span class="visually-hidden">Vrbo wordmark by Denise Neves, CC BY-SA 4.0.</span>
         </li>
         <li><img class="is-expedia" src="/platforms/expedia.svg" alt="Expedia" width="1000" height="201" /></li>
@@ -77,8 +84,8 @@ const faqLd = faqNode(
     </div>
   </section>
 
-  <section class="section section-stone">
-    <div class="wrap-narrow">
+  <section class="section section-stone why-switch">
+    <div class="wrap">
       <h2>Why landlords are switching</h2>
       <p>Costs of owning a rental have risen, and the rules for private tenancies in England are changing. Many landlords are looking again at how a property is let. Short-term and serviced stays work differently from a standard tenancy. They are not right for every home, and this is not legal advice.</p>
       <p>YourStayInn is based around Bedford and Milton Keynes and works with landlords across the UK. If you want the day-to-day handled, start with a forecast. We will tell you honestly if your property is not a fit. Read the <a href="/guides/short-let-rules-england/">short-let rules guide</a> for the current public position.</p>
@@ -91,14 +98,14 @@ const faqLd = faqNode(
       <p class="lede">A standard tenancy means one rent and one household. Professionally managed short-term letting works in a different way. Here is what changes when YourStayInn looks after your property.</p>
       <Comparison />
       <p class="footnote">Short-term letting isn't right for every property. Your free revenue forecast will show whether it suits yours, and we'll tell you honestly if it doesn't.</p>
-      <a class="btn" href="#start-forecast">Get My Free Revenue Forecast</a>
+      <a class="btn btn-enquiry" href="#start-forecast">Get My Free Revenue Forecast</a>
     </div>
   </section>
 
   <section class="section section-stone">
     <div class="wrap">
       <h2>What's included</h2>
-      <p class="lede">One management service, from the listing to the monthly payout.</p>
+      <p class="lede">From creating your listing to sending your monthly payout, we take care of the day-to-day work of running your short let. You’ll know who’s looking after your property and have a clear view of how it’s performing, without having to manage every booking yourself.</p>
       <div class="card-grid eight">
         {includedServices.map((item) => (
           <article class="card">
@@ -139,20 +146,13 @@ const faqLd = faqNode(
           </li>
         ))}
       </ol>
-      <a class="btn" href="#start-forecast">Get My Free Revenue Forecast</a>
+      <a class="btn btn-enquiry" href="#start-forecast">Get My Free Revenue Forecast</a>
     </div>
   </section>
 
-  <section class="section section-navy">
-    <div class="wrap">
-      <p class="eyebrow">For guests</p>
-      <h2>Staying for work?</h2>
-      <p class="lede">Contractors, corporate stays, relocation and leisure. Tell us the dates and the town and we will come back to you.</p>
-      <a class="btn btn-white" href="/stay/">Book Your Stay</a>
-    </div>
-  </section>
+  <Testimonials />
 
-  <section class="section">
+  <section class="section section-cloud">
     <div class="wrap">
       <h2>Questions landlords ask</h2>
       <div class="faq-list">
@@ -179,7 +179,7 @@ const faqLd = faqNode(
           <span>Postcode or town</span>
           <input name="postcode" required autocomplete="postal-code" />
         </label>
-        <button class="btn" type="submit">Get My Free Revenue Forecast</button>
+        <button class="btn btn-enquiry" type="submit">Get My Free Revenue Forecast</button>
       </form>
     </div>
   </section>

@@ -2,6 +2,7 @@
 import { getImage } from 'astro:assets';
 import logoOnDark from '../assets/brand/logo-on-dark.png';
 import logoOnLight from '../assets/brand/logo-on-light.png';
+import logoHorizontal from '../assets/brand/logo-horizontal.png';
 
 interface Props {
   variant: 'on-dark' | 'on-light';
@@ -9,8 +10,9 @@ interface Props {
 }
 
 const { variant, size = 'footer' } = Astro.props;
-const src = variant === 'on-dark' ? logoOnDark : logoOnLight;
-const widths = [240, 360, 480];
+const horizontal = size === 'header';
+const src = horizontal ? logoHorizontal : variant === 'on-dark' ? logoOnDark : logoOnLight;
+const widths = horizontal ? [320, 480, 720] : [240, 360, 480];
 
 async function sources(format: 'avif' | 'webp' | 'png') {
   const images = await Promise.all(
@@ -21,18 +23,18 @@ async function sources(format: 'avif' | 'webp' | 'png') {
 
 const avif = await sources('avif');
 const webp = await sources('webp');
-const png = await getImage({ src, width: 480, format: 'png' });
+const png = await getImage({ src, width: horizontal ? 720 : 480, format: 'png' });
 ---
 
-<span class:list={['logo-frame', size === 'header' && 'is-header']}>
+<span class:list={['logo-frame', horizontal && 'is-header']}>
   <picture>
-    <source type="image/avif" srcset={avif} sizes="220px" />
-    <source type="image/webp" srcset={webp} sizes="220px" />
+    <source type="image/avif" srcset={avif} sizes={horizontal ? '240px' : '220px'} />
+    <source type="image/webp" srcset={webp} sizes={horizontal ? '240px' : '220px'} />
     <img
       src={png.src}
       alt="YourStayInn"
-      width="2000"
-      height="2000"
+      width={horizontal ? 1623 : 2000}
+      height={horizontal ? 496 : 2000}
       decoding="async"
     />
   </picture>

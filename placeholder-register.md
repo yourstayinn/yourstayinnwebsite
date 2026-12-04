@@ -4,11 +4,11 @@ Items still needed before launch. Supplied items are marked supplied.
 
 | ID | Location | Item needed | Owner | Status |
 |---|---|---|---|---|
-| P01 | Header, footer, favicon, share image | Official logo | Tharusha | **Supplied** 3 Dec 2026. Three PNGs, 2000×2000, stored unchanged in `src/assets/brand/`. On-light (navy artwork, transparent) for white backgrounds. On-dark (white artwork, transparent) for the navy header and footer. Navy-background file used whole for the Open Graph image and the Apple touch icon. Favicons at 16px and 32px are a square crop of the building mark from the navy file, because the full lockup does not read at that size. The lines are the original artwork, only scaled. An SVG would still be better for sharp scaling. Do not recolour or redraw the mark. |
+| P01 | Header, footer, favicon, share image | Official logo | Tharusha | **Supplied.** Square marks, 3 Dec 2026, stored unchanged in `src/assets/brand/`. On-light for white backgrounds. On-dark still used for the footer. Navy-background file used whole for the Open Graph image and the Apple touch icon. Favicons at 16px and 32px are a square crop of the building mark. Horizontal header logo supplied 4 Dec 2026 and stored cropped, with its original colours, as `src/assets/brand/logo-horizontal.png`. Header only. Do not recolour or redraw the mark. |
 | P02 | Home hero | Photograph of a managed property or a real local scene | Tharusha | Stock placeholder. Unsplash photo `1600210492486-724fe5c67fb0`, [Unsplash Licence](https://unsplash.com/license). Not a YourStayInn property. |
 | P03 | About | Founder photo and biography | Tharusha | Name only (Tharusha Wanigatunge). Monogram placeholder. No invented career history. |
 | P04 | Footer and legal | Company number, registered office, VAT status | Tharusha | Missing. Empty fields are omitted on the public site. |
-| P05 | Trust | Real reviews, with permission | Tharusha | Hidden. `showTestimonials` is false. Nothing is rendered. |
+| P05 | Trust | Real reviews, with permission | Tharusha | Homepage has five labelled placeholder slots in a carousel. No names, quotes, ratings or stars. `showTestimonials` stays false until real reviews are supplied with permission. |
 | P06 | Trust | A real, dated case study | Tharusha | Not on the site. |
 | P07 | Stats | Occupancy and direct-booking share, from YourStayInn’s own records | Tharusha | Hidden. `showStats` is false. Values in settings are empty. |
 | P08 | Fees | Fee percentage, VAT treatment, onboarding cost, minimum term | Tharusha | Hidden. `showFees` is false. The settings file holds `managementFee` for a later switch. It is not rendered. |

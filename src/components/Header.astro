@@ -8,7 +8,6 @@ const current = (href: string) => (href === '/' ? path === '/' : path === href |
 const services = [
   { href: '/airbnb-management/', label: 'Airbnb management' },
   { href: '/serviced-accommodation-management/', label: 'Serviced accommodation' },
-  { href: '/direct-bookings/', label: 'Direct bookings' },
 ];
 const locations = [
   { href: '/locations/', label: 'All areas' },
@@ -34,7 +33,6 @@ const locations = [
         </div>
       </details>
       <a href="/how-it-works/" aria-current={current('/how-it-works/') ? 'page' : undefined}>How it works</a>
-      <a href="/management-fees/" aria-current={current('/management-fees/') ? 'page' : undefined}>Fees</a>
       <details class="nav-drop">
         <summary>Locations</summary>
         <div class="nav-panel">
@@ -49,7 +47,7 @@ const locations = [
     <div class="header-tools">
       <a class="tool-link" href="/stay/">Book Your Stay</a>
       <a class="header-phone" href={telHref()}>{site.phoneDisplay}</a>
-      <a class="btn btn-white header-cta" href="/#start-forecast">
+      <a class="btn btn-enquiry header-cta" href="/#start-forecast">
         <span class="header-cta-short">Free forecast</span>
         <span class="header-cta-full">{site.ctaForecast}</span>
       </a>
@@ -61,9 +59,7 @@ const locations = [
   <nav id="mobile-nav" class="mobile-nav" data-menu-panel hidden aria-label="Mobile">
     <a href="/airbnb-management/">Airbnb management</a>
     <a class="sub" href="/serviced-accommodation-management/">Serviced accommodation</a>
-    <a class="sub" href="/direct-bookings/">Direct bookings</a>
     <a href="/how-it-works/">How it works</a>
-    <a href="/management-fees/">Fees</a>
     <a href="/locations/">Locations</a>
     <a class="sub" href="/locations/milton-keynes/">Milton Keynes</a>
     <a class="sub" href="/locations/bedford/">Bedford</a>
