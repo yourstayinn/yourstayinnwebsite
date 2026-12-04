@@ -142,14 +142,10 @@ a {
   background: var(--color-cloud);
 }
 
-.why-split {
-  display: grid;
-  gap: 1.35rem;
-  align-items: start;
-}
-
-.why-switch h2 {
-  max-width: 22rem;
+.why-switch h2,
+.why-switch p {
+  max-width: none;
+  text-align: center;
 }
 
 .why-switch p {
@@ -158,12 +154,17 @@ a {
   color: var(--color-slate);
 }
 
+.why-switch p + p {
+  margin-top: 1.4rem;
+}
+
 .review-section {
   background: var(--color-white);
 }
 
-.review-carousel {
-  width: 100%;
+.review-section h2 {
+  text-align: left;
+  margin-bottom: 1.35rem;
 }
 
 .review-carousel:focus-visible {
@@ -171,16 +172,30 @@ a {
   outline-offset: 6px;
 }
 
+.review-viewport {
+  overflow: hidden;
+  touch-action: pan-y;
+}
+
+.review-track {
+  display: flex;
+  align-items: stretch;
+  transition: transform 0.35s ease;
+}
+
 .review-card {
-  background: var(--color-white);
-  border: 1px solid var(--color-mist);
-  border-radius: 14px;
-  padding: 2.25rem 2rem 2rem;
-  min-height: 14rem;
+  flex: 0 0 auto;
+  box-sizing: border-box;
+  background: var(--color-pale-blue);
+  border: 0;
+  border-radius: 0;
+  padding: clamp(1.75rem, 4vw, 3.75rem) clamp(1.4rem, 4vw, 4rem);
+  min-height: clamp(16rem, 28vw, 22rem);
+  color: var(--color-navy);
 }
 
 .review-label {
-  margin: 0 0 0.45rem;
+  margin: 0;
   font-size: 0.78rem;
   font-weight: 700;
   letter-spacing: 0.08em;
@@ -188,36 +203,52 @@ a {
   color: var(--color-navy);
 }
 
-.review-card p:last-child {
+.review-quote {
+  margin: 1rem 0 1.5rem;
+  max-width: none;
+  font-family: var(--font-display), "Plus Jakarta Sans", sans-serif;
+  font-weight: 700;
+  font-size: clamp(1.55rem, 2.7vw, 2.35rem);
+  line-height: 1.25;
+  letter-spacing: -0.03em;
+  text-align: left;
+  color: var(--color-navy);
+}
+
+.review-byline {
   margin: 0;
-  color: var(--color-slate);
-  font-size: clamp(1.45rem, 2.5vw, 2rem);
-  line-height: 1.4;
-  max-width: 46rem;
+  font-size: 0.98rem;
+  font-weight: 500;
+  text-align: left;
+  color: var(--color-navy);
 }
 
 .review-controls {
+  display: flex;
+  justify-content: flex-end;
+  gap: 0.7rem;
+  margin-top: 1.15rem;
+}
+
+.review-arrow {
+  width: 3rem;
+  height: 3rem;
   display: grid;
-  grid-template-columns: 1fr 1fr;
-  align-items: center;
-  gap: 0.75rem;
-  margin-top: 1.25rem;
+  place-items: center;
+  border: 0;
+  border-radius: 999px;
+  background: var(--color-navy);
+  color: #fff;
+  cursor: pointer;
 }
 
-.review-controls .btn {
-  min-height: 48px;
-  min-width: 8.5rem;
-  font-size: 1rem;
+.review-arrow:hover {
+  background: #123a66;
 }
 
-.review-status {
-  grid-column: 1 / -1;
-  order: -1;
-  margin: 0 0 0.15rem;
-  font-size: 0.95rem;
-  font-weight: 600;
-  color: var(--color-navy);
-  text-align: left;
+.review-arrow:focus-visible {
+  outline: 2px solid var(--color-navy);
+  outline-offset: 3px;
 }
 
 .section-navy {
@@ -709,7 +740,6 @@ a {
 .diff-ours {
   background: #00273d;
   border: 2px solid #00273d;
-  border-top: 3px solid var(--color-gold);
   box-shadow: none;
 }
 
@@ -858,6 +888,28 @@ a {
   color: #fff;
   font-family: var(--font-display), sans-serif;
   font-weight: 700;
+}
+
+.how-works {
+  background: #00273d;
+  color: #fff;
+}
+
+.how-works h2,
+.how-works h3,
+.how-works p,
+.how-works li {
+  color: #fff;
+}
+
+.how-works .step-n {
+  background: transparent;
+  color: var(--color-tangerine);
+  border: 1.5px solid var(--color-tangerine);
+}
+
+.how-works .btn-enquiry:focus-visible {
+  outline-color: #fff;
 }
 
 .area-grid {
@@ -1274,22 +1326,6 @@ body {
 
   .logo-lockup .logo-mark {
     height: 2.75rem;
-  }
-
-  .review-controls {
-    grid-template-columns: auto 1fr auto;
-  }
-
-  .review-status {
-    grid-column: auto;
-    order: 0;
-    margin: 0;
-    text-align: center;
-  }
-
-  .why-split {
-    grid-template-columns: minmax(0, 0.92fr) minmax(0, 1.08fr);
-    gap: 3rem;
   }
 
   .platform-banner-section {
