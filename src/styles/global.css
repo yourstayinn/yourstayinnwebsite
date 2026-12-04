@@ -850,7 +850,7 @@ textarea {
 .whatsapp {
   position: fixed;
   right: 1rem;
-  bottom: calc(4.75rem + env(safe-area-inset-bottom));
+  bottom: calc(6.75rem + env(safe-area-inset-bottom));
   z-index: 35;
   width: 3.25rem;
   height: 3.25rem;
