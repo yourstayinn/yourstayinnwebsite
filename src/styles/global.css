@@ -5,6 +5,8 @@
   --color-navy-deep: #081f3a;
   --color-gold: #c8ad7f;
   --color-white: #ffffff;
+  --color-pale-blue: #eef4fb;
+  --color-tangerine: #ffaa64;
   --color-terracotta: #a34c3c;
   --color-ivory: #f7f3eb;
   --color-clay: #f3e4de;
@@ -132,6 +134,10 @@ a {
   background: var(--color-ivory);
 }
 
+.section-pale {
+  background: var(--color-pale-blue);
+}
+
 .section-cloud {
   background: var(--color-cloud);
 }
@@ -152,7 +158,7 @@ a {
 }
 
 .review-section {
-  background: var(--color-clay);
+  background: var(--color-white);
 }
 
 .review-carousel {
@@ -272,13 +278,29 @@ a {
 }
 
 .btn-enquiry {
-  background: var(--color-terracotta);
-  color: var(--color-white);
+  background: var(--color-tangerine);
+  color: var(--color-navy);
   border-color: transparent;
 }
 
 .btn-enquiry:hover {
-  background: #8c3f32;
+  background: #f29a52;
+  color: var(--color-navy);
+}
+
+.btn-enquiry:focus-visible {
+  outline: 2px solid var(--color-navy);
+  outline-offset: 3px;
+}
+
+.site-header .btn-enquiry:focus-visible {
+  outline: 2px solid #fff;
+  outline-offset: 3px;
+}
+
+.mobile-bar .btn-enquiry:focus-visible {
+  outline: 2px solid var(--color-navy);
+  outline-offset: 3px;
 }
 
 .btn-white {
@@ -651,7 +673,7 @@ a {
 }
 
 .diff-traditional {
-  background: var(--color-cloud);
+  background: var(--color-pale-blue);
   border: 1px solid var(--color-mist);
   color: var(--color-slate);
 }
