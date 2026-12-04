@@ -570,6 +570,11 @@ a {
   height: 1.85rem;
 }
 
+.platform-banner img.is-silverdoor {
+  height: 3.6rem;
+  max-width: 11rem;
+}
+
 .platform-wordmark {
   font-family: var(--font-display), "Plus Jakarta Sans", sans-serif;
   font-weight: 700;
@@ -1040,6 +1045,10 @@ body {
 
   .platform-banner img.is-expedia {
     height: 2.05rem;
+  }
+
+  .platform-banner img.is-silverdoor {
+    height: 4rem;
   }
 
   .platform-wordmark {
