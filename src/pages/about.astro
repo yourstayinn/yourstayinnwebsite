@@ -20,7 +20,7 @@ const crumbs = [
   <div class="founder">
     <div class="monogram" aria-hidden="true">TW</div>
     <div>
-      <p>{site.founderName} is the founder of {site.legalName}. A photograph and a longer biography are still to come. The initials above are a placeholder, not a picture of anyone.</p>
+      <p>{site.founderName} is the founder of {site.legalName}.</p>
     </div>
   </div>
   <h2>How we want to work</h2>
@@ -28,13 +28,16 @@ const crumbs = [
     <li>Local enough to know Milton Keynes, Bedford and Northampton, not a national call centre.</li>
     <li>Honest about a property that should stay on a long let.</li>
     <li>End to end, so you are not coordinating cleans and guests yourself.</li>
-    <li>Direct bookings as well as the platforms, without invented percentages.</li>
+    <li>Direct bookings as well as the booking platforms.</li>
   </ul>
-  <h2>Company details</h2>
-  <p>
-    {site.companyNumber ? `Company number ${site.companyNumber}.` : 'Company number: to be confirmed.'}
-    {site.registeredOffice ? ` Registered office: ${site.registeredOffice}.` : ' Registered office: to be confirmed.'}
-    {site.vatNumber ? ` VAT number ${site.vatNumber}.` : ' VAT registration: to be confirmed.'}
-  </p>
-  <p>We do not publish testimonials, review scores, awards or a count of properties under management. Those will be added only when they are real.</p>
+  {(site.companyNumber || site.registeredOffice || site.vatNumber) && (
+    <>
+      <h2>Company details</h2>
+      <p>
+        {site.companyNumber ? `Company number ${site.companyNumber}. ` : ''}
+        {site.registeredOffice ? `Registered office: ${site.registeredOffice}. ` : ''}
+        {site.vatNumber ? `VAT number ${site.vatNumber}.` : ''}
+      </p>
+    </>
+  )}
 </PageShell>

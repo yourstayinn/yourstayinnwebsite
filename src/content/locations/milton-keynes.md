@@ -15,8 +15,8 @@ The service is the same end-to-end brief as the rest of YourStayInn: listing, pr
 
 ## Serviced accommodation
 
-Contractors, corporate guests and people between homes are the stays we expect to see most. Leisure stays still happen, including around events in the city. We will not invent an occupancy figure for Milton Keynes. Your forecast is about your property.
+Contractors, corporate guests and people between homes are the stays we expect to see most. Leisure stays still happen, including around events in the city. Your forecast is about your property.
 
 ## Practical points
 
-Parking, which grid square the home sits in, and whether a leasehold block allows short stays matter here as much as the number of bedrooms. Bring those facts to the forecast. Local photographs of the city are still to be added. We are not using a stock skyline and calling it Milton Keynes.
+Parking, which grid square the home sits in, and whether a leasehold block allows short stays matter here as much as the number of bedrooms. Bring those facts to the forecast.

@@ -18,8 +18,6 @@ Full service means you are not the person turning the property around between gu
 - Arranging maintenance and telling you what was done
 - A monthly statement and payout
 
-The platform list is still being confirmed. Ask us which channels are live before you rely on a round number.
+## What full service means for income
 
-## What full service does not mean
-
-It does not mean a guaranteed income, a published occupancy rate, or a fee you have not seen in writing. Items outside the agreement, if any, will be named in that agreement. Read [how it works](/how-it-works/) for the order we do this in.
+It is not a guarantee of income. Anything outside the agreement is named in that agreement. Read [how it works](/how-it-works/) for the order we do this in.

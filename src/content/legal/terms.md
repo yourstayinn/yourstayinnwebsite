@@ -5,7 +5,7 @@ description: "Terms for using the YourStayInn website. Forecasts are estimates, 
 updatedDate: 2026-12-03
 ---
 
-These terms cover use of yourstayinn.com. They are a draft for review. They are not a management agreement. A management agreement is a separate document, signed before any property goes live.
+These terms cover use of yourstayinn.com. They are not a management agreement. A management agreement is a separate document, signed before any property goes live.
 
 ## Information on this site
 
@@ -25,4 +25,4 @@ You may not copy the site or misuse the forms. We can change or remove pages. To
 
 ## Law
 
-These terms are intended to be read under the law of England and Wales. Confirm that with a solicitor before launch.
+These terms are read under the law of England and Wales.

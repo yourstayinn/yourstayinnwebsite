@@ -9,7 +9,7 @@ YourStayInn wants this website to meet WCAG 2.2 level AA. Pages use headings, la
 
 ## Known limits
 
-The logo is an image with the alternative text "YourStayInn". Some photographs are stock placeholders, described as rooms rather than as our properties. The founder photograph is not on the site yet. A monogram is used instead. Company details are incomplete until they are confirmed.
+The logo is an image with the alternative text "YourStayInn". The main information is written in text, so the pages can be read without the photographs.
 
 ## If something blocks you
 

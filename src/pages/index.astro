@@ -100,8 +100,7 @@ const faqLd = faqNode(
       <div>
         <p class="eyebrow">Direct bookings</p>
         <h2>Less dependence on a single platform.</h2>
-        <p>A booking that comes to you directly is a relationship you can repeat, with a corporate guest or a contractor who already knows the property. It also means that stay is not paying a platform commission.</p>
-        <p>We do not publish a percentage until we can show it from our own records. The point is simple: your listing should not live on one website alone.</p>
+        <p>A booking that comes to you directly is a relationship you can repeat, with a corporate guest or a contractor who already knows the property. It also means that stay is not paying a platform commission. Your listing should not live on one website alone.</p>
         <a class="btn" href="/direct-bookings/">How direct bookings work</a>
       </div>
       <div class="card">
@@ -151,13 +150,13 @@ const faqLd = faqNode(
     <div class="wrap fees-teaser">
       <div>
         <h2>One management fee, agreed in writing before you sign.</h2>
-        <p>No surprises on the page, and none in the small print we have not shown you. The figure is confirmed in your written quote. It is not published here yet.</p>
-        {site.showFees && <p>The published management fee is {site.managementFee}. {site.feeVatNote}</p>}
+        <p>The written agreement sets the fee and what it covers. You see that before you sign.</p>
+        {site.showFees && <p>The management fee is {site.managementFee}. {site.feeVatNote}</p>}
         <a class="btn" href="/management-fees/">How fees work</a>
       </div>
       <div class="card">
-        <h3>What you can read now</h3>
-        <p>What the service includes, how a percentage fee is usually calculated, and the difference between gross and net booking revenue. The number itself waits until it is agreed with you.</p>
+        <h3>Before you sign</h3>
+        <p>What the service includes, whether the fee is calculated on gross or net booking revenue, and how VAT is treated.</p>
       </div>
     </div>
   </section>
@@ -167,14 +166,13 @@ const faqLd = faqNode(
       <div class="monogram" aria-hidden="true">TW</div>
       <div>
         <h2>A local company, with a named founder.</h2>
-        <p>{site.founderName} is the founder of {site.legalName}. A photograph and a fuller biography will be added. Until then, this monogram is a placeholder, not a portrait.</p>
-        <p>{site.entityStatement}</p>
-        <p>
-          {site.companyNumber
-            ? `Company number ${site.companyNumber}.`
-            : 'Company number and registered office will be published once they are confirmed.'}
-        </p>
-        {site.showTestimonials ? <p>Testimonials would appear here.</p> : null}
+        <p>{site.founderName} is the founder of {site.legalName}. {site.entityStatement}</p>
+        {(site.companyNumber || site.registeredOffice) && (
+          <p>
+            {site.companyNumber ? `Company number ${site.companyNumber}.` : ''}
+            {site.registeredOffice ? ` ${site.registeredOffice}.` : ''}
+          </p>
+        )}
         <a href="/about/">About YourStayInn</a>
       </div>
     </div>
@@ -184,7 +182,7 @@ const faqLd = faqNode(
     <div class="wrap">
       <p class="eyebrow">For guests</p>
       <h2>Staying in Milton Keynes, Bedford or Northampton for work?</h2>
-      <p class="lede">Contractors, corporate stays, relocation and leisure. Tell us the dates and the town. There is no live booking calendar yet.</p>
+      <p class="lede">Contractors, corporate stays, relocation and leisure. Tell us the dates and the town and we will come back to you.</p>
       <a class="btn btn-white" href="/stay/">Book Your Stay</a>
     </div>
   </section>

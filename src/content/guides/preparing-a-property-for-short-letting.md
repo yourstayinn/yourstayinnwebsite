@@ -22,4 +22,4 @@ This guide is not legal advice. YourStayInn can flag these questions during onbo
 
 ## The practical standard
 
-Guests need a clean, furnished place to sleep, cook and work, with linen, lighting that works, and clear house rules. We would rather delay a launch than list a property that is not ready. The go-live date is agreed with you. We have not published a fixed number of days.
+Guests need a clean, furnished place to sleep, cook and work, with linen, lighting that works, and clear house rules. The launch date is agreed with you.

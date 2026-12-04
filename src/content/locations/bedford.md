@@ -16,5 +16,3 @@ Contractors, hospital and professional visitors, and households relocating are t
 ## What we will ask
 
 Whether the property is a house or a flat, how guests park, and whether a lease or mortgage restricts short stays. Thameslink makes London possible for some guests. It does not, by itself, make a property suitable.
-
-We do not yet have a set of Bedford photographs that are ours. This page will not pretend a stock image is the Embankment or the High Street.

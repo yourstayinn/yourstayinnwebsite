@@ -55,11 +55,8 @@ import { site, telHref, mailHref, whatsappHref } from '../lib/site';
   <div class="wrap footer-base">
     <p>
       © {new Date().getFullYear()} {site.legalName}.
-      {site.companyNumber
-        ? ` Company number ${site.companyNumber}.`
-        : ' Company number and registered office to be confirmed.'}
+      {site.companyNumber ? ` Company number ${site.companyNumber}.` : ''}
       {site.registeredOffice ? ` ${site.registeredOffice}.` : ''}
     </p>
-    <p>WhatsApp on this website currently uses a personal number. It can be changed in the site settings.</p>
   </div>
 </footer>

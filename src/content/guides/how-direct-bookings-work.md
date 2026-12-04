@@ -14,10 +14,8 @@ A direct booking is a stay arranged with the host or the manager, rather than on
 
 The stay is not dependent on one platform's ranking. You also are not paying that platform's commission on that particular booking. Repeat guests are easier to look after because the property is already known to them.
 
-We will not publish a share of stays, or a saving, until it is taken from YourStayInn's own records.
+## How a guest books
 
-## How a guest books today
-
-There is no checkout on this website. The guest sends an [enquiry](/stay/). We reply about dates. A confirmed stay is then part of the managed calendar. An enquiry form is not a contract for the room.
+The guest sends an [enquiry](/stay/). We reply about dates. A confirmed stay is then part of the managed calendar. An enquiry form is not a contract for the room.
 
 Owners can read the shorter [direct bookings page](/direct-bookings/).

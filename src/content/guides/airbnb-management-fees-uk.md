@@ -14,7 +14,7 @@ Most Airbnb management companies in the UK charge a percentage of booking revenu
 
 Gross booking revenue is the amount the guest pays before platform commission is removed. Net is what is left after that commission. A fee on gross and a fee on net are different amounts, even when the headline percentage looks similar.
 
-YourStayInn does not publish its percentage on this website yet. The figure, the VAT treatment, any onboarding cost and the minimum term will be in a written quote before you sign. Nothing in this guide is that quote.
+YourStayInn agrees the fee, the VAT treatment and any onboarding cost in writing before you sign.
 
 ## What a fee usually covers
 
@@ -22,4 +22,4 @@ Day-to-day management: pricing, the listing, guest messages, arranging cleaning 
 
 ## What this guide is not
 
-It is not a comparison of named competitors' prices, and it is not tax advice. Read our [management fees page](/management-fees/) for how YourStayInn will present the fee, and request a [free revenue forecast](/free-revenue-forecast/) if you want numbers for a specific property.
+It is not a comparison of named competitors' prices, and it is not tax advice. Read our [management fees page](/management-fees/) for how the fee is agreed, and request a [free revenue forecast](/free-revenue-forecast/) if you want numbers for a specific property.

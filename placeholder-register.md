@@ -7,17 +7,17 @@ Items still needed before launch. Supplied items are marked supplied.
 | P01 | Header, footer, favicon, share image | Official logo | Tharusha | **Supplied** 3 Dec 2026. Three PNGs, 2000×2000, stored unchanged in `src/assets/brand/`. On-light (navy artwork, transparent) for white backgrounds. On-dark (white artwork, transparent) for the navy header and footer. Navy-background file used whole for the Open Graph image and the Apple touch icon. Favicons at 16px and 32px are a square crop of the building mark from the navy file, because the full lockup does not read at that size. The lines are the original artwork, only scaled. An SVG would still be better for sharp scaling. Do not recolour or redraw the mark. |
 | P02 | Home hero | Photograph of a managed property or a real local scene | Tharusha | Stock placeholder. Unsplash photo `1600210492486-724fe5c67fb0`, [Unsplash Licence](https://unsplash.com/license). Not a YourStayInn property. |
 | P03 | About | Founder photo and biography | Tharusha | Name only (Tharusha Wanigatunge). Monogram placeholder. No invented career history. |
-| P04 | Footer and legal | Company number, registered office, VAT status | Tharusha | Missing. The site says “to be confirmed”. |
+| P04 | Footer and legal | Company number, registered office, VAT status | Tharusha | Missing. Empty fields are omitted on the public site. |
 | P05 | Trust | Real reviews, with permission | Tharusha | Hidden. `showTestimonials` is false. Nothing is rendered. |
 | P06 | Trust | A real, dated case study | Tharusha | Not on the site. |
 | P07 | Stats | Occupancy and direct-booking share, from YourStayInn’s own records | Tharusha | Hidden. `showStats` is false. Values in settings are empty. |
 | P08 | Fees | Fee percentage, VAT treatment, onboarding cost, minimum term | Tharusha | Hidden. `showFees` is false. The settings file holds `managementFee` for a later switch. It is not rendered. |
 | P09 | Services | The actual list behind “20+ platforms” | Tharusha | The phrase is used as the approved service description. The platform names are not listed. Confirm before launch. |
 | P10 | Location pages | Local photographs for Milton Keynes, Bedford and Northampton | Tharusha | Not used. Town pages are text so a stock skyline is not presented as the town. |
-| P11 | How it works and forecast | Go-live timeframe and forecast turnaround | Tharusha | Not published. Copy says the date is agreed with the owner. |
+| P11 | How it works and forecast | Go-live timeframe and forecast turnaround | Tharusha | Not stated as a number of days. Public copy says the date is agreed after the forecast. |
 | P12 | Book Your Stay | Photographs of real guest-ready properties | Tharusha | Stock placeholders. Apartment: Unsplash `1502672260266-1c1ef2d93688`. Bedroom: Unsplash `1522771739844-6a9f6d5f14af`. Both [Unsplash Licence](https://unsplash.com/license). Not YourStayInn properties. |
 | P13 | Footer | Social profile URLs | Tharusha | None supplied. No icons shown. |
-| P14 | Privacy | ICO registration number and a solicitor’s review of the legal drafts | Tharusha | Drafts are on the site and labelled as drafts. |
+| P14 | Privacy | ICO registration number and a solicitor’s review of the legal pages | Tharusha | Needed. The public pages do not say they are drafts. |
 | P15 | Guest care | Confirm whether guest communication is staffed out of hours | Tharusha | Copy says guests are contacted during the stay. It does not promise a staffed 24-hour desk. |
 
 ## Photographs
@@ -32,4 +32,6 @@ Unsplash does not require a photographer credit. The photo pages above are the s
 
 ## What is deliberately absent
 
-No testimonials, review scores, awards, occupancy rate, direct-booking percentage, property counts, or fee percentage are rendered. The comparison row about blocking dates for owner use is marked pending confirmation.
+No testimonials, review scores, awards, occupancy rate, direct-booking percentage, property counts, or fee percentage are rendered.
+
+**Owner-use, confirmed 4 December 2026.** Tharusha confirmed that landlords can block dates for their own use. This must not be advertised, because YourStayInn earns nothing while the owner is using the property. It is not mentioned on the public site.

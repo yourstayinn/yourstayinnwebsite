@@ -25,12 +25,6 @@ const rows = [
     traditional: 'You or your agent deal with repairs, arrears and tenancy paperwork',
     managed: 'We run everything day to day. You receive one clear monthly statement and payout',
   },
-  {
-    label: 'Flexibility',
-    traditional: 'Little access while a tenancy is in place',
-    managed: 'Option to block dates for your own use, by agreement',
-    pending: true,
-  },
 ];
 ---
 
@@ -42,7 +36,7 @@ const rows = [
   </div>
   {rows.map((row) => (
     <div class="compare-row">
-      <h3>{row.label}{row.pending ? ' (pending confirmation)' : ''}</h3>
+      <h3>{row.label}</h3>
       <div class="cell">
         <p class="cell-label">Traditional buy-to-let</p>
         <div class="cell-body">
@@ -57,9 +51,6 @@ const rows = [
           <p>{row.managed}</p>
         </div>
       </div>
-      {row.pending && (
-        <p class="pending">Pending confirmation. Whether owners can block dates for their own use has not been confirmed. This row is not a commitment.</p>
-      )}
     </div>
   ))}
 </div>

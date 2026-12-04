@@ -1,7 +1,7 @@
 ---
-question: "Do you publish your management fee?"
+question: "How is the management fee agreed?"
 audience: landlord
 order: 3
 ---
 
-Not yet. The fee, any VAT, and any onboarding cost are confirmed in writing before you sign. The website explains what the fee is meant to cover, without a figure.
+In writing, before you sign. The agreement sets the fee, how it is calculated, and how VAT is treated.
