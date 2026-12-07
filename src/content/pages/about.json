@@ -38,7 +38,7 @@
     "cards": [
       {
         "title": "Care for the property",
-        "text": "We prepare each home properly, check it between stays and deal with small problems before they grow."
+        "text": "We get each home ready for guests, check it between stays and sort out small issues before they become bigger problems."
       },
       {
         "title": "Listen to the brief",
@@ -57,7 +57,7 @@
   "help": {
     "heading": "How can we help?",
     "landlordHeading": "I have a property",
-    "landlordText": "Find out how we manage furnished short lets, or send us a few details and we will get back to you.",
+    "landlordText": "Find out how we manage furnished short lets, or tell us about your property and we will get back to you.",
     "landlordButton": "Explore landlord services",
     "landlordLink": "Send a landlord enquiry",
     "guestHeading": "I need accommodation",
