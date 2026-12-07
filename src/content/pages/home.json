@@ -1,10 +1,6 @@
 {
-  "seo": {
-    "title": "Airbnb management for landlords | YourStayInn",
-    "description": "Fully managed short-let and Airbnb management for landlords in the UK. Request a free revenue forecast."
-  },
   "hero": {
-    "heading": "Airbnb and serviced accommodation management, fully looked after.",
+    "heading": "Airbnb and serviced accommodation management, fully looked after. (Test edit)",
     "lede": "Fully managed, end to end, from listing to linen. You simply receive your income each month.",
     "primaryButton": "Get My Free Revenue Forecast",
     "secondaryButton": "How it works",
@@ -146,5 +142,9 @@
       }
     ],
     "allFaqsButton": "Read all FAQs"
+  },
+  "seo": {
+    "title": "Airbnb management for landlords | YourStayInn",
+    "description": "Fully managed short-let and Airbnb management for landlords in the UK. Request a free revenue forecast."
   }
 }
