@@ -70,7 +70,7 @@
     "steps": [
       {
         "title": "Tell us what you need",
-        "text": "Share the location, dates, number of guests and any essentials."
+        "text": "Share the location, dates, number of guests and any specific requirements."
       },
       {
         "title": "Get suitable options",
@@ -81,7 +81,7 @@
         "text": "Once you choose an option, we coordinate the booking. If your plans change, get in touch and we’ll check what’s possible."
       }
     ],
-    "button": "Tell us what you need"
+    "button": "Tell us about your stay"
   },
   "reviews": {
     "heading": "Guest reviews"
