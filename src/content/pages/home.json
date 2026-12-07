@@ -2,7 +2,7 @@
   "hero": {
     "heading": "Full service short-let management for landlords",
     "lede": "Your property, fully managed. From the first listing to the final checkout, we handle the day-to-day.",
-    "primaryButton": "Get My Free Revenue Estimate",
+    "primaryButton": "Get My Free Revenue Projection",
     "secondaryButton": "How it works",
     "proofPoints": [
       "24/7 guest support",
@@ -53,8 +53,8 @@
         "managed": "We run everything day to day. You receive one clear monthly statement and payout"
       }
     ],
-    "footnote": "Short-term letting isn't right for every property. Your Free Revenue Estimate will show whether it suits yours, and we'll tell you honestly if it doesn't.",
-    "button": "Get My Free Revenue Estimate"
+    "footnote": "Short-term letting isn't right for every property. Your Free Revenue Projection will show whether it suits yours, and we'll tell you honestly if it doesn't.",
+    "button": "Get My Free Revenue Projection"
   },
   "included": {
     "heading": "What our management service includes",
@@ -98,23 +98,23 @@
     "heading": "How it works",
     "steps": [
       {
-        "title": "Request your free forecast",
-        "text": "Tell us about the property. There is no instant figure and no obligation."
+        "title": "Request your free revenue projection",
+        "text": "We run through your properties projected income, from the guests type to the demand in your area. You’ll get a clear projection of what it could earn and what it would cost to run. "
       },
       {
-        "title": "Review your numbers and agreement",
-        "text": "We talk through the forecast and the written terms before you decide."
+        "title": "Onboarding Call",
+        "text": "Once you’re happy with the figures, we’ll talk through your property and how you’d like us to manage it. When we’re clear on how we can best help, we'll agree the terms together."
       },
       {
         "title": "We prepare and launch the listing",
-        "text": "Photography, presentation and go-live, on a date we agree with you."
+        "text": "We get your property ready for its first guests, from arranging professional photography to setting your rates. Your listings go live on a date we agree with you."
       },
       {
         "title": "You receive monthly payouts",
         "text": "We run the stays. You receive one statement and your payout each month."
       }
     ],
-    "button": "Get My Free Revenue Forecast"
+    "button": "Get My Free Revenue Projection"
   },
   "reviews": {
     "heading": "Client reviews",
