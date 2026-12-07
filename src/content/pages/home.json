@@ -129,12 +129,12 @@
         "answer": "Yes. Let us know when your current tenancy ends and we’ll plan the switch with you, so your property can be ready to welcome guests as soon as it’s available."
       },
       {
-        "question": "Do I need my lender's or freeholder's permission?",
-        "answer": "Some mortgages and leases require consent before you can offer short stays. We’ll go through any consent requirements with you before launch. "
-      },
-      {
         "question": "How long does it take to get started?",
         "answer": "We agree a launch date with you after the projection and the written agreement. Typically we aim to go live within 7-10 working days of signing."
+      },
+      {
+        "question": "Do I need my lender's or freeholder's permission?",
+        "answer": "Some mortgages and leases require consent before you can offer short stays. We’ll go through any consent requirements with you before launch. "
       },
       {
         "question": "What if a guest damages my home?",
