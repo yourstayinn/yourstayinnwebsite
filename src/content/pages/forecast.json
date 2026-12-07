@@ -1,22 +1,18 @@
 {
-  "seo": {
-    "title": "Free revenue forecast for landlords | YourStayInn",
-    "description": "Request a free revenue forecast for your property. We prepare it and share it with you, with no obligation."
-  },
   "hero": {
-    "heading": "Free revenue forecast",
-    "lede": "Tell us about the property. We prepare the forecast and share it with you, with no obligation to go ahead."
+    "heading": "Free revenue projection",
+    "lede": "Tell us about the property. We prepare the projection and share it with you, with no obligation to go ahead."
   },
   "howItWorks": {
-    "heading": "How the forecast works",
+    "heading": "How the projection works",
     "points": [
       {
         "title": "Tell us about the property",
-        "text": "Four short steps: the property, where things stand, practical details and how to reach you."
+        "text": "Four short steps: the property, where things stand, practical details and your details."
       },
       {
         "title": "We prepare the forecast",
-        "text": "We put it together ourselves, for your property."
+        "text": "We put it together ourselves, specific to your property."
       },
       {
         "title": "We share it with you",
@@ -63,27 +59,27 @@
     },
     "step3": {
       "heading": "Practical details",
+      "outdoorOptions": [
+        "Yes",
+        "No"
+      ],
+      "parkingOptions": [
+        "Yes",
+        "No",
+        "Not sure"
+      ],
+      "photoLinkLabel": "Link to photos, if you have one (optional)",
+      "notesLabel": "Anything else we should know? (optional)",
       "timelineLabel": "When might you want to start?",
+      "outdoorLabel": "Outdoor space",
+      "parkingLabel": "Parking",
       "timelineOptions": [
         "As soon as possible",
         "Within 1 month",
         "1 to 3 months",
         "3 to 6 months",
         "Just researching"
-      ],
-      "parkingLabel": "Parking",
-      "parkingOptions": [
-        "Yes",
-        "No",
-        "Not sure"
-      ],
-      "outdoorLabel": "Outdoor space",
-      "outdoorOptions": [
-        "Yes",
-        "No"
-      ],
-      "photoLinkLabel": "Link to photos, if you have one (optional)",
-      "notesLabel": "Anything else we should know? (optional)"
+      ]
     },
     "step4": {
       "heading": "How we reach you",
@@ -99,5 +95,9 @@
       "consent": "I agree to YourStayInn contacting me about this forecast. See our [privacy policy].",
       "submitButton": "Request my forecast"
     }
+  },
+  "seo": {
+    "title": "Free revenue forecast for landlords | YourStayInn",
+    "description": "Request a free revenue forecast for your property. We prepare it and share it with you, with no obligation."
   }
 }
