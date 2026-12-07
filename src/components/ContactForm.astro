@@ -1,5 +1,13 @@
 ---
 import Honeypot from './Honeypot.astro';
+import { linked, options, pages } from '../lib/content';
+
+interface Props {
+  copy: typeof pages.contact.enquiry.form;
+}
+const { copy } = Astro.props;
+// Submitted values stay fixed so enquiry emails read the same; only the visible wording is editable.
+const reasons = options(['New management enquiry', 'I already work with YourStayInn', 'Something else'], copy.reasonOptions);
 ---
 
 <form name="landlord-enquiry" method="POST" action="/thank-you/enquiry/" data-netlify="true" netlify-honeypot="bot-field">
@@ -7,23 +15,21 @@ import Honeypot from './Honeypot.astro';
   <input type="hidden" name="subject" value="New landlord enquiry (%{submissionId})" />
   <Honeypot />
   <div class="fields two">
-    <label class="field"><span>Name</span><input name="name" required autocomplete="name" /></label>
-    <label class="field"><span>Email</span><input name="email" type="email" required autocomplete="email" /></label>
-    <label class="field"><span>Phone</span><input name="phone" type="tel" required autocomplete="tel" /></label>
+    <label class="field"><span>{copy.nameLabel}</span><input name="name" required autocomplete="name" /></label>
+    <label class="field"><span>{copy.emailLabel}</span><input name="email" type="email" required autocomplete="email" /></label>
+    <label class="field"><span>{copy.phoneLabel}</span><input name="phone" type="tel" required autocomplete="tel" /></label>
     <label class="field">
-      <span>Reason</span>
+      <span>{copy.reasonLabel}</span>
       <select name="reason" required>
-        <option value="">Choose one</option>
-        <option>New management enquiry</option>
-        <option>I already work with YourStayInn</option>
-        <option>Something else</option>
+        <option value="">{copy.chooseOne}</option>
+        {reasons.map((option) => (option.label === option.value ? <option>{option.label}</option> : <option value={option.value}>{option.label}</option>))}
       </select>
     </label>
   </div>
-  <label class="field"><span>Message</span><textarea name="message" required></textarea></label>
+  <label class="field"><span>{copy.messageLabel}</span><textarea name="message" required></textarea></label>
   <label class="choice consent">
     <input type="checkbox" name="consent" value="yes" required />
-    <span>I agree to YourStayInn contacting me about this enquiry. See our <a href="/privacy-policy/">privacy policy</a>.</span>
+    <span set:html={linked(copy.consent, '/privacy-policy/')} />
   </label>
-  <div class="form-nav"><button class="btn" type="submit">Send enquiry</button></div>
+  <div class="form-nav"><button class="btn btn-enquiry" type="submit">{copy.submitButton}</button></div>
 </form>

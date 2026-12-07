@@ -1,43 +1,139 @@
 ---
-import PageShell from '../components/PageShell.astro';
-import Logo from '../components/Logo.astro';
-import { site } from '../lib/site';
+import BaseLayout from '../layouts/BaseLayout.astro';
+import Photo from '../components/Photo.astro';
+import Testimonials from '../components/Testimonials.astro';
+import { pages, shared } from '../lib/content';
+import livingRoom from '../assets/placeholders/living-room.jpg';
+
+const copy = pages.about;
 const crumbs = [
   { name: 'Home', href: '/' },
   { name: 'About', href: '/about/' },
 ];
+
+// "Order" lists review numbers from the shared Guest reviews list (1 = first). Empty shows them in list order.
+const allReviews = shared.guestReviews.reviews.map((review) => ({
+  quote: review.quote,
+  attribution: review.name,
+  credit: review.credit,
+}));
+const order = copy.reviews.order
+  .split(',')
+  .map((part) => Number.parseInt(part.trim(), 10) - 1)
+  .filter((index) => Number.isInteger(index) && index >= 0 && index < allReviews.length);
+const aboutReviews = order.length > 0 ? order.map((index) => allReviews[index]) : allReviews;
 ---
 
-<PageShell
-  title="About YourStayInn"
-  seoTitle="About YourStayInn Ltd | YourStayInn"
-  description="YourStayInn Ltd manages short lets and serviced accommodation for landlords near Milton Keynes, Bedford and Northampton."
-  lede={site.entityStatement}
+<BaseLayout
+  title={copy.seo.title}
+  description={copy.seo.description}
   crumbs={crumbs}
 >
-  <Logo variant="on-light" />
-  <h2>Who runs it</h2>
-  <div class="founder">
-    <div class="monogram" aria-hidden="true">TW</div>
-    <div>
-      <p>{site.founderName} is the founder of {site.legalName}.</p>
+  <section class="wrap hero about-hero">
+    <div class="hero-copy">
+      <h1>{copy.hero.heading}</h1>
+      <p class="lede">{copy.hero.lede}</p>
     </div>
-  </div>
-  <h2>How we want to work</h2>
-  <ul>
-    <li>Local enough to know Milton Keynes, Bedford and Northampton, not a national call centre.</li>
-    <li>Honest about a property that should stay on a long let.</li>
-    <li>End to end, so you are not coordinating cleans and guests yourself.</li>
-    <li>Direct bookings as well as the booking platforms.</li>
-  </ul>
-  {(site.companyNumber || site.registeredOffice || site.vatNumber) && (
-    <>
-      <h2>Company details</h2>
-      <p>
-        {site.companyNumber ? `Company number ${site.companyNumber}. ` : ''}
-        {site.registeredOffice ? `Registered office: ${site.registeredOffice}. ` : ''}
-        {site.vatNumber ? `VAT number ${site.vatNumber}.` : ''}
-      </p>
-    </>
-  )}
-</PageShell>
+    <Photo
+      src={livingRoom}
+      alt={copy.hero.imageAlt}
+      sizes="(min-width: 960px) 520px, 100vw"
+      priority
+    />
+  </section>
+
+  <section class="section section-pale" id="why-we-love-it" aria-labelledby="why-heading">
+    <div class="wrap">
+      <h2 id="why-heading">{copy.whyWeLoveIt.heading}</h2>
+      <p class="lede">{copy.whyWeLoveIt.lede}</p>
+      <div class="card-grid moments">
+        {copy.whyWeLoveIt.cards.map((item) => (
+          <article class="card">
+            <h3>{item.title}</h3>
+            <p>{item.text}</p>
+          </article>
+        ))}
+      </div>
+      <p class="about-closing">{copy.whyWeLoveIt.closing}</p>
+    </div>
+  </section>
+
+  <section class="section two-sides" id="two-sides" aria-labelledby="sides-heading">
+    <div class="wrap">
+      <h2 id="sides-heading">{copy.twoSides.heading}</h2>
+      <p class="two-sides-intro">{copy.twoSides.intro}</p>
+      <div class="side-panels">
+        <article class="side-panel">
+          <p class="side-tag">{copy.twoSides.landlordTag}</p>
+          <h3>{copy.twoSides.landlordHeading}</h3>
+          <p>{copy.twoSides.landlordText}</p>
+        </article>
+        <div class="side-connector" aria-hidden="true">
+          <span class="side-line"></span>
+          <span class="side-node">
+            <svg width="26" height="26" viewBox="0 0 24 24" focusable="false">
+              <path d="M10 14a4 4 0 0 0 5.7 0l3-3a4 4 0 0 0-5.7-5.7l-1 1" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" />
+              <path d="M14 10a4 4 0 0 0-5.7 0l-3 3A4 4 0 0 0 11 18.7l1-1" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" />
+            </svg>
+          </span>
+          <span class="side-line"></span>
+        </div>
+        <article class="side-panel">
+          <p class="side-tag">{copy.twoSides.bookerTag}</p>
+          <h3>{copy.twoSides.bookerHeading}</h3>
+          <p>{copy.twoSides.bookerText}</p>
+        </article>
+      </div>
+      <p class="two-sides-statement">{copy.twoSides.statement}</p>
+      <div class="cluster two-sides-links">
+        <a class="btn btn-enquiry" href="/services/">{copy.twoSides.servicesButton}</a>
+        <a class="btn btn-ghost-light" href="/stay/">{copy.twoSides.stayButton}</a>
+      </div>
+    </div>
+  </section>
+
+  <section class="section section-pale" id="our-vision" aria-labelledby="vision-heading">
+    <div class="wrap">
+      <h2 id="vision-heading">{copy.vision.heading}</h2>
+      <p class="lede">{copy.vision.lede}</p>
+      <div class="card-grid three values">
+        {copy.vision.cards.map((item) => (
+          <article class="card">
+            <h3>{item.title}</h3>
+            <p>{item.text}</p>
+          </article>
+        ))}
+      </div>
+    </div>
+  </section>
+
+  <Testimonials
+    id="about-reviews-heading"
+    heading={copy.reviews.heading}
+    carouselLabel={shared.guestReviews.carouselLabel}
+    reviews={aboutReviews}
+  />
+
+  <section class="section section-pale" id="how-can-we-help" aria-labelledby="help-heading">
+    <div class="wrap">
+      <h2 id="help-heading">{copy.help.heading}</h2>
+      <div class="help-grid">
+        <article class="help-card">
+          <h3>{copy.help.landlordHeading}</h3>
+          <p>{copy.help.landlordText}</p>
+          <div class="help-actions">
+            <a class="btn btn-enquiry" href="/services/">{copy.help.landlordButton}</a>
+            <a class="help-link" href="/contact/#landlord-enquiry">{copy.help.landlordLink}</a>
+          </div>
+        </article>
+        <article class="help-card">
+          <h3>{copy.help.guestHeading}</h3>
+          <p>{copy.help.guestText}</p>
+          <div class="help-actions">
+            <a class="btn btn-enquiry" href="/stay/#booking-enquiry">{copy.help.guestButton}</a>
+          </div>
+        </article>
+      </div>
+    </div>
+  </section>
+</BaseLayout>

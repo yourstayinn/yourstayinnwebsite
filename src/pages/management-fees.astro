@@ -1,6 +1,12 @@
 ---
+import { getEntry } from 'astro:content';
 import PageShell from '../components/PageShell.astro';
 import { site } from '../lib/site';
+
+const entry = await getEntry('morePages', 'management-fees');
+if (!entry) throw new Error('Missing page content: management-fees');
+// Markdown headings get automatic ids; these pages never had them, so they are removed to keep the markup unchanged.
+const body = (entry.rendered?.html ?? '').replace(/<h([2-6]) id="[^"]*">/g, '<h$1>');
 const crumbs = [
   { name: 'Home', href: '/' },
   { name: 'Management fees', href: '/management-fees/' },
@@ -8,17 +14,12 @@ const crumbs = [
 ---
 
 <PageShell
-  title="Management fees, explained"
-  seoTitle="Management fees, explained | YourStayInn"
-  description="How YourStayInn fees work: what is included, how a percentage is usually calculated, and why the figure is confirmed in writing."
-  lede="One management fee, agreed in writing before you sign."
+  title={entry.data.title}
+  seoTitle={entry.data.seoTitle}
+  description={entry.data.description}
+  lede={entry.data.lede}
   crumbs={crumbs}
 >
   {site.showFees && <p>The management fee is {site.managementFee}. {site.feeVatNote}</p>}
-  <h2>What the fee is meant to cover</h2>
-  <p>Day-to-day management: pricing, the listing, guest communication, cleaning coordination, linen, maintenance arrangements, and the monthly statement. If something sits outside that, it belongs in the written agreement, not in a surprise invoice.</p>
-  <h2>Gross and net, in plain English</h2>
-  <p>Managers in the UK usually charge a percentage of booking revenue. “Gross” means the amount the guest pays before platform commissions are taken off. “Net” means the amount left after those commissions. The two numbers are different. Your written quote says which one your fee uses, and whether VAT is added.</p>
-  <p>A forecast is an estimate of income. It is not the fee, and it is not a promise of what the property will earn.</p>
-  <p>Read <a href="/guides/airbnb-management-fees-uk/">Airbnb management fees in the UK</a> for how these percentages are usually calculated.</p>
+  <Fragment set:html={body} />
 </PageShell>

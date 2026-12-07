@@ -1,0 +1,103 @@
+{
+  "seo": {
+    "title": "Free revenue forecast for landlords | YourStayInn",
+    "description": "Request a free revenue forecast for your property. We prepare it and share it with you, with no obligation."
+  },
+  "hero": {
+    "heading": "Free revenue forecast",
+    "lede": "Tell us about the property. We prepare the forecast and share it with you, with no obligation to go ahead."
+  },
+  "howItWorks": {
+    "heading": "How the forecast works",
+    "points": [
+      {
+        "title": "Tell us about the property",
+        "text": "Four short steps: the property, where things stand, practical details and how to reach you."
+      },
+      {
+        "title": "We prepare the forecast",
+        "text": "We put it together ourselves, for your property."
+      },
+      {
+        "title": "We share it with you",
+        "text": "We talk the numbers through with you. There is no obligation to go ahead."
+      }
+    ]
+  },
+  "form": {
+    "intro": "Tell us about the property. All questions are on this page if the steps do not load.",
+    "chooseOne": "Choose one",
+    "continueButton": "Continue",
+    "backButton": "Back",
+    "step1": {
+      "heading": "The property",
+      "postcodeLabel": "Postcode",
+      "propertyTypeLabel": "Property type",
+      "propertyTypeOptions": [
+        "House",
+        "Flat",
+        "Apartment",
+        "Other"
+      ],
+      "bedroomsLabel": "Bedrooms",
+      "bathroomsLabel": "Bathrooms",
+      "furnishedLabel": "Is it furnished?",
+      "furnishedOptions": [
+        "Yes",
+        "Partly",
+        "No"
+      ]
+    },
+    "step2": {
+      "heading": "Where things stand",
+      "situationLabel": "Current situation",
+      "situationOptions": [
+        "Tenanted on a long let",
+        "Vacant",
+        "I self-manage short lets",
+        "With another management company",
+        "Just bought",
+        "Being refurbished",
+        "Thinking of buying"
+      ]
+    },
+    "step3": {
+      "heading": "Practical details",
+      "timelineLabel": "When might you want to start?",
+      "timelineOptions": [
+        "As soon as possible",
+        "Within 1 month",
+        "1 to 3 months",
+        "3 to 6 months",
+        "Just researching"
+      ],
+      "parkingLabel": "Parking",
+      "parkingOptions": [
+        "Yes",
+        "No",
+        "Not sure"
+      ],
+      "outdoorLabel": "Outdoor space",
+      "outdoorOptions": [
+        "Yes",
+        "No"
+      ],
+      "photoLinkLabel": "Link to photos, if you have one (optional)",
+      "notesLabel": "Anything else we should know? (optional)"
+    },
+    "step4": {
+      "heading": "How we reach you",
+      "nameLabel": "Name",
+      "emailLabel": "Email",
+      "phoneLabel": "Phone",
+      "contactMethodLabel": "Preferred contact",
+      "contactMethodOptions": [
+        "Phone",
+        "Email",
+        "WhatsApp"
+      ],
+      "consent": "I agree to YourStayInn contacting me about this forecast. See our [privacy policy].",
+      "submitButton": "Request my forecast"
+    }
+  }
+}

@@ -1,6 +1,15 @@
 ---
+import { getEntry } from 'astro:content';
 import PageShell from '../components/PageShell.astro';
-import { steps } from '../lib/site';
+import { pages } from '../lib/content';
+
+// The four steps are shared with the homepage "How it works" section.
+const steps = pages.home.howItWorks.steps;
+
+const entry = await getEntry('morePages', 'how-it-works');
+if (!entry) throw new Error('Missing page content: how-it-works');
+// Markdown headings get automatic ids; these pages never had them, so they are removed to keep the markup unchanged.
+const body = (entry.rendered?.html ?? '').replace(/<h([2-6]) id="[^"]*">/g, '<h$1>');
 const crumbs = [
   { name: 'Home', href: '/' },
   { name: 'How it works', href: '/how-it-works/' },
@@ -8,16 +17,16 @@ const crumbs = [
 ---
 
 <PageShell
-  title="How short-let management works"
-  seoTitle="How short-let management works | YourStayInn"
-  description="Four steps from a free revenue forecast to monthly payouts. No fixed go-live promise until we agree a date with you."
-  lede="A forecast, a written agreement, a listing prepared properly, then a monthly payout. We agree the launch date with you."
+  title={entry.data.title}
+  seoTitle={entry.data.seoTitle}
+  description={entry.data.description}
+  lede={entry.data.lede}
   crumbs={crumbs}
 >
   <ol class="steps">
-    {steps.map((step) => (
+    {steps.map((step, index) => (
       <li>
-        <span class="step-n">{step.n}</span>
+        <span class="step-n">{index + 1}</span>
         <div>
           <h3>{step.title}</h3>
           <p>{step.text}</p>
@@ -25,14 +34,5 @@ const crumbs = [
       </li>
     ))}
   </ol>
-  <h2>What we ask for before launch</h2>
-  <ul>
-    <li>The address, postcode and a simple description of the property</li>
-    <li>Access for photographs, or photos you already have</li>
-    <li>What you know about mortgage, leasehold, insurance and planning consent</li>
-    <li>House rules you want guests to follow</li>
-    <li>A signed agreement, with the fee confirmed in writing</li>
-  </ul>
-  <p>We agree a launch date with you after the forecast and the written agreement.</p>
-  <p>The forecast is prepared by us. There is no automated calculator on this site.</p>
+  <Fragment set:html={body} />
 </PageShell>

@@ -10,6 +10,7 @@ const guides = defineCollection({
     pubDate: z.coerce.date(),
     updatedDate: z.coerce.date(),
     category: z.enum(['fees', 'rules', 'setup', 'income']),
+    audience: z.enum(['owners', 'guests']).default('owners'),
     author: z.string().default('YourStayInn'),
   }),
 });
@@ -45,4 +46,17 @@ const legal = defineCollection({
   }),
 });
 
-export const collections = { guides, locations, faqs, legal };
+// Landing pages kept for search (/airbnb-management/, /areas/ and similar): wording in frontmatter, body in Markdown.
+const morePages = defineCollection({
+  loader: glob({ pattern: '**/*.md', base: './src/content/more-pages' }),
+  schema: z.object({
+    title: z.string(),
+    seoTitle: z.string(),
+    description: z.string(),
+    lede: z.string(),
+    cardLinkPrefix: z.string().optional(),
+    otherTownsHeading: z.string().optional(),
+  }),
+});
+
+export const collections = { guides, locations, faqs, legal, morePages };

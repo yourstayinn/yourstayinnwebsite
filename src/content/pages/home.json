@@ -1,0 +1,150 @@
+{
+  "seo": {
+    "title": "Airbnb management for landlords | YourStayInn",
+    "description": "Fully managed short-let and Airbnb management for landlords in the UK. Request a free revenue forecast."
+  },
+  "hero": {
+    "heading": "Airbnb and serviced accommodation management, fully looked after.",
+    "lede": "Fully managed, end to end, from listing to linen. You simply receive your income each month.",
+    "primaryButton": "Get My Free Revenue Forecast",
+    "secondaryButton": "How it works",
+    "proofPoints": [
+      "Fully managed",
+      "Listed on 20+ platforms",
+      "Direct booking specialists",
+      "Monthly payouts"
+    ],
+    "guestLineText": "Looking for somewhere to stay?",
+    "guestLineLink": "Book Your Stay",
+    "imageAlt": "Sunlit living room with a tan sofa, pale chairs and a large window."
+  },
+  "whySwitch": {
+    "heading": "Why landlords are switching",
+    "paragraphs": [
+      "Costs of owning a rental have risen, and the rules for private tenancies in England are changing. Many landlords are looking again at how a property is let. Short-term and serviced stays work differently from a standard tenancy. They are not right for every home, and this is not legal advice.",
+      "YourStayInn is based around Bedford and Milton Keynes and works with landlords across the UK. If you want the day-to-day handled, start with a forecast. We will tell you honestly if your property is not a fit."
+    ]
+  },
+  "comparison": {
+    "heading": "Long let or short let? See how they compare.",
+    "lede": "A standard tenancy means one rent and one household. Professionally managed short-term letting works in a different way. Here is what changes when YourStayInn looks after your property.",
+    "traditionalLabel": "Traditional buy-to-let",
+    "managedLabel": "Managed by YourStayInn",
+    "rows": [
+      {
+        "label": "How income is set",
+        "traditional": "Rent agreed at the start and usually reviewed once a year",
+        "managed": "Nightly rates reviewed regularly to reflect local demand, events and the time of year"
+      },
+      {
+        "label": "Who stays",
+        "traditional": "One household on a tenancy agreement",
+        "managed": "Vetted contractors, corporate guests, relocating professionals and leisure travellers"
+      },
+      {
+        "label": "Between occupants",
+        "traditional": "No rent while the property sits empty",
+        "managed": "Marketed across 20+ booking platforms and our own direct bookings to help fill the calendar"
+      },
+      {
+        "label": "Seeing your property",
+        "traditional": "Inspections can be months apart",
+        "managed": "Professionally cleaned and checked after every stay"
+      },
+      {
+        "label": "Your time",
+        "traditional": "You or your agent deal with repairs, arrears and tenancy paperwork",
+        "managed": "We run everything day to day. You receive one clear monthly statement and payout"
+      }
+    ],
+    "footnote": "Short-term letting isn't right for every property. Your free revenue forecast will show whether it suits yours, and we'll tell you honestly if it doesn't.",
+    "button": "Get My Free Revenue Forecast"
+  },
+  "included": {
+    "heading": "What's included",
+    "lede": "From creating your listing to sending your monthly payout, we take care of the day-to-day work of running your short let. You’ll know who’s looking after your property and have a clear view of how it’s performing, without having to manage every booking yourself.",
+    "cards": [
+      {
+        "title": "Pricing and revenue management",
+        "text": "Nightly rates reviewed against local demand, events and the time of year."
+      },
+      {
+        "title": "Listings and photography",
+        "text": "A listing written for guests, with photographs that show the property clearly."
+      },
+      {
+        "title": "Platforms and direct bookings",
+        "text": "Distribution across booking platforms, plus enquiries that come straight to us."
+      },
+      {
+        "title": "Guest care",
+        "text": "Vetting before arrival, and guest communication while the stay is underway."
+      },
+      {
+        "title": "Cleaning and linen",
+        "text": "A professional clean and fresh linen between stays, checked before the next guest."
+      },
+      {
+        "title": "Maintenance coordination",
+        "text": "We arrange repairs and keep you informed. You do not field the calls yourself."
+      },
+      {
+        "title": "Compliance support",
+        "text": "We flag the consents and safety steps a short let usually needs. This is not legal advice."
+      },
+      {
+        "title": "Monthly statements and payouts",
+        "text": "One clear statement each month, and your payout with it."
+      }
+    ]
+  },
+  "howItWorks": {
+    "heading": "How it works",
+    "steps": [
+      {
+        "title": "Request your free forecast",
+        "text": "Tell us about the property. There is no instant figure and no obligation."
+      },
+      {
+        "title": "Review your numbers and agreement",
+        "text": "We talk through the forecast and the written terms before you decide."
+      },
+      {
+        "title": "We prepare and launch the listing",
+        "text": "Photography, presentation and go-live, on a date we agree with you."
+      },
+      {
+        "title": "You receive monthly payouts",
+        "text": "We run the stays. You receive one statement and your payout each month."
+      }
+    ],
+    "button": "Get My Free Revenue Forecast"
+  },
+  "reviews": {
+    "heading": "Client reviews",
+    "placeholderQuote": "This space is reserved for a client review.",
+    "placeholderByline": "Placeholder for client name and role"
+  },
+  "faqs": {
+    "heading": "Questions landlords ask",
+    "questions": [
+      {
+        "question": "What’s included in your management service?",
+        "answer": "Pricing, the listing, guest communication, cleaning and linen between stays, arranging maintenance, and a monthly statement and payout. Anything outside that will be named in the agreement."
+      },
+      {
+        "question": "How long does it take to launch?",
+        "answer": "We agree a launch date with you after the forecast and the written agreement."
+      },
+      {
+        "question": "How much could my property earn as a short let?",
+        "answer": "Use the free revenue forecast form. Tell us about the property and how to reach you. We prepare the forecast ourselves. There is no instant calculator, and you do not have to proceed."
+      },
+      {
+        "question": "What if a guest damages my home?",
+        "answer": "We record your property’s condition before and after each stay. For Airbnb bookings, we use AirCover’s Host Damage Protection where the booking and damage are eligible. For direct bookings, we vet guests, verify their ID, collect a security deposit and require a signed booking agreement. If damage occurs, we gather the evidence and handle the claim on your behalf, keeping you updated along the way."
+      }
+    ],
+    "allFaqsButton": "Read all FAQs"
+  }
+}

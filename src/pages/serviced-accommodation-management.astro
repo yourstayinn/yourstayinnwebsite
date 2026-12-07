@@ -1,6 +1,12 @@
 ---
+import { getEntry } from 'astro:content';
 import PageShell from '../components/PageShell.astro';
 import { serviceNode } from '../lib/seo';
+
+const entry = await getEntry('morePages', 'serviced-accommodation-management');
+if (!entry) throw new Error('Missing page content: serviced-accommodation-management');
+// Markdown headings get automatic ids; these pages never had them, so they are removed to keep the markup unchanged.
+const body = (entry.rendered?.html ?? '').replace(/<h([2-6]) id="[^"]*">/g, '<h$1>');
 const crumbs = [
   { name: 'Home', href: '/' },
   { name: 'Serviced accommodation', href: '/serviced-accommodation-management/' },
@@ -8,18 +14,12 @@ const crumbs = [
 ---
 
 <PageShell
-  title="Serviced accommodation management"
-  seoTitle="Serviced accommodation management | YourStayInn"
-  description="Management for serviced accommodation in Milton Keynes, Bedford and Northampton. Contractors, corporate guests and relocations."
-  lede="A furnished home, looked after between guests, for contractors, corporate stays and people relocating."
+  title={entry.data.title}
+  seoTitle={entry.data.seoTitle}
+  description={entry.data.description}
+  lede={entry.data.lede}
   crumbs={crumbs}
   extraLd={[serviceNode('Serviced accommodation management', 'Serviced accommodation management', '/serviced-accommodation-management/')]}
 >
-  <h2>Who stays</h2>
-  <p>Serviced accommodation is a furnished stay with the practical details handled: cleaning, linen, and someone to contact if something goes wrong. Typical guests around Milton Keynes, Bedford and Northampton include contractors on a project, corporate visitors, and households between homes.</p>
-  <h2>How it differs from a holiday let</h2>
-  <p>Leisure guests still stay, especially around events. The weekday pattern in this area is often work. That changes how a listing is written, how long a stay might be, and which weeknights matter. We price for that mix. We do not assume every night is a weekend city break.</p>
-  <h2>What you still decide</h2>
-  <p>You approve the written agreement before anything goes live, including house rules and the length of stay you will accept.</p>
-  <p>Guests looking for a stay can <a href="/stay/">send an enquiry</a>. Owners can <a href="/free-revenue-forecast/">request a forecast</a>.</p>
+  <Fragment set:html={body} />
 </PageShell>

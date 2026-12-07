@@ -1,5 +1,6 @@
 ---
 import Honeypot from './Honeypot.astro';
+import { options, pages, splitLink } from '../lib/content';
 
 interface Props {
   values?: {
@@ -9,9 +10,33 @@ interface Props {
     postcode?: string;
     bedrooms?: string;
   };
+  copy: typeof pages.forecast.form;
 }
 
-const { values = {} } = Astro.props;
+const { values = {}, copy } = Astro.props;
+// Submitted values stay fixed so forecast emails read the same; only the visible wording is editable.
+const propertyTypes = options(['House', 'Flat', 'Apartment', 'Other'], copy.step1.propertyTypeOptions);
+const furnished = options(['Yes', 'Partly', 'No'], copy.step1.furnishedOptions);
+const situations = options(
+  [
+    'Tenanted on a long let',
+    'Vacant',
+    'I self-manage short lets',
+    'With another management company',
+    'Just bought',
+    'Being refurbished',
+    'Thinking of buying',
+  ],
+  copy.step2.situationOptions,
+);
+const timelines = options(
+  ['As soon as possible', 'Within 1 month', '1 to 3 months', '3 to 6 months', 'Just researching'],
+  copy.step3.timelineOptions,
+);
+const parking = options(['Yes', 'No', 'Not sure'], copy.step3.parkingOptions);
+const outdoor = options(['Yes', 'No'], copy.step3.outdoorOptions);
+const consent = splitLink(copy.step4.consent);
+const contactMethods = options(['Phone', 'Email', 'WhatsApp'], copy.step4.contactMethodOptions);
 const bedrooms = values.bedrooms ?? '';
 ---
 
@@ -26,39 +51,36 @@ const bedrooms = values.bedrooms ?? '';
   <input type="hidden" name="form-name" value="revenue-forecast" />
   <input type="hidden" name="subject" value="New revenue forecast request (%{submissionId})" />
   <Honeypot />
-  <p class="progress" data-progress>Tell us about the property. All questions are on this page if the steps do not load.</p>
+  <p class="progress" data-progress>{copy.intro}</p>
 
   <fieldset data-step>
     <legend class="sr-only">Property</legend>
-    <h2 tabindex="-1">The property</h2>
+    <h2 tabindex="-1">{copy.step1.heading}</h2>
     <div class="fields two">
       <label class="field">
-        <span>Postcode</span>
+        <span>{copy.step1.postcodeLabel}</span>
         <input name="postcode" required autocomplete="postal-code" value={values.postcode ?? ''} />
       </label>
       <label class="field">
-        <span>Property type</span>
+        <span>{copy.step1.propertyTypeLabel}</span>
         <select name="propertyType" required>
-          <option value="">Choose one</option>
-          <option>House</option>
-          <option>Flat</option>
-          <option>Apartment</option>
-          <option>Other</option>
+          <option value="">{copy.chooseOne}</option>
+          {propertyTypes.map((option) => (option.label === option.value ? <option>{option.label}</option> : <option value={option.value}>{option.label}</option>))}
         </select>
       </label>
       <label class="field">
-        <span>Bedrooms</span>
+        <span>{copy.step1.bedroomsLabel}</span>
         <select name="bedrooms" required>
-          <option value="">Choose one</option>
+          <option value="">{copy.chooseOne}</option>
           {['Studio', '1', '2', '3', '4', '5', '6+'].map((option) => (
             <option selected={bedrooms === option} value={option}>{option}</option>
           ))}
         </select>
       </label>
       <label class="field">
-        <span>Bathrooms</span>
+        <span>{copy.step1.bathroomsLabel}</span>
         <select name="bathrooms" required>
-          <option value="">Choose one</option>
+          <option value="">{copy.chooseOne}</option>
           <option>1</option>
           <option>2</option>
           <option>3</option>
@@ -66,128 +88,109 @@ const bedrooms = values.bedrooms ?? '';
         </select>
       </label>
       <label class="field">
-        <span>Is it furnished?</span>
+        <span>{copy.step1.furnishedLabel}</span>
         <select name="furnished" required>
-          <option value="">Choose one</option>
-          <option>Yes</option>
-          <option>Partly</option>
-          <option>No</option>
+          <option value="">{copy.chooseOne}</option>
+          {furnished.map((option) => (option.label === option.value ? <option>{option.label}</option> : <option value={option.value}>{option.label}</option>))}
         </select>
       </label>
     </div>
     <div class="form-nav">
-      <button class="btn" type="button" data-next>Continue</button>
+      <button class="btn btn-enquiry" type="button" data-next>{copy.continueButton}</button>
     </div>
   </fieldset>
 
   <fieldset data-step>
     <legend class="sr-only">Current situation</legend>
-    <h2 tabindex="-1">Where things stand</h2>
+    <h2 tabindex="-1">{copy.step2.heading}</h2>
     <div class="fields">
       <fieldset class="field">
-        <legend>Current situation</legend>
-        {[
-          'Tenanted on a long let',
-          'Vacant',
-          'I self-manage short lets',
-          'With another management company',
-          'Just bought',
-          'Being refurbished',
-          'Thinking of buying',
-        ].map((option) => (
+        <legend>{copy.step2.situationLabel}</legend>
+        {situations.map((option) => (
           <label class="choice">
-            <input type="radio" name="situation" value={option} required />
-            <span>{option}</span>
+            <input type="radio" name="situation" value={option.value} required />
+            <span>{option.label}</span>
           </label>
         ))}
       </fieldset>
     </div>
     <div class="form-nav">
-      <button class="btn btn-ghost" type="button" data-prev>Back</button>
-      <button class="btn" type="button" data-next>Continue</button>
+      <button class="btn btn-ghost" type="button" data-prev>{copy.backButton}</button>
+      <button class="btn btn-enquiry" type="button" data-next>{copy.continueButton}</button>
     </div>
   </fieldset>
 
   <fieldset data-step>
     <legend class="sr-only">Practical details</legend>
-    <h2 tabindex="-1">Practical details</h2>
+    <h2 tabindex="-1">{copy.step3.heading}</h2>
     <div class="fields two">
       <label class="field">
-        <span>When might you want to start?</span>
+        <span>{copy.step3.timelineLabel}</span>
         <select name="timeline" required>
-          <option value="">Choose one</option>
-          <option>As soon as possible</option>
-          <option>Within 1 month</option>
-          <option>1 to 3 months</option>
-          <option>3 to 6 months</option>
-          <option>Just researching</option>
+          <option value="">{copy.chooseOne}</option>
+          {timelines.map((option) => (option.label === option.value ? <option>{option.label}</option> : <option value={option.value}>{option.label}</option>))}
         </select>
       </label>
       <label class="field">
-        <span>Parking</span>
+        <span>{copy.step3.parkingLabel}</span>
         <select name="parking" required>
-          <option value="">Choose one</option>
-          <option>Yes</option>
-          <option>No</option>
-          <option>Not sure</option>
+          <option value="">{copy.chooseOne}</option>
+          {parking.map((option) => (option.label === option.value ? <option>{option.label}</option> : <option value={option.value}>{option.label}</option>))}
         </select>
       </label>
       <label class="field">
-        <span>Outdoor space</span>
+        <span>{copy.step3.outdoorLabel}</span>
         <select name="outdoor" required>
-          <option value="">Choose one</option>
-          <option>Yes</option>
-          <option>No</option>
+          <option value="">{copy.chooseOne}</option>
+          {outdoor.map((option) => (option.label === option.value ? <option>{option.label}</option> : <option value={option.value}>{option.label}</option>))}
         </select>
       </label>
       <label class="field">
-        <span>Link to photos, if you have one (optional)</span>
+        <span>{copy.step3.photoLinkLabel}</span>
         <input name="photoLink" type="url" placeholder="https://" />
       </label>
     </div>
     <label class="field">
-      <span>Anything else we should know? (optional)</span>
+      <span>{copy.step3.notesLabel}</span>
       <textarea name="notes"></textarea>
     </label>
     <div class="form-nav">
-      <button class="btn btn-ghost" type="button" data-prev>Back</button>
-      <button class="btn" type="button" data-next>Continue</button>
+      <button class="btn btn-ghost" type="button" data-prev>{copy.backButton}</button>
+      <button class="btn btn-enquiry" type="button" data-next>{copy.continueButton}</button>
     </div>
   </fieldset>
 
   <fieldset data-step>
     <legend class="sr-only">Your details</legend>
-    <h2 tabindex="-1">How we reach you</h2>
+    <h2 tabindex="-1">{copy.step4.heading}</h2>
     <div class="fields two">
       <label class="field">
-        <span>Name</span>
+        <span>{copy.step4.nameLabel}</span>
         <input name="name" required autocomplete="name" value={values.name ?? ''} />
       </label>
       <label class="field">
-        <span>Email</span>
+        <span>{copy.step4.emailLabel}</span>
         <input name="email" type="email" required autocomplete="email" value={values.email ?? ''} />
       </label>
       <label class="field">
-        <span>Phone</span>
+        <span>{copy.step4.phoneLabel}</span>
         <input name="phone" type="tel" required autocomplete="tel" value={values.phone ?? ''} />
       </label>
       <label class="field">
-        <span>Preferred contact</span>
+        <span>{copy.step4.contactMethodLabel}</span>
         <select name="contactMethod" required>
-          <option value="">Choose one</option>
-          <option>Phone</option>
-          <option>Email</option>
-          <option>WhatsApp</option>
+          <option value="">{copy.chooseOne}</option>
+          {contactMethods.map((option) => (option.label === option.value ? <option>{option.label}</option> : <option value={option.value}>{option.label}</option>))}
         </select>
       </label>
     </div>
     <label class="choice consent">
       <input type="checkbox" name="consent" value="yes" required />
-      <span>I agree to YourStayInn contacting me about this forecast. See our <a href="/privacy-policy/">privacy policy</a>.</span>
+      <span>{consent.before}{consent.link && <a href="/privacy-policy/">{consent.link}</a>}{consent.after}</span>
     </label>
     <div class="form-nav">
-      <button class="btn btn-ghost" type="button" data-prev>Back</button>
-      <button class="btn" type="submit">Request my forecast</button>
+      <button class="btn btn-ghost" type="button" data-prev>{copy.backButton}</button>
+      <button class="btn btn-enquiry" type="submit">{copy.step4.submitButton}</button>
     </div>
   </fieldset>
 </form>

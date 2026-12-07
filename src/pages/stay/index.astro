@@ -1,37 +1,142 @@
 ---
-import PageShell from '../../components/PageShell.astro';
-import GuestForm from '../../components/GuestForm.astro';
+import BaseLayout from '../../layouts/BaseLayout.astro';
 import Photo from '../../components/Photo.astro';
-import apartment from '../../assets/placeholders/apartment.jpg';
+import Testimonials from '../../components/Testimonials.astro';
+import BookingForm from '../../components/BookingForm.astro';
 import bedroom from '../../assets/placeholders/bedroom.jpg';
+import corporate from '../../assets/stay/stay-corporate.jpg';
+import contractor from '../../assets/stay/stay-contractor.jpg';
+import relocation from '../../assets/stay/stay-relocation.jpg';
+import family from '../../assets/stay/stay-family.jpg';
+import { pages, shared } from '../../lib/content';
+
+const copy = pages.stay;
 const crumbs = [
   { name: 'Home', href: '/' },
   { name: 'Book Your Stay', href: '/stay/' },
 ];
+
+// Photos and the booking-type value each card preselects in the form stay fixed here, by position.
+const cardFixed = [
+  { choice: 'Corporate stay', image: corporate },
+  { choice: 'Contractor accommodation', image: contractor },
+  { choice: 'Relocation stay', image: relocation },
+  { choice: 'Insurance / temporary accommodation', image: family },
+];
+const stayTypes = copy.whatWeArrange.cards.map((card, index) => ({ ...card, ...cardFixed[index] }));
+const reviews = shared.guestReviews.reviews.map((review) => ({
+  quote: review.quote,
+  attribution: review.name,
+  credit: review.credit,
+}));
 ---
 
-<PageShell
-  title="Book your stay"
-  seoTitle="Book a short stay | YourStayInn"
-  description="Enquire about a serviced stay in Milton Keynes, Bedford or Northampton. Contractors, corporate, relocation and leisure."
-  lede="Tell us the town and the dates. We will reply. This form does not confirm a booking."
+<BaseLayout
+  title={copy.seo.title}
+  description={copy.seo.description}
   crumbs={crumbs}
-  showCta={false}
 >
-  <div class="split">
-    <Photo src={apartment} alt="Bright living room with a grey sofa, bookshelves and houseplants." sizes="(min-width: 960px) 480px, 100vw" ratio="4 / 3" />
-    <Photo src={bedroom} alt="Bed with white linen, a wooden bedside table and a small lamp." sizes="(min-width: 960px) 480px, 100vw" ratio="3 / 2" />
-  </div>
-  <h2>Who the stays are for</h2>
-  <ul>
-    <li>Contractors on a job</li>
-    <li>Corporate guests</li>
-    <li>People relocating</li>
-    <li>Leisure stays</li>
-  </ul>
-  <p>We cover Milton Keynes, Bedford and Northampton. Send the dates and we will reply about availability.</p>
-  <div class="form-card">
-    <h2>Guest enquiry</h2>
-    <GuestForm />
-  </div>
-</PageShell>
+  <section class="wrap hero stay-hero">
+    <div class="hero-copy">
+      <h1>{copy.hero.heading}</h1>
+      <p class="lede">{copy.hero.lede}</p>
+      <p class="stay-audience">{copy.hero.audience}</p>
+      <div class="cluster">
+        <a class="btn btn-enquiry" href="#booking-enquiry">{copy.hero.button}</a>
+      </div>
+      <ul class="proof">
+        {copy.hero.proofPoints.map((point) => (
+          <li>
+            <svg width="18" height="18" viewBox="0 0 20 20" aria-hidden="true"><path d="M4 10.5 8 14.5 16 6" fill="none" stroke="#0B2D52" stroke-width="1.8" /></svg>
+            {point}
+          </li>
+        ))}
+      </ul>
+    </div>
+    <Photo
+      src={bedroom}
+      alt={copy.hero.imageAlt}
+      sizes="(min-width: 960px) 520px, 100vw"
+      priority
+    />
+  </section>
+
+  <section class="section section-pale" id="what-we-arrange" aria-labelledby="arrange-heading">
+    <div class="wrap">
+      <h2 id="arrange-heading">{copy.whatWeArrange.heading}</h2>
+      <p class="lede">{copy.whatWeArrange.lede}</p>
+      <div class="stay-grid">
+        {stayTypes.map((item) => (
+          <article class="stay-card">
+            <Photo src={item.image} alt={item.imageAlt} sizes="(min-width: 960px) 520px, (min-width: 720px) 50vw, 100vw" ratio="3 / 2" />
+            <div class="stay-card-body">
+              <h3>{item.title}</h3>
+              <p>{item.text}</p>
+              <p class="stay-example">{item.example}</p>
+              <a class="btn btn-ghost" href="#booking-enquiry" data-booking-choice={item.choice}>{copy.whatWeArrange.cardButton}</a>
+            </div>
+          </article>
+        ))}
+      </div>
+    </div>
+  </section>
+
+  <section class="section network-band" id="property-network" aria-labelledby="network-heading">
+    <div class="wrap">
+      <p class="network-tag">{copy.network.tag}</p>
+      <h2 id="network-heading">{copy.network.heading}</h2>
+      <div class="network-grid">
+        <div class="network-copy">
+          <p class="network-lead">{copy.network.lead}</p>
+          <p>{copy.network.paragraph}</p>
+          <p class="network-note">{copy.network.note}</p>
+          <a class="btn btn-enquiry" href="#booking-enquiry">{copy.network.button}</a>
+        </div>
+        <ul class="network-points">
+          {copy.network.points.map((point) => (
+            <li>
+              <h3>{point.title}</h3>
+              <p>{point.text}</p>
+            </li>
+          ))}
+        </ul>
+      </div>
+    </div>
+  </section>
+
+  <section class="section how-works how-light" id="how-it-works" aria-labelledby="how-heading">
+    <div class="wrap">
+      <h2 id="how-heading">{copy.howItWorks.heading}</h2>
+      <ol class="steps">
+        {copy.howItWorks.steps.map((step, index) => (
+          <li>
+            <span class="step-n">{index + 1}</span>
+            <div>
+              <h3>{step.title}</h3>
+              <p>{step.text}</p>
+            </div>
+          </li>
+        ))}
+      </ol>
+      <a class="btn btn-enquiry" href="#booking-enquiry">{copy.howItWorks.button}</a>
+    </div>
+  </section>
+
+  <Testimonials
+    id="stay-reviews-heading"
+    sectionId="reviews"
+    heading={copy.reviews.heading}
+    carouselLabel={shared.guestReviews.carouselLabel}
+    reviews={reviews}
+  />
+
+  <section class="section section-pale scroll-target" id="booking-enquiry" aria-labelledby="enquiry-heading">
+    <div class="wrap-narrow">
+      <h2 id="enquiry-heading">{copy.enquiry.heading}</h2>
+      <p class="lede">{copy.enquiry.lede}</p>
+      <div class="form-card">
+        <BookingForm copy={copy.enquiry.form} />
+      </div>
+    </div>
+  </section>
+</BaseLayout>

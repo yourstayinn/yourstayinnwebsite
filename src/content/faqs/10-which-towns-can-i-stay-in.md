@@ -4,4 +4,4 @@ audience: guest
 order: 10
 ---
 
-Milton Keynes, Bedford and Northampton. If you need somewhere else nearby, say so in the enquiry and we will tell you if we can help.
+We can arrange stays anywhere in the UK. We source accommodation nationwide through our property network, so tell us the location you need in your enquiry.

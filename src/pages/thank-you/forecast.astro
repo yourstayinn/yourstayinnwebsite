@@ -1,10 +1,13 @@
 ---
 import BaseLayout from '../../layouts/BaseLayout.astro';
+import { pages } from '../../lib/content';
+
+const copy = pages.thankYou.forecast;
 ---
-<BaseLayout title="Forecast request received | YourStayInn" description="We have received your revenue forecast request." noindex={true} showMobileBar={false}>
+<BaseLayout title={copy.seoTitle} description={copy.seoDescription} noindex={true} showMobileBar={false}>
   <div class="section"><div class="wrap-narrow">
-    <h1>Thank you. We have your forecast request.</h1>
-    <p>We will read what you sent and come back to you. There is no instant figure. If you do not hear from us, email hello@yourstayinn.com and mention your postcode.</p>
-    <a class="btn" href="/">Back to the homepage</a>
+    <h1>{copy.heading}</h1>
+    <p>{copy.text}</p>
+    <a class="btn" href="/">{copy.button}</a>
   </div></div>
 </BaseLayout>

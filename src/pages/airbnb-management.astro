@@ -1,6 +1,12 @@
 ---
+import { getEntry } from 'astro:content';
 import PageShell from '../components/PageShell.astro';
 import { serviceNode } from '../lib/seo';
+
+const entry = await getEntry('morePages', 'airbnb-management');
+if (!entry) throw new Error('Missing page content: airbnb-management');
+// Markdown headings get automatic ids; these pages never had them, so they are removed to keep the markup unchanged.
+const body = (entry.rendered?.html ?? '').replace(/<h([2-6]) id="[^"]*">/g, '<h$1>');
 const crumbs = [
   { name: 'Home', href: '/' },
   { name: 'Airbnb management', href: '/airbnb-management/' },
@@ -8,27 +14,12 @@ const crumbs = [
 ---
 
 <PageShell
-  title="Airbnb management for landlords"
-  seoTitle="Airbnb management for landlords | YourStayInn"
-  description="End-to-end Airbnb management for landlords near Milton Keynes. Listing, guest care, cleaning and monthly payouts. Free revenue forecast."
-  lede="We prepare the listing, look after the guests and the cleans, and send you one monthly payout."
+  title={entry.data.title}
+  seoTitle={entry.data.seoTitle}
+  description={entry.data.description}
+  lede={entry.data.lede}
   crumbs={crumbs}
   extraLd={[serviceNode('Airbnb management', 'Short-let and Airbnb property management', '/airbnb-management/')]}
 >
-  <h2>What the service covers</h2>
-  <p>Airbnb management at YourStayInn means the property is professionally looked after between stays, not left for you to turn around. We set the nightly rates, keep the listing current, and deal with guest questions.</p>
-  <ul>
-    <li>Listing copy and photographs</li>
-    <li>Pricing through the year, including local events</li>
-    <li>Distribution on booking platforms, including Airbnb, plus direct enquiries</li>
-    <li>Guest vetting and communication during the stay</li>
-    <li>Cleaning, linen and a check after every stay</li>
-    <li>Maintenance arranged and reported to you</li>
-    <li>A monthly statement and payout</li>
-  </ul>
-  <h2>Where we do this</h2>
-  <p>Milton Keynes, Bedford and Northampton, and other homes within about 45 minutes of Milton Keynes if the forecast says we can look after them properly. See the <a href="/locations/">areas we cover</a>.</p>
-  <h2>The forecast</h2>
-  <p>A forecast is an estimate for your property, not a guarantee of income. If short letting is a poor fit, we will say so.</p>
-  <p>Related: <a href="/serviced-accommodation-management/">serviced accommodation</a>, <a href="/direct-bookings/">direct bookings</a>, <a href="/guides/preparing-a-property-for-short-letting/">preparing a property</a>.</p>
+  <Fragment set:html={body} />
 </PageShell>

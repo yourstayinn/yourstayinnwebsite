@@ -1,0 +1,21 @@
+{
+  "seo": {
+    "title": "FAQs for landlords and guests | YourStayInn",
+    "description": "Answers for property owners and guests about areas, forecasts, fees, direct bookings and how to enquire about a stay."
+  },
+  "hero": {
+    "heading": "Questions, answered",
+    "lede": "Plain answers for property owners and guests. Choose the group that fits you."
+  },
+  "questionsCountLabel": "questions",
+  "owners": {
+    "heading": "For property owners",
+    "text": "Areas, forecasts, fees and what management involves, for landlords thinking about short letting.",
+    "link": "See our services"
+  },
+  "guests": {
+    "heading": "For guests",
+    "text": "How to enquire about a stay anywhere in the UK, and what to tell us, for anyone arranging furnished accommodation.",
+    "link": "Tell us about your stay"
+  }
+}

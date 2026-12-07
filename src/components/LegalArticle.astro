@@ -1,6 +1,7 @@
 ---
 import { getEntry, render } from 'astro:content';
 import PageShell from './PageShell.astro';
+import { isPreviewContext } from '../lib/site';
 
 interface Props {
   id: string;
@@ -9,6 +10,9 @@ const { id } = Astro.props;
 const entry = await getEntry('legal', id);
 if (!entry) throw new Error(`Missing legal entry: ${id}`);
 const { Content } = await render(entry);
+// Policy wording is a draft until the owner approves it (see placeholder-register.md, P19).
+const draftPolicies = ['privacy-policy', 'terms-of-service', 'cookie-policy'];
+const showDraftBanner = draftPolicies.includes(id) && isPreviewContext();
 const crumbs = [
   { name: 'Home', href: '/' },
   { name: entry.data.title, href: `/${id}/` },
@@ -23,6 +27,9 @@ const crumbs = [
   crumbs={crumbs}
   showCta={false}
 >
+  {showDraftBanner && (
+    <p class="draft-banner" role="note"><strong>Draft – pending review.</strong> This wording has not been approved yet. Items in [square brackets] need confirming before publishing.</p>
+  )}
   <p>Last updated {entry.data.updatedDate.toLocaleDateString('en-GB', { day: 'numeric', month: 'long', year: 'numeric' })}.</p>
   <Content />
 </PageShell>

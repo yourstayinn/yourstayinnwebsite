@@ -1,0 +1,41 @@
+{
+  "tagline": "Full service UK serviced accommodation & Airbnb management.",
+  "columns": [
+    {
+      "heading": "Services",
+      "links": [
+        "Direct bookings",
+        "Our services",
+        "What we handle",
+        "How it works",
+        "Landlord FAQs"
+      ]
+    },
+    {
+      "heading": "Book Your Stay",
+      "links": [
+        "What we can arrange",
+        "Our property network",
+        "How it works",
+        "Guest reviews",
+        "Tell us about your stay"
+      ]
+    },
+    {
+      "heading": "Company",
+      "links": [
+        "About",
+        "Guides",
+        "Contact"
+      ]
+    }
+  ],
+  "companyNumberLabel": "Company number",
+  "registeredOfficeLabel": "Registered office:",
+  "rightsReserved": "All rights reserved.",
+  "legalLinks": [
+    "Privacy Policy",
+    "Terms of Service",
+    "Cookie Policy"
+  ]
+}

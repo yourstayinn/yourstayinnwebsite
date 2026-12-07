@@ -1,0 +1,33 @@
+---
+import { site, telHref } from '../lib/site';
+import { shared } from '../lib/content';
+
+interface Props {
+  id?: string;
+  tone?: 'white' | 'champagne';
+}
+
+const { id = 'start-forecast', tone = 'white' } = Astro.props;
+const copy = shared.forecastBox;
+---
+
+<section class:list={['section', 'scroll-target', { 'section-pale': tone === 'champagne' }]} id={id}>
+  <div class="wrap forecast-start">
+    <div>
+      <h2>{copy.heading}</h2>
+      <p>{copy.text}</p>
+      <p>{copy.callPrefix} <a href={telHref()}>{site.phoneDisplay}</a>.</p>
+    </div>
+    <form class="forecast-pill" action="/free-revenue-forecast/" method="get">
+      <label class="field pill-field">
+        <span class="visually-hidden">{copy.fieldLabel}</span>
+        <svg class="pill-icon" width="22" height="22" viewBox="0 0 24 24" aria-hidden="true" focusable="false">
+          <path d="M12 21s-6.5-5.9-6.5-11a6.5 6.5 0 0 1 13 0c0 5.1-6.5 11-6.5 11Z" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round" />
+          <circle cx="12" cy="10" r="2.3" fill="none" stroke="currentColor" stroke-width="1.7" />
+        </svg>
+        <input name="postcode" required autocomplete="postal-code" placeholder={copy.fieldPlaceholder} />
+      </label>
+      <button class="btn btn-enquiry" type="submit">{copy.button}</button>
+    </form>
+  </div>
+</section>

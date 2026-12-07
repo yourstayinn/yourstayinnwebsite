@@ -1,5 +1,5 @@
 ---
-import { getCollection, render } from 'astro:content';
+import { getCollection, getEntry, render } from 'astro:content';
 import PageShell from '../../components/PageShell.astro';
 import { serviceNode } from '../../lib/seo';
 
@@ -13,6 +13,7 @@ export async function getStaticPaths() {
 
 const { entry } = Astro.props;
 const { Content } = await render(entry);
+const areasPage = await getEntry('morePages', 'areas');
 const crumbs = [
   { name: 'Home', href: '/' },
   { name: 'Areas', href: '/locations/' },
@@ -29,7 +30,7 @@ const crumbs = [
   extraLd={[serviceNode(`${entry.data.town} short-let management`, 'Local short-let management', `/locations/${entry.id}/`)]}
 >
   <Content />
-  <h2>Other towns</h2>
+  <h2>{areasPage?.data.otherTownsHeading ?? 'Other towns'}</h2>
   <p>
     <a href="/locations/milton-keynes/">Milton Keynes</a>,
     <a href="/locations/bedford/">Bedford</a>,

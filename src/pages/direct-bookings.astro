@@ -1,6 +1,12 @@
 ---
+import { getEntry } from 'astro:content';
 import PageShell from '../components/PageShell.astro';
 import { serviceNode } from '../lib/seo';
+
+const entry = await getEntry('morePages', 'direct-bookings');
+if (!entry) throw new Error('Missing page content: direct-bookings');
+// Markdown headings get automatic ids; these pages never had them, so they are removed to keep the markup unchanged.
+const body = (entry.rendered?.html ?? '').replace(/<h([2-6]) id="[^"]*">/g, '<h$1>');
 const crumbs = [
   { name: 'Home', href: '/' },
   { name: 'Direct bookings', href: '/direct-bookings/' },
@@ -8,18 +14,12 @@ const crumbs = [
 ---
 
 <PageShell
-  title="Direct bookings for landlords"
-  seoTitle="Direct bookings for landlords | YourStayInn"
-  description="Why direct bookings matter for landlords. Repeat corporate guests, and less reliance on a single booking platform."
-  lede="A stay that comes straight to us is not tied to a single booking site. That is the point of direct bookings."
+  title={entry.data.title}
+  seoTitle={entry.data.seoTitle}
+  description={entry.data.description}
+  lede={entry.data.lede}
   crumbs={crumbs}
   extraLd={[serviceNode('Direct bookings', 'Direct booking management for short lets', '/direct-bookings/')]}
 >
-  <h2>Why they matter</h2>
-  <p>If every night depends on one platform, a rule change or a ranking drop lands entirely on you. Direct enquiries, especially from a contractor team or a company that already knows the property, give you another route.</p>
-  <p>On those stays you are not paying that platform’s commission.</p>
-  <h2>How a guest enquires</h2>
-  <p>A guest uses <a href="/stay/">Book Your Stay</a>, tells us the town and the dates, and we reply. A confirmed stay is agreed with you through the management service. An enquiry is not a reservation.</p>
-  <h2>What does not change</h2>
-  <p>Direct guests are still vetted. The property is still cleaned between stays. You still get one monthly statement. Read <a href="/guides/how-direct-bookings-work/">the guide</a> for a longer explanation.</p>
+  <Fragment set:html={body} />
 </PageShell>

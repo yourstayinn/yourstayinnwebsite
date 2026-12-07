@@ -1,10 +1,13 @@
 ---
 import BaseLayout from '../../layouts/BaseLayout.astro';
+import { pages } from '../../lib/content';
+
+const copy = pages.thankYou.stay;
 ---
-<BaseLayout title="Stay enquiry received | YourStayInn" description="We have received your stay enquiry. It is not a confirmed booking." noindex={true} showMobileBar={false}>
+<BaseLayout title={copy.seoTitle} description={copy.seoDescription} noindex={true} showMobileBar={false}>
   <div class="section"><div class="wrap-narrow">
-    <h1>Thank you. We have your stay enquiry.</h1>
-    <p>This is not a confirmed booking. We will reply about dates and availability. If you need to add something, email hello@yourstayinn.com.</p>
-    <a class="btn" href="/stay/">Back to Book Your Stay</a>
+    <h1>{copy.heading}</h1>
+    <p>{copy.text}</p>
+    <a class="btn" href="/stay/">{copy.button}</a>
   </div></div>
 </BaseLayout>

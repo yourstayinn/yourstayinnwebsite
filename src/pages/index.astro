@@ -3,66 +3,42 @@ import BaseLayout from '../layouts/BaseLayout.astro';
 import Photo from '../components/Photo.astro';
 import Comparison from '../components/Comparison.astro';
 import Testimonials from '../components/Testimonials.astro';
-import { site, includedServices, steps, telHref } from '../lib/site';
+import ForecastStart from '../components/ForecastStart.astro';
 import { faqNode } from '../lib/seo';
-import { getCollection } from 'astro:content';
+import { pages } from '../lib/content';
 import livingRoom from '../assets/placeholders/living-room.jpg';
 
-const faqOrder = [
-  'What is included in the management service?',
-  'How is the management fee agreed?',
-  'Is short-term letting right for every property?',
-  'How do I get a revenue forecast?',
-];
-const faqEntries = await getCollection('faqs');
-const faqs = faqOrder
-  .map((question) => faqEntries.find((entry) => entry.data.question === question))
-  .filter((entry) => entry !== undefined);
-
-const faqLd = faqNode(
-  faqs.map((entry) => ({
-    question: entry.data.question,
-    answer: entry.body ?? '',
-  })),
-);
+const copy = pages.home;
+const faqs = copy.faqs.questions;
+const faqLd = faqNode(faqs);
 ---
 
 <BaseLayout
-  title="Airbnb management for landlords | YourStayInn"
-  description="Fully managed short-let and Airbnb management for landlords in the UK. Request a free revenue forecast."
+  title={copy.seo.title}
+  description={copy.seo.description}
   extraLd={[faqLd]}
 >
   <section class="wrap hero">
     <div class="hero-copy">
-      <h1>Airbnb and serviced accommodation management, fully looked after.</h1>
-      <p class="lede">Fully managed, end to end, from listing to linen. You simply receive your income each month.</p>
+      <h1>{copy.hero.heading}</h1>
+      <p class="lede">{copy.hero.lede}</p>
       <div class="cluster">
-        <a class="btn btn-enquiry" href="#start-forecast">Get My Free Revenue Forecast</a>
-        <a class="btn btn-ghost" href="#how-it-works">How it works</a>
+        <a class="btn btn-enquiry" href="#start-forecast">{copy.hero.primaryButton}</a>
+        <a class="btn btn-ghost" href="#how-it-works">{copy.hero.secondaryButton}</a>
       </div>
       <ul class="proof">
-        <li>
-          <svg width="18" height="18" viewBox="0 0 20 20" aria-hidden="true"><path d="M4 10.5 8 14.5 16 6" fill="none" stroke="#0B2D52" stroke-width="1.8" /></svg>
-          Fully managed
-        </li>
-        <li>
-          <svg width="18" height="18" viewBox="0 0 20 20" aria-hidden="true"><path d="M4 10.5 8 14.5 16 6" fill="none" stroke="#0B2D52" stroke-width="1.8" /></svg>
-          Listed on 20+ platforms
-        </li>
-        <li>
-          <svg width="18" height="18" viewBox="0 0 20 20" aria-hidden="true"><path d="M4 10.5 8 14.5 16 6" fill="none" stroke="#0B2D52" stroke-width="1.8" /></svg>
-          Direct booking specialists
-        </li>
-        <li>
-          <svg width="18" height="18" viewBox="0 0 20 20" aria-hidden="true"><path d="M4 10.5 8 14.5 16 6" fill="none" stroke="#0B2D52" stroke-width="1.8" /></svg>
-          Monthly payouts
-        </li>
+        {copy.hero.proofPoints.map((point) => (
+          <li>
+            <svg width="18" height="18" viewBox="0 0 20 20" aria-hidden="true"><path d="M4 10.5 8 14.5 16 6" fill="none" stroke="#0B2D52" stroke-width="1.8" /></svg>
+            {point}
+          </li>
+        ))}
       </ul>
-      <p class="guest-line">Looking for somewhere to stay? <a href="/stay/">Book Your Stay</a></p>
+      <p class="guest-line">{copy.hero.guestLineText} <a href="/stay/">{copy.hero.guestLineLink}</a></p>
     </div>
     <Photo
       src={livingRoom}
-      alt="Sunlit living room with a tan sofa, pale chairs and a large window."
+      alt={copy.hero.imageAlt}
       sizes="(min-width: 960px) 520px, 100vw"
       priority
     />
@@ -85,28 +61,27 @@ const faqLd = faqNode(
 
   <section class="section section-pale why-switch">
     <div class="wrap">
-      <h2>Why landlords are switching</h2>
-      <p>Costs of owning a rental have risen, and the rules for private tenancies in England are changing. Many landlords are looking again at how a property is let. Short-term and serviced stays work differently from a standard tenancy. They are not right for every home, and this is not legal advice.</p>
-      <p>YourStayInn is based around Bedford and Milton Keynes and works with landlords across the UK. If you want the day-to-day handled, start with a forecast. We will tell you honestly if your property is not a fit. Read the <a href="/guides/short-let-rules-england/">short-let rules guide</a> for the current public position.</p>
+      <h2>{copy.whySwitch.heading}</h2>
+      {copy.whySwitch.paragraphs.map((paragraph) => <p>{paragraph}</p>)}
     </div>
   </section>
 
   <section class="section">
     <div class="wrap">
-      <h2>Long let or short let? See how they compare.</h2>
-      <p class="lede">A standard tenancy means one rent and one household. Professionally managed short-term letting works in a different way. Here is what changes when YourStayInn looks after your property.</p>
-      <Comparison />
-      <p class="footnote">Short-term letting isn't right for every property. Your free revenue forecast will show whether it suits yours, and we'll tell you honestly if it doesn't.</p>
-      <a class="btn btn-enquiry" href="#start-forecast">Get My Free Revenue Forecast</a>
+      <h2>{copy.comparison.heading}</h2>
+      <p class="lede">{copy.comparison.lede}</p>
+      <Comparison copy={copy.comparison} />
+      <p class="footnote">{copy.comparison.footnote}</p>
+      <a class="btn btn-enquiry" href="#start-forecast">{copy.comparison.button}</a>
     </div>
   </section>
 
   <section class="section section-pale">
     <div class="wrap">
-      <h2>What's included</h2>
-      <p class="lede">From creating your listing to sending your monthly payout, we take care of the day-to-day work of running your short let. You’ll know who’s looking after your property and have a clear view of how it’s performing, without having to manage every booking yourself.</p>
+      <h2>{copy.included.heading}</h2>
+      <p class="lede">{copy.included.lede}</p>
       <div class="card-grid eight">
-        {includedServices.map((item) => (
+        {copy.included.cards.map((item) => (
           <article class="card">
             <h3>{item.title}</h3>
             <p>{item.text}</p>
@@ -118,11 +93,11 @@ const faqLd = faqNode(
 
   <section class="section how-works" id="how-it-works">
     <div class="wrap">
-      <h2>How it works</h2>
+      <h2>{copy.howItWorks.heading}</h2>
       <ol class="steps">
-        {steps.map((step) => (
+        {copy.howItWorks.steps.map((step, index) => (
           <li>
-            <span class="step-n">{step.n}</span>
+            <span class="step-n">{index + 1}</span>
             <div>
               <h3>{step.title}</h3>
               <p>{step.text}</p>
@@ -130,41 +105,26 @@ const faqLd = faqNode(
           </li>
         ))}
       </ol>
-      <a class="btn btn-enquiry" href="#start-forecast">Get My Free Revenue Forecast</a>
+      <a class="btn btn-enquiry" href="#start-forecast">{copy.howItWorks.button}</a>
     </div>
   </section>
 
-  <Testimonials />
+  <Testimonials heading={copy.reviews.heading} placeholderQuote={copy.reviews.placeholderQuote} placeholderByline={copy.reviews.placeholderByline} />
 
   <section class="section section-pale">
     <div class="wrap">
-      <h2>Questions landlords ask</h2>
+      <h2>{copy.faqs.heading}</h2>
       <div class="faq-list faq-rows">
         {faqs.map((entry) => (
           <details>
-            <summary>{entry.data.question}</summary>
-            <p>{entry.body}</p>
+            <summary>{entry.question}</summary>
+            <p>{entry.answer}</p>
           </details>
         ))}
       </div>
-      <p><a href="/faqs/">Read all FAQs</a></p>
+      <p class="faq-all"><a class="btn btn-ghost" href="/faqs/">{copy.faqs.allFaqsButton}</a></p>
     </div>
   </section>
 
-  <section class="section" id="start-forecast">
-    <div class="wrap forecast-start">
-      <div>
-        <h2>Where is the property?</h2>
-        <p>A postcode or town is enough to start. You add the rest on the next page. There is no instant figure, and no obligation.</p>
-        <p>Or call <a href={telHref()}>{site.phoneDisplay}</a>.</p>
-      </div>
-      <form action="/free-revenue-forecast/" method="get">
-        <label class="field">
-          <span>Postcode or town</span>
-          <input name="postcode" required autocomplete="postal-code" />
-        </label>
-        <button class="btn btn-enquiry" type="submit">Get My Free Revenue Forecast</button>
-      </form>
-    </div>
-  </section>
+  <ForecastStart />
 </BaseLayout>

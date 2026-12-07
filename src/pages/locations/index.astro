@@ -1,8 +1,14 @@
 ---
+import { getEntry } from 'astro:content';
 import PageShell from '../../components/PageShell.astro';
 import { getCollection } from 'astro:content';
 
 const locations = (await getCollection('locations')).sort((a, b) => a.data.order - b.data.order);
+
+const entry = await getEntry('morePages', 'areas');
+if (!entry) throw new Error('Missing page content: areas');
+// Markdown headings get automatic ids; these pages never had them, so they are removed to keep the markup unchanged.
+const body = (entry.rendered?.html ?? '').replace(/<h([2-6]) id="[^"]*">/g, '<h$1>');
 const crumbs = [
   { name: 'Home', href: '/' },
   { name: 'Areas', href: '/locations/' },
@@ -10,10 +16,10 @@ const crumbs = [
 ---
 
 <PageShell
-  title="Areas we cover"
-  seoTitle="Areas we cover around Milton Keynes | YourStayInn"
-  description="Short-let management in Milton Keynes, Bedford and Northampton. If you are within about 45 minutes of Milton Keynes, ask us."
-  lede="Milton Keynes, Bedford and Northampton. If you are within about 45 minutes of Milton Keynes, send us the postcode."
+  title={entry.data.title}
+  seoTitle={entry.data.seoTitle}
+  description={entry.data.description}
+  lede={entry.data.lede}
   crumbs={crumbs}
 >
   <div class="area-grid">
@@ -22,10 +28,9 @@ const crumbs = [
         <p class="kicker">{location.data.county}</p>
         <h3>{location.data.town}</h3>
         <p>{location.data.intro}</p>
-        <span>Airbnb management in {location.data.town}</span>
+        <span>{entry.data.cardLinkPrefix} {location.data.town}</span>
       </a>
     ))}
   </div>
-  <h2>Within about 45 minutes of Milton Keynes?</h2>
-  <p>Send the postcode with a <a href="/free-revenue-forecast/">forecast request</a>. We will tell you if we can look after the property properly. Distance on its own is not a yes.</p>
+  <Fragment set:html={body} />
 </PageShell>

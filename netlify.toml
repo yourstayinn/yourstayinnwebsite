@@ -1,16 +1,19 @@
 "$schema" = "https://open-api.netlify.com/netlify.schema.json"
 
 [build]
-  command = "npm run build && cp deploy/headers-production.txt dist/_headers"
+  command = "npm run build && node scripts/copy-headers.mjs"
   publish = "dist"
 
 [build.environment]
   NODE_VERSION = "22"
 
-# Production HTML is indexable. Thank-you, admin and the 404 carry their own
-# noindex header inside deploy/headers-production.txt.
+# Production HTML is indexable only when the site's main address is yourstayinn.com.
+# The preview site (yourstayinn-preview) also builds in the production context, so
+# scripts/copy-headers.mjs picks the noindex headers there (see src/lib/deploy-target.mjs).
+# Thank-you, admin and the 404 carry their own noindex header inside
+# deploy/headers-production.txt.
 [context.production]
-  command = "npm run build && cp deploy/headers-production.txt dist/_headers"
+  command = "npm run build && node scripts/copy-headers.mjs"
 
 # Deploy Previews and branch deploys are noindex. Netlify applies [[headers]]
 # globally, not per context, so the preview X-Robots-Tag lives in a headers
@@ -21,20 +24,15 @@
 [context.branch-deploy]
   command = "npm run build && cp deploy/headers-preview.txt dist/_headers"
 
-[functions]
-  directory = "netlify/functions"
-  node_bundler = "esbuild"
-
-# Decap CMS GitHub sign-in. The functions read secrets at runtime.
-# They are not used for ordinary page views.
+# The terms page moved from /terms/ to /terms-of-service/ (edit8).
 [[redirects]]
-  from = "/api/decap-auth"
-  to = "/.netlify/functions/decap-auth"
-  status = 200
+  from = "/terms"
+  to = "/terms-of-service/"
+  status = 301
   force = true
 
 [[redirects]]
-  from = "/api/decap-callback"
-  to = "/.netlify/functions/decap-callback"
-  status = 200
+  from = "/terms/"
+  to = "/terms-of-service/"
+  status = 301
   force = true

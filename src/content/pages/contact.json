@@ -1,0 +1,35 @@
+{
+  "seo": {
+    "title": "Contact YourStayInn | YourStayInn",
+    "description": "Call, email or send a landlord enquiry to YourStayInn. Phone 0330 088 6036. Email hello@yourstayinn.com."
+  },
+  "hero": {
+    "heading": "Contact YourStayInn",
+    "lede": "For a revenue forecast, use the forecast form. For anything else, use the details below."
+  },
+  "details": {
+    "heading": "Get in touch",
+    "phoneLabel": "Phone",
+    "emailLabel": "Email",
+    "forecastLine": "For a forecast, start with the [free revenue forecast].",
+    "stayLine": "Need accommodation? [Tell us about your stay]."
+  },
+  "enquiry": {
+    "heading": "Landlord enquiry",
+    "form": {
+      "nameLabel": "Name",
+      "emailLabel": "Email",
+      "phoneLabel": "Phone",
+      "reasonLabel": "Reason",
+      "chooseOne": "Choose one",
+      "reasonOptions": [
+        "New management enquiry",
+        "I already work with YourStayInn",
+        "Something else"
+      ],
+      "messageLabel": "Message",
+      "consent": "I agree to YourStayInn contacting me about this enquiry. See our [privacy policy].",
+      "submitButton": "Send enquiry"
+    }
+  }
+}

@@ -1,0 +1,140 @@
+---
+import Honeypot from './Honeypot.astro';
+import { linked, options, pages } from '../lib/content';
+
+interface Props {
+  copy: typeof pages.stay.enquiry.form;
+}
+const { copy } = Astro.props;
+// Submitted values stay fixed (the cards on /stay/ preselect them); only the visible wording is editable.
+const bookingTypes = options(
+  ['Corporate stay', 'Contractor accommodation', 'Relocation stay', 'Insurance / temporary accommodation', 'Other'],
+  copy.bookingTypeOptions,
+);
+---
+
+<form
+  class="booking-form"
+  name="booking-enquiry"
+  method="POST"
+  action="/thank-you/stay/"
+  data-netlify="true"
+  netlify-honeypot="bot-field"
+  data-booking-form
+>
+  <input type="hidden" name="form-name" value="booking-enquiry" />
+  <input type="hidden" name="subject" value="New booking enquiry (%{submissionId})" />
+  <Honeypot />
+
+  <fieldset>
+    <legend class="form-legend">{copy.aboutYouHeading}</legend>
+    <div class="fields two">
+      <label class="field"><span>{copy.nameLabel}</span><input name="name" required autocomplete="name" /></label>
+      <label class="field"><span>{copy.emailLabel}</span><input name="email" type="email" required autocomplete="email" inputmode="email" /></label>
+      <label class="field"><span>{copy.phoneLabel}</span><input name="phone" type="tel" required autocomplete="tel" inputmode="tel" /></label>
+      <label class="field"><span>{copy.companyLabel}</span><input name="company" autocomplete="organization" /></label>
+    </div>
+    <label class="choice booking-choice">
+      <input type="checkbox" name="onBehalf" value="yes" />
+      <span>{copy.onBehalfLabel}</span>
+    </label>
+  </fieldset>
+
+  <fieldset>
+    <legend class="form-legend">{copy.theStayHeading}</legend>
+    <div class="fields two">
+      <label class="field">
+        <span>{copy.locationLabel}</span>
+        <input name="location" required autocomplete="postal-code" placeholder={copy.locationPlaceholder} />
+      </label>
+      <label class="field">
+        <span>{copy.guestsLabel}</span>
+        <input name="guests" type="number" inputmode="numeric" min="1" max="50" required />
+      </label>
+      <label class="field">
+        <span>{copy.checkinLabel}</span>
+        <input name="checkin" type="date" required data-checkin />
+      </label>
+      <label class="field">
+        <span>{copy.checkoutLabel}</span>
+        <input name="checkout" type="date" required data-checkout />
+      </label>
+    </div>
+    <label class="choice booking-choice">
+      <input type="checkbox" name="flexibleDates" value="yes" data-flexible />
+      <span>{copy.flexibleLabel}</span>
+    </label>
+    <label class="field flex-details" data-flex-details>
+      <span>{copy.flexibleDetailsLabel}</span>
+      <input name="flexibleDatesDetails" placeholder={copy.flexibleDetailsPlaceholder} />
+    </label>
+    <div class="fields two">
+      <label class="field">
+        <span>{copy.bookingTypeLabel}</span>
+        <select name="bookingType" data-booking-type>
+          <option value="">{copy.chooseOne}</option>
+          {bookingTypes.map((option) => (option.label === option.value ? <option>{option.label}</option> : <option value={option.value}>{option.label}</option>))}
+        </select>
+      </label>
+      <label class="field">
+        <span>{copy.budgetLabel}</span>
+        <input name="budget" placeholder={copy.budgetPlaceholder} />
+      </label>
+    </div>
+    <label class="field">
+      <span>{copy.requirementsLabel}</span>
+      <textarea name="requirements" placeholder={copy.requirementsPlaceholder}></textarea>
+    </label>
+  </fieldset>
+
+  <p class="form-privacy" set:html={linked(copy.privacyNote, '/privacy-policy/')} />
+  <div class="form-nav"><button class="btn btn-enquiry" type="submit">{copy.submitButton}</button></div>
+</form>
+
+<script>
+  const form = document.querySelector('[data-booking-form]');
+  if (form instanceof HTMLFormElement) {
+    const checkin = form.querySelector('[data-checkin]');
+    const checkout = form.querySelector('[data-checkout]');
+    const flexible = form.querySelector('[data-flexible]');
+    const details = form.querySelector('[data-flex-details]');
+    const bookingType = form.querySelector('[data-booking-type]');
+
+    if (
+      checkin instanceof HTMLInputElement &&
+      checkout instanceof HTMLInputElement &&
+      flexible instanceof HTMLInputElement &&
+      details instanceof HTMLElement
+    ) {
+      const today = new Date();
+      const pad = (n: number) => String(n).padStart(2, '0');
+      checkin.min = `${today.getFullYear()}-${pad(today.getMonth() + 1)}-${pad(today.getDate())}`;
+
+      const sync = () => {
+        const isFlexible = flexible.checked;
+        checkin.required = !isFlexible;
+        checkout.required = !isFlexible;
+        details.hidden = !isFlexible;
+      };
+      const checkOrder = () => {
+        checkout.min = checkin.value || checkin.min;
+        if (checkin.value && checkout.value && checkout.value < checkin.value) {
+          checkout.setCustomValidity('Check-out must be on or after check-in.');
+        } else {
+          checkout.setCustomValidity('');
+        }
+      };
+      flexible.addEventListener('change', sync);
+      checkin.addEventListener('change', checkOrder);
+      checkout.addEventListener('change', checkOrder);
+      sync();
+    }
+
+    document.querySelectorAll('[data-booking-choice]').forEach((link) => {
+      link.addEventListener('click', () => {
+        const value = link.getAttribute('data-booking-choice');
+        if (value && bookingType instanceof HTMLSelectElement) bookingType.value = value;
+      });
+    });
+  }
+</script>

@@ -2,6 +2,9 @@
 import BaseLayout from '../layouts/BaseLayout.astro';
 import PageHero from '../components/PageHero.astro';
 import ForecastForm from '../components/ForecastForm.astro';
+import { pages } from '../lib/content';
+
+const copy = pages.forecast;
 
 const crumbs = [
   { name: 'Home', href: '/' },
@@ -17,20 +20,32 @@ const values = {
 ---
 
 <BaseLayout
-  title="Free revenue forecast for landlords | YourStayInn"
-  description="Request a free revenue forecast for your property. No instant calculator and no obligation."
+  title={copy.seo.title}
+  description={copy.seo.description}
   crumbs={crumbs}
 >
   <PageHero
-    title="Free revenue forecast"
-    lede="Tell us about the property. We prepare the forecast and send it to you. There is no instant figure, and no obligation to go ahead."
+    title={copy.hero.heading}
+    lede={copy.hero.lede}
     crumbs={crumbs}
   />
-  <div class="section">
-    <div class="wrap">
+  <section class="section forecast-page" aria-label="Request your forecast">
+    <div class="wrap forecast-layout">
+      <aside class="forecast-aside">
+        <h2>{copy.howItWorks.heading}</h2>
+        <ol class="forecast-points">
+          {copy.howItWorks.points.map((point) => (
+            <li>
+              <h3>{point.title}</h3>
+              <p>{point.text}</p>
+            </li>
+          ))}
+        </ol>
+      </aside>
+      <div class="forecast-main">
       <div class="form-card">
         <p class="carried" data-carried hidden></p>
-        <ForecastForm values={values} />
+        <ForecastForm values={values} copy={copy.form} />
       </div>
       <script>
         const params = new URLSearchParams(window.location.search);
@@ -48,7 +63,7 @@ const values = {
           }
         }
       </script>
-      <p class="footnote">We prepare the forecast and send it to you. There is no instant figure.</p>
+      </div>
     </div>
-  </div>
+  </section>
 </BaseLayout>

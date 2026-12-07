@@ -10,8 +10,6 @@
   "whatsappE164": "447963981976",
   "whatsappDisplay": "07963 981976",
   "whatsappMessage": "Hi YourStayInn, I'd like to ask about…",
-  "ctaForecast": "Free revenue forecast",
-  "ctaForecastLong": "Get your free revenue forecast",
   "showFees": false,
   "managementFee": "15%",
   "feeVatNote": "",
@@ -22,15 +20,23 @@
   },
   "showTestimonials": false,
   "testimonials": [],
-  "companyNumber": "",
-  "registeredOffice": "",
+  "companyNumber": "17597839",
+  "registeredOffice": "20 Wenlock Road, London, N1 7GU",
   "vatNumber": "",
-  "icoNumber": "",
+  "icoNumber": "ZC311221",
   "founderName": "Tharusha Wanigatunge",
-  "serviceAreas": ["Milton Keynes", "Bedford", "Northampton"],
+  "serviceAreas": [
+    "Milton Keynes",
+    "Bedford",
+    "Northampton"
+  ],
   "ownerLoginUrl": "",
   "openingHours": "",
-  "socials": [],
+  "socials": {
+    "facebook": "",
+    "linkedin": "",
+    "instagram": ""
+  },
   "logo": {
     "onLight": "/brand/logo-on-light.png",
     "onDark": "/brand/logo-on-dark.png",
