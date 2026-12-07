@@ -125,26 +125,26 @@
     "heading": "Questions landlords ask",
     "questions": [
       {
-        "question": "What’s included in your management service?",
-        "answer": "Pricing, the listing, guest communication, cleaning and linen between stays, arranging maintenance, and a monthly statement and payout. Anything outside that will be named in the agreement."
+        "question": "I have a tenant right now. Can I still switch?",
+        "answer": "Yes. Let us know when your current tenancy ends and we’ll plan the switch with you, so your property can be ready to welcome guests as soon as it’s available."
       },
       {
-        "question": "How long does it take to launch?",
-        "answer": "We agree a launch date with you after the forecast and the written agreement."
+        "question": "Do I need my lender's or freeholder's permission?",
+        "answer": "Some mortgages and leases require consent before you can offer short stays. We’ll go through any consent requirements with you before launch. "
       },
       {
-        "question": "How much could my property earn as a short let?",
-        "answer": "Use the free revenue forecast form. Tell us about the property and how to reach you. We prepare the forecast ourselves. There is no instant calculator, and you do not have to proceed."
+        "question": "How long does it take to get started?",
+        "answer": "We agree a launch date with you after the projection and the written agreement. Typically we aim to go live within 7-10 working days of signing."
       },
       {
         "question": "What if a guest damages my home?",
-        "answer": "We record your property’s condition before and after each stay. For Airbnb bookings, we use AirCover’s Host Damage Protection where the booking and damage are eligible. For direct bookings, we vet guests, verify their ID, collect a security deposit and require a signed booking agreement. If damage occurs, we gather the evidence and handle the claim on your behalf, keeping you updated along the way."
+        "answer": "We record your property’s condition before and after each stay. For Airbnb bookings, we use AirCover’s Host Damage Protection. For direct bookings, we vet guests, verify their ID, collect a security deposit and require a signed booking agreement. If damage occurs, we gather the evidence and handle the claim on your behalf, keeping you updated along the way."
       }
     ],
     "allFaqsButton": "Read all FAQs"
   },
   "seo": {
     "title": "Airbnb management for landlords | YourStayInn",
-    "description": "Fully managed short-let and Airbnb management for landlords in the UK. Request a free revenue forecast."
+    "description": "Fully managed short-let and Airbnb management for landlords in the UK. Request a free revenue projection."
   }
 }
