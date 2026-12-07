@@ -1,10 +1,6 @@
 {
-  "seo": {
-    "title": "Furnished Accommodation for Work & Relocation | YourStayInn",
-    "description": "Enquire about furnished accommodation anywhere in the UK for business travel, contractor stays, relocations or insurance bookings. We search our nationwide property network for suitable options."
-  },
   "hero": {
-    "heading": "Furnished accommodation, tailored to your stay",
+    "heading": "YourStayInn tailored to you.",
     "lede": "Tell us where you need to stay in the UK, for how long and what matters to you. We’ll search our nationwide property network for suitable options, whether you’re booking for work, relocating or arranging temporary accommodation through insurance.",
     "audience": "Booking for yourself, or arranging a stay for someone else, such as staff, a crew, a family or a policyholder? Either way, start here.",
     "button": "Tell us what you need",
@@ -94,23 +90,14 @@
     "heading": "Tell us about your stay",
     "lede": "Send us your requirements and we’ll get in touch to discuss suitable options.",
     "form": {
-      "aboutYouHeading": "About you",
-      "nameLabel": "Full name",
-      "emailLabel": "Email",
-      "phoneLabel": "Phone",
-      "companyLabel": "Company name (optional)",
-      "onBehalfLabel": "I'm booking on behalf of someone else",
-      "theStayHeading": "The stay",
-      "locationLabel": "Preferred location or postcode",
-      "locationPlaceholder": "For example, a town, city or postcode anywhere in the UK",
-      "guestsLabel": "Number of guests",
-      "checkinLabel": "Check-in date",
-      "checkoutLabel": "Check-out date",
-      "flexibleLabel": "My dates are flexible",
-      "flexibleDetailsLabel": "Flexible dates details (optional)",
-      "flexibleDetailsPlaceholder": "For example, any week in March",
       "bookingTypeLabel": "Booking type (optional)",
-      "chooseOne": "Choose one",
+      "requirementsPlaceholder": "For example, parking for a van, separate beds, pets, close to a workplace or a school",
+      "requirementsLabel": "Requirements (optional)",
+      "phoneLabel": "Phone",
+      "checkinLabel": "Check-in date",
+      "flexibleLabel": "My dates are flexible",
+      "nameLabel": "Full name",
+      "submitButton": "Send booking enquiry",
       "bookingTypeOptions": [
         "Corporate stay",
         "Contractor accommodation",
@@ -118,12 +105,25 @@
         "Insurance / temporary accommodation",
         "Other"
       ],
-      "budgetLabel": "Budget (optional)",
       "budgetPlaceholder": "For example, per night or in total",
-      "requirementsLabel": "Requirements (optional)",
-      "requirementsPlaceholder": "For example, parking for a van, separate beds, pets, close to a workplace or a school",
+      "checkoutLabel": "Check-out date",
+      "chooseOne": "Choose one",
+      "budgetLabel": "Budget (optional)",
+      "aboutYouHeading": "About you",
+      "companyLabel": "Company name (optional)",
+      "theStayHeading": "The stay",
+      "emailLabel": "Email",
+      "guestsLabel": "Number of guests",
       "privacyNote": "We use these details only to reply about your enquiry. This is an enquiry, not a confirmed booking. See our [privacy policy].",
-      "submitButton": "Send booking enquiry"
+      "flexibleDetailsPlaceholder": "For example, any week in March",
+      "flexibleDetailsLabel": "Flexible dates details (optional)",
+      "locationPlaceholder": "For example, a town, city or postcode anywhere in the UK",
+      "locationLabel": "Preferred location or postcode",
+      "onBehalfLabel": "I'm booking on behalf of someone else"
     }
+  },
+  "seo": {
+    "title": "Furnished Accommodation for Work & Relocation | YourStayInn",
+    "description": "Enquire about furnished accommodation anywhere in the UK for business travel, contractor stays, relocations or insurance bookings. We search our nationwide property network for suitable options."
   }
 }
