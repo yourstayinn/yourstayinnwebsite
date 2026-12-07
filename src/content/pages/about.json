@@ -1,8 +1,4 @@
 {
-  "seo": {
-    "title": "About YourStayInn | Property Management & Direct Bookings",
-    "description": "Meet YourStayInn. We manage furnished short lets for landlords and arrange direct accommodation bookings for work, relocation and insurance stays."
-  },
   "hero": {
     "heading": "Good stays start with well-managed homes",
     "lede": "YourStayInn brings property management and direct bookings together. We look after furnished properties for landlords and help people find accommodation that fits their stay, whether they’re travelling for work, relocating or arranging a temporary home through insurance.",
@@ -10,31 +6,31 @@
   },
   "whyWeLoveIt": {
     "heading": "Why we love what we do",
-    "lede": "We enjoy getting the details right. They are rarely glamorous, but they decide whether a stay feels easy or a struggle, and whether a landlord can stop worrying about their property.",
+    "lede": "We enjoy getting the details right. They are rarely glamorous, but they decide whether the guest experience is smooth, and whether a landlord can stop worrying about their property.",
     "cards": [
       {
-        "title": "A long shift, then the front door",
+        "title": " A place to unwind after a long shift",
         "text": "A contractor coming off a long shift does not want to hunt for a key or circle the block for a parking space. An easy check-in and somewhere to park the van is a small thing that makes a big difference at the end of the day."
       },
       {
         "title": "A property that is looked after",
-        "text": "A landlord wants to know their property is cared for between stays: cleaned, checked and ready for the next guest, with someone keeping them informed."
+        "text": "A landlord wants to know their property is cared for between stays: cleaned, inspected and ready for the next guest, with someone keeping them informed."
       }
     ],
     "closing": "And when someone is moving home, their dates rarely sit still. A little flexibility can take a lot of pressure off. Getting these things right is the part of the job we like best."
   },
   "twoSides": {
     "heading": "How the two sides work together",
-    "intro": "Short-let management and direct bookings are two halves of the same job.",
-    "landlordTag": "For landlords",
     "landlordHeading": "We look after the property",
-    "landlordText": "We handle the day-to-day work of running a furnished short let, from preparing it for guests and coordinating changeovers to keeping owners informed.",
-    "bookerTag": "For bookers",
-    "bookerHeading": "We find accommodation around the brief",
     "bookerText": "We take direct enquiries from businesses, contractors, relocation bookers and people arranging insurance stays anywhere in the UK. We ask about location, dates, budget and practical requirements, then check our managed properties and nationwide accommodation network for suitable options.",
+    "bookerTag": "For bookers",
+    "stayButton": "Tell us about your stay",
+    "intro": "Short-let management and direct bookings are two halves of the same job.",
+    "bookerHeading": "We find accommodation around the brief",
+    "landlordText": "We handle the day-to-day work of running a furnished short let, from preparing it for guests and coordinating changeovers to keeping owners informed.",
     "statement": "Running properties teaches us what makes a home work for guests. Speaking directly to bookers tells us what they need before they arrive. We use both to make better matches and look after the stay once it’s booked.",
     "servicesButton": "Explore our services",
-    "stayButton": "Tell us about your stay"
+    "landlordTag": "For landlords"
   },
   "vision": {
     "heading": "Our vision",
@@ -67,5 +63,9 @@
     "guestHeading": "I need accommodation",
     "guestText": "Tell us where, when and what matters. We will search for furnished accommodation that fits the brief.",
     "guestButton": "Tell us about your stay"
+  },
+  "seo": {
+    "title": "About YourStayInn | Property Management & Direct Bookings",
+    "description": "Meet YourStayInn. We manage furnished short lets for landlords and arrange direct accommodation bookings for work, relocation and insurance stays."
   }
 }
