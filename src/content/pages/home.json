@@ -1,17 +1,13 @@
 {
-  "seo": {
-    "title": "Airbnb management for landlords | YourStayInn",
-    "description": "Fully managed short-let and Airbnb management for landlords in the UK. Request a free revenue forecast."
-  },
   "hero": {
-    "heading": "Airbnb and serviced accommodation management, fully looked after.",
-    "lede": "Fully managed, end to end, from listing to linen. You simply receive your income each month.",
-    "primaryButton": "Get My Free Revenue Forecast",
+    "heading": "Full service short-let management for landlords",
+    "lede": "Your property, fully managed. From the first listing to the final checkout, we handle the day-to-day.",
+    "primaryButton": "Get My Free Revenue Projection",
     "secondaryButton": "How it works",
     "proofPoints": [
-      "Fully managed",
-      "Listed on 20+ platforms",
-      "Direct booking specialists",
+      "24/7 guest support",
+      "Direct bookings",
+      "Maintenance handled ",
       "Monthly payouts"
     ],
     "guestLineText": "Looking for somewhere to stay?",
@@ -19,32 +15,32 @@
     "imageAlt": "Sunlit living room with a tan sofa, pale chairs and a large window."
   },
   "whySwitch": {
-    "heading": "Why landlords are switching",
+    "heading": "Why Landlords are Switching",
     "paragraphs": [
-      "Costs of owning a rental have risen, and the rules for private tenancies in England are changing. Many landlords are looking again at how a property is let. Short-term and serviced stays work differently from a standard tenancy. They are not right for every home, and this is not legal advice.",
-      "YourStayInn is based around Bedford and Milton Keynes and works with landlords across the UK. If you want the day-to-day handled, start with a forecast. We will tell you honestly if your property is not a fit."
+      "With the costs of owning a rental rising and private tenancy rules changing in England, many landlords are taking a fresh look at how they let their properties. Short lets and serviced accommodation give you more control over your property, with the potential to earn more than a standard tenancy.",
+      "YourStayInn is based near Bedford and Milton Keynes and helps landlords across the UK with the day-to-day running of their short lets. If you’re wondering what your property could earn, start with a free revenue estimate."
     ]
   },
   "comparison": {
-    "heading": "Long let or short let? See how they compare.",
+    "heading": "Standard tenancy or short let? See how they compare.",
     "lede": "A standard tenancy means one rent and one household. Professionally managed short-term letting works in a different way. Here is what changes when YourStayInn looks after your property.",
-    "traditionalLabel": "Traditional buy-to-let",
+    "traditionalLabel": "Standard Tenancy",
     "managedLabel": "Managed by YourStayInn",
     "rows": [
       {
         "label": "How income is set",
         "traditional": "Rent agreed at the start and usually reviewed once a year",
-        "managed": "Nightly rates reviewed regularly to reflect local demand, events and the time of year"
+        "managed": "Nightly rates reviewed daily to reflect local demand, events and the time of year"
       },
       {
         "label": "Who stays",
         "traditional": "One household on a tenancy agreement",
-        "managed": "Vetted contractors, corporate guests, relocating professionals and leisure travellers"
+        "managed": "Vetted contractors, corporate guests, leisure travellers and relocating professionals"
       },
       {
         "label": "Between occupants",
-        "traditional": "No rent while the property sits empty",
-        "managed": "Marketed across 20+ booking platforms and our own direct bookings to help fill the calendar"
+        "traditional": "No income while the property sits empty",
+        "managed": "Constantly marketed across booking platforms and our direct booking network."
       },
       {
         "label": "Seeing your property",
@@ -53,48 +49,48 @@
       },
       {
         "label": "Your time",
-        "traditional": "You or your agent deal with repairs, arrears and tenancy paperwork",
+        "traditional": "You deal with repairs, arrears and tenancy paperwork",
         "managed": "We run everything day to day. You receive one clear monthly statement and payout"
       }
     ],
-    "footnote": "Short-term letting isn't right for every property. Your free revenue forecast will show whether it suits yours, and we'll tell you honestly if it doesn't.",
-    "button": "Get My Free Revenue Forecast"
+    "footnote": "Short-term letting isn't right for every property. Your Free Revenue Projection will show whether it suits yours, and we'll tell you honestly if it doesn't.",
+    "button": "Get My Free Revenue Projection"
   },
   "included": {
-    "heading": "What's included",
-    "lede": "From creating your listing to sending your monthly payout, we take care of the day-to-day work of running your short let. You’ll know who’s looking after your property and have a clear view of how it’s performing, without having to manage every booking yourself.",
+    "heading": "What our management service includes",
+    "lede": "From creating your listing to sending your monthly payout, we take care of the day-to-day work of running your short let. You’ll have a clear view of how it’s performing, without having to manage every booking yourself.",
     "cards": [
       {
-        "title": "Pricing and revenue management",
-        "text": "Nightly rates reviewed against local demand, events and the time of year."
+        "title": "Full listing set-up ",
+        "text": "We create your listing and highlight what makes your property a great place to stay."
       },
       {
-        "title": "Listings and photography",
-        "text": "A listing written for guests, with photographs that show the property clearly."
+        "title": "Marketing & Direct Bookings ",
+        "text": "We market your property across 20+ booking platforms and through our direct booking network.\n"
       },
       {
-        "title": "Platforms and direct bookings",
-        "text": "Distribution across booking platforms, plus enquiries that come straight to us."
+        "title": "Pricing and calendar management",
+        "text": "We adjust your nightly rates based on local demand, events and time of year. "
       },
       {
-        "title": "Guest care",
-        "text": "Vetting before arrival, and guest communication while the stay is underway."
+        "title": "Guest Communication",
+        "text": "We answer enquiries, share check-in details. Our team is available 24/7 while their stay is underway."
       },
       {
-        "title": "Cleaning and linen",
-        "text": "A professional clean and fresh linen between stays, checked before the next guest."
+        "title": "Professional cleaning ",
+        "text": "We arrange a professional clean and fresh linen between stays, then check your property before the next guest arrives."
       },
       {
-        "title": "Maintenance coordination",
-        "text": "We arrange repairs and keep you informed. You do not field the calls yourself."
+        "title": "Property Checks & Guest Vetting",
+        "text": "We vet our guests and record your property’s condition before and after each stay."
       },
       {
-        "title": "Compliance support",
-        "text": "We flag the consents and safety steps a short let usually needs. This is not legal advice."
+        "title": "Maintenance & Repairs",
+        "text": "We coordinate repairs when issues arise. You don't field the calls yourself."
       },
       {
-        "title": "Monthly statements and payouts",
-        "text": "One clear statement each month, and your payout with it."
+        "title": "Owner Updates & Monthly Payouts",
+        "text": "We keep you updated on how your property is performing and send your payout each month."
       }
     ]
   },
@@ -102,23 +98,23 @@
     "heading": "How it works",
     "steps": [
       {
-        "title": "Request your free forecast",
-        "text": "Tell us about the property. There is no instant figure and no obligation."
+        "title": "Request your free revenue projection",
+        "text": "We run through your properties projected income, from the guests type to the demand in your area. You’ll get a clear projection of what it could earn and what it would cost to run. "
       },
       {
-        "title": "Review your numbers and agreement",
-        "text": "We talk through the forecast and the written terms before you decide."
+        "title": "Onboarding Call",
+        "text": "Once you’re happy with the figures, we’ll talk through your property and how you’d like us to manage it. When we’re clear on how we can best help, we'll agree the terms together."
       },
       {
         "title": "We prepare and launch the listing",
-        "text": "Photography, presentation and go-live, on a date we agree with you."
+        "text": "We get your property ready for its first guests, from arranging professional photography to setting your rates. Your listings go live on a date we agree with you."
       },
       {
         "title": "You receive monthly payouts",
         "text": "We run the stays. You receive one statement and your payout each month."
       }
     ],
-    "button": "Get My Free Revenue Forecast"
+    "button": "Get My Free Revenue Projection"
   },
   "reviews": {
     "heading": "Client reviews",
@@ -129,22 +125,26 @@
     "heading": "Questions landlords ask",
     "questions": [
       {
-        "question": "What’s included in your management service?",
-        "answer": "Pricing, the listing, guest communication, cleaning and linen between stays, arranging maintenance, and a monthly statement and payout. Anything outside that will be named in the agreement."
+        "question": "I have a tenant right now. Can I still switch?",
+        "answer": "Yes. Let us know when your current tenancy ends and we’ll plan the switch with you, so your property can be ready to welcome guests as soon as it’s available."
       },
       {
-        "question": "How long does it take to launch?",
-        "answer": "We agree a launch date with you after the forecast and the written agreement."
+        "question": "How long does it take to get started?",
+        "answer": "We agree a launch date with you after the projection and the written agreement. Typically we aim to go live within 7-10 working days of signing."
       },
       {
-        "question": "How much could my property earn as a short let?",
-        "answer": "Use the free revenue forecast form. Tell us about the property and how to reach you. We prepare the forecast ourselves. There is no instant calculator, and you do not have to proceed."
+        "question": "Do I need my lender's or freeholder's permission?",
+        "answer": "Some mortgages and leases require consent before you can offer short stays. We’ll go through any consent requirements with you before launch. "
       },
       {
         "question": "What if a guest damages my home?",
-        "answer": "We record your property’s condition before and after each stay. For Airbnb bookings, we use AirCover’s Host Damage Protection where the booking and damage are eligible. For direct bookings, we vet guests, verify their ID, collect a security deposit and require a signed booking agreement. If damage occurs, we gather the evidence and handle the claim on your behalf, keeping you updated along the way."
+        "answer": "We record your property’s condition before and after each stay. For Airbnb bookings, we use AirCover’s Host Damage Protection. For direct bookings, we vet guests, verify their ID, collect a security deposit and require a signed booking agreement. If damage occurs, we gather the evidence and handle the claim on your behalf, keeping you updated along the way."
       }
     ],
     "allFaqsButton": "Read all FAQs"
+  },
+  "seo": {
+    "title": "Airbnb management for landlords | YourStayInn",
+    "description": "Fully managed short-let and Airbnb management for landlords in the UK. Request a free revenue projection."
   }
 }
