@@ -17,30 +17,30 @@
   "whySwitch": {
     "heading": "Why Landlords are Switching",
     "paragraphs": [
-      "With the costs of owning a rental rising and private tenancy rules changing in England, many landlords are taking a fresh look at how they let their properties. Short lets and serviced accommodation give you more control over your property, with the potential to earn more than a traditional tenancy.",
+      "With the costs of owning a rental rising and private tenancy rules changing in England, many landlords are taking a fresh look at how they let their properties. Short lets and serviced accommodation give you more control over your property, with the potential to earn more than a standard tenancy.",
       "YourStayInn is based near Bedford and Milton Keynes and helps landlords across the UK with the day-to-day running of their short lets. If you’re wondering what your property could earn, start with a free revenue estimate."
     ]
   },
   "comparison": {
-    "heading": "Long let or short let? See how they compare.",
+    "heading": "Standard tenancy or short let? See how they compare.",
     "lede": "A standard tenancy means one rent and one household. Professionally managed short-term letting works in a different way. Here is what changes when YourStayInn looks after your property.",
-    "traditionalLabel": "Traditional buy-to-let",
+    "traditionalLabel": "Standard Tenancy",
     "managedLabel": "Managed by YourStayInn",
     "rows": [
       {
         "label": "How income is set",
         "traditional": "Rent agreed at the start and usually reviewed once a year",
-        "managed": "Nightly rates reviewed regularly to reflect local demand, events and the time of year"
+        "managed": "Nightly rates reviewed daily to reflect local demand, events and the time of year"
       },
       {
         "label": "Who stays",
         "traditional": "One household on a tenancy agreement",
-        "managed": "Vetted contractors, corporate guests, relocating professionals and leisure travellers"
+        "managed": "Vetted contractors, corporate guests, leisure travellers and relocating professionals"
       },
       {
         "label": "Between occupants",
-        "traditional": "No rent while the property sits empty",
-        "managed": "Marketed across 20+ booking platforms and our own direct bookings to help fill the calendar"
+        "traditional": "No income while the property sits empty",
+        "managed": "Constantly marketed across booking platforms and our direct booking network."
       },
       {
         "label": "Seeing your property",
@@ -49,12 +49,12 @@
       },
       {
         "label": "Your time",
-        "traditional": "You or your agent deal with repairs, arrears and tenancy paperwork",
+        "traditional": "You deal with repairs, arrears and tenancy paperwork",
         "managed": "We run everything day to day. You receive one clear monthly statement and payout"
       }
     ],
-    "footnote": "Short-term letting isn't right for every property. Your free revenue forecast will show whether it suits yours, and we'll tell you honestly if it doesn't.",
-    "button": "Get My Free Revenue Forecast"
+    "footnote": "Short-term letting isn't right for every property. Your Free Revenue Estimate will show whether it suits yours, and we'll tell you honestly if it doesn't.",
+    "button": "Get My Free Revenue Estimate"
   },
   "included": {
     "heading": "What's included",
