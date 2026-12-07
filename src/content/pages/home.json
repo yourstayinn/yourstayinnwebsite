@@ -57,40 +57,40 @@
     "button": "Get My Free Revenue Estimate"
   },
   "included": {
-    "heading": "What's included",
-    "lede": "From creating your listing to sending your monthly payout, we take care of the day-to-day work of running your short let. You’ll know who’s looking after your property and have a clear view of how it’s performing, without having to manage every booking yourself.",
+    "heading": "What our management service includes",
+    "lede": "From creating your listing to sending your monthly payout, we take care of the day-to-day work of running your short let. You’ll have a clear view of how it’s performing, without having to manage every booking yourself.",
     "cards": [
       {
-        "title": "Pricing and revenue management",
-        "text": "Nightly rates reviewed against local demand, events and the time of year."
+        "title": "Full listing set-up ",
+        "text": "We create your listing and highlight what makes your property a great place to stay."
       },
       {
-        "title": "Listings and photography",
-        "text": "A listing written for guests, with photographs that show the property clearly."
+        "title": "Marketing & Direct Bookings ",
+        "text": "We market your property across 20+ booking platforms and through our direct booking network.\n\nNightly rates reviewed against local demand, events and the time of year."
       },
       {
-        "title": "Platforms and direct bookings",
-        "text": "Distribution across booking platforms, plus enquiries that come straight to us."
+        "title": "Pricing and calendar management",
+        "text": "We adjust your nightly rates based on local demand, events and time of year. "
       },
       {
-        "title": "Guest care",
-        "text": "Vetting before arrival, and guest communication while the stay is underway."
+        "title": "Guest Communication",
+        "text": "We answer enquiries, share check-in details. Our team is available 24/7 while their stay is underway."
       },
       {
-        "title": "Cleaning and linen",
-        "text": "A professional clean and fresh linen between stays, checked before the next guest."
+        "title": "Professional cleaning ",
+        "text": "We arrange a professional clean and fresh linen between stays, then check your property before the next guest arrives."
       },
       {
-        "title": "Maintenance coordination",
-        "text": "We arrange repairs and keep you informed. You do not field the calls yourself."
+        "title": "Property Checks & Guest Vetting",
+        "text": "We vet our guests and record your property’s condition before and after each stay."
       },
       {
-        "title": "Compliance support",
-        "text": "We flag the consents and safety steps a short let usually needs. This is not legal advice."
+        "title": "Maintenance & Repairs",
+        "text": "We coordinate repairs when issues arise. You don't field the calls yourself."
       },
       {
-        "title": "Monthly statements and payouts",
-        "text": "One clear statement each month, and your payout with it."
+        "title": "Owner Updates & Monthly Payouts",
+        "text": "We keep you updated on how your property is performing and send your payout each month."
       }
     ]
   },
