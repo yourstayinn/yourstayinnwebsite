@@ -1,17 +1,20 @@
 ---
 import BaseLayout from '../layouts/BaseLayout.astro';
 import Photo from '../components/Photo.astro';
+import HowItWorks from '../components/HowItWorks.astro';
+import LandlordFaqs from '../components/LandlordFaqs.astro';
 import ForecastStart from '../components/ForecastStart.astro';
 import { faqNode, serviceNode } from '../lib/seo';
 import { pages } from '../lib/content';
 import apartment from '../assets/placeholders/apartment.jpg';
 
 const copy = pages.services;
+const howItWorks = pages.home.howItWorks;
+const faqs = pages.home.faqs.questions;
 const crumbs = [
   { name: 'Home', href: '/' },
   { name: 'Services', href: '/services/' },
 ];
-const faqs = copy.faqs.questions;
 const faqLd = faqNode(faqs);
 const serviceLd = serviceNode(
   'Airbnb and short-let management',
@@ -109,38 +112,21 @@ const serviceLd = serviceNode(
     </div>
   </section>
 
-  <section class="section how-works services-steps" id="how-it-works" aria-labelledby="how-heading">
-    <div class="wrap">
-      <h2 id="how-heading">{copy.howItWorks.heading}</h2>
-      <ol class="steps">
-        {copy.howItWorks.steps.map((step, index) => (
-          <li>
-            <span class="step-n">{index + 1}</span>
-            <div>
-              <h3>{step.title}</h3>
-              <p>{step.text}</p>
-            </div>
-          </li>
-        ))}
-      </ol>
-      <a class="btn btn-enquiry" href="#where-is-the-property">{copy.howItWorks.button}</a>
-    </div>
-  </section>
+  <HowItWorks
+    heading={howItWorks.heading}
+    steps={howItWorks.steps}
+    button={howItWorks.button}
+    buttonHref="#where-is-the-property"
+    headingId="how-heading"
+  />
 
-  <section class="section" id="faqs" aria-labelledby="faq-heading">
-    <div class="wrap">
-      <h2 id="faq-heading">{copy.faqs.heading}</h2>
-      <div class="faq-list faq-rows">
-        {faqs.map((entry) => (
-          <details>
-            <summary>{entry.question}</summary>
-            <p>{entry.answer}</p>
-          </details>
-        ))}
-      </div>
-      <p class="faq-all"><a class="btn btn-ghost" href="/faqs/">{copy.faqs.allFaqsButton}</a></p>
-    </div>
-  </section>
+  <LandlordFaqs
+    heading={pages.home.faqs.heading}
+    questions={faqs}
+    allFaqsButton={pages.home.faqs.allFaqsButton}
+    sectionId="faqs"
+    headingId="faq-heading"
+  />
 
-  <ForecastStart id="where-is-the-property" tone="champagne" />
+  <ForecastStart id="where-is-the-property" />
 </BaseLayout>

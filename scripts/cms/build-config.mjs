@@ -16,7 +16,7 @@ const faqList = openList(
   'questions',
   'Questions and answers',
   many([str('question', 'Question'), txt('answer', 'Answer')], '{{fields.question}}'),
-  'Only the questions on this page. The full FAQ page is edited under "FAQs".',
+  'These questions also appear on the Services page, in this order. The full FAQ page is edited under "FAQs".',
   'question',
 );
 const options = (name, label) => fixedList(name, label, one(str('option', 'Option')), 'The wording people see. The value sent with the form stays the same, so you can only reword these, not add or remove them.');
@@ -51,17 +51,16 @@ const pages = [
     section('included', "4. What's included", [str('heading', 'Heading'), txt('lede', 'Intro paragraph'), cardList('cards', 'Cards', titleText('Card heading', 'Card text'))]),
     section('howItWorks', '5. How it works', [
       str('heading', 'Heading'),
-      steps('These four steps also appear on /how-it-works/.'),
-      str('button', 'Button', 'Scrolls to the postcode box.'),
+      steps('These steps also appear on the Services page, in the same order, and on /how-it-works/. The number of steps is fixed so the layout keeps its shape.'),
+      str('button', 'Button', 'Scrolls to the postcode box on Home and on Services. The wording is shared.'),
     ]),
-    section('reviews', '6. Client reviews', [
+    section('faqs', '6. Questions landlords ask', [
       str('heading', 'Heading'),
-      txt('placeholderQuote', 'Placeholder card text', 'Shown on five placeholder cards until real client reviews are added.'),
-      str('placeholderByline', 'Placeholder card name line'),
-    ]),
-    section('faqs', '7. Questions landlords ask', [str('heading', 'Heading'), faqList, str('allFaqsButton', 'Button', 'Links to /faqs/.')]),
+      faqList,
+      str('allFaqsButton', 'Button', 'Links to /faqs/. The same button appears on the Services page.'),
+    ], 'This block also appears on the Services page, with the same questions, answers, order and button.'),
     seo('the homepage'),
-  ], 'The postcode box at the bottom is shared with Services: edit it under "Shared: header, footer and repeated sections".'),
+  ], 'How it works and Questions landlords ask also appear on the Services page. The postcode box at the bottom is shared with Services: edit it under "Shared: header, footer and repeated sections".'),
   page('services', 'Services', 'src/content/pages/services.json', 'services/', [
     section('hero', '1. Top of page', [str('heading', 'Main heading'), txt('lede', 'Intro paragraph'), str('button', 'Orange button', 'Scrolls to the postcode box.'), proof(4), str('imageAlt', 'Photo description (for screen readers)')]),
     section('directBookings', '2. Direct bookings (navy band)', [
@@ -77,10 +76,8 @@ const pages = [
     ]),
     section('ourServices', '3. Our services', [str('heading', 'Heading'), txt('lede', 'Intro paragraph'), cardList('cards', 'Service cards', titleText('Card heading', 'Card text'))]),
     section('whatWeHandle', '4. What we handle for you', [str('heading', 'Heading'), txt('lede', 'Intro paragraph'), cardList('cards', 'Cards', titleText('Card heading', 'Card text'))]),
-    section('howItWorks', '5. How it works', [str('heading', 'Heading'), steps(), str('button', 'Button', 'Scrolls to the postcode box.')]),
-    section('faqs', '6. Questions landlords ask', [str('heading', 'Heading'), faqList, str('allFaqsButton', 'Button', 'Links to /faqs/.')]),
     seo('/services/'),
-  ], 'The postcode box at the bottom is shared with Home: edit it under "Shared: header, footer and repeated sections".'),
+  ], 'How it works and Questions landlords ask are the same as the homepage. Edit them on Home, sections 5 and 6, so the two pages stay identical. The postcode box at the bottom is shared with Home: edit it under "Shared: header, footer and repeated sections".'),
   page('stay', 'Book Your Stay', 'src/content/pages/stay.json', 'stay/', [
     section('hero', '1. Top of page', [str('heading', 'Main heading'), txt('lede', 'Intro paragraph'), txt('audience', 'Second paragraph'), str('button', 'Orange button', 'Scrolls to the enquiry form.'), proof(4), str('imageAlt', 'Photo description (for screen readers)')]),
     section('whatWeArrange', '2. What we can arrange', [
@@ -162,7 +159,7 @@ const pages = [
       str('guestHeading', 'Right card heading'),
       txt('guestText', 'Right card text'),
       str('guestButton', 'Right card button', 'Links to the booking form on /stay/.'),
-    ]),
+    ], 'This section also appears at the bottom of the Guides page, with the same wording, buttons and links.'),
     seo('/about/'),
   ]),
   page('contact', 'Contact', 'src/content/pages/contact.json', 'contact/', [
@@ -248,7 +245,7 @@ const pages = [
     section('owners', '5. Property owners group', [str('heading', 'Heading'), txt('text', 'Intro line'), str('empty', 'Text when there are no guides')]),
     section('guests', '6. Guests group', [str('heading', 'Heading'), txt('text', 'Intro line'), str('empty', 'Text when there are no articles'), str('emptyFollowUp', 'Follow-up sentence', LINK_HINT + ' It goes to the booking form on /stay/.')]),
     seo('/guides/'),
-  ], 'Each guide is edited under "Guides". The band at the bottom is shared: see "Shared: header, footer and repeated sections".'),
+  ], 'Each guide is edited under "Guides". The "How can we help?" section at the bottom is edited on the About page, section 6, so the two pages stay identical.'),
   page('thankYou', 'Thank-you pages (after a form is sent)', 'src/content/pages/thank-you.json', 'thank-you/enquiry/', [
     ...[
       ['enquiry', '1. After the landlord enquiry form (/thank-you/enquiry/)'],
@@ -314,7 +311,7 @@ const shared = [
   },
   {
     name: 'ctaBand',
-    label: 'Forecast band (bottom of FAQs, Guides and the area and service pages)',
+    label: 'Forecast band (bottom of the FAQs page and the area and service pages)',
     file: 'src/content/shared/cta-band.json',
     preview_path: 'faqs/',
     fields: [str('heading', 'Heading'), txt('text', 'Text'), str('primaryButton', 'Orange button', 'Links to /free-revenue-forecast/.'), str('secondaryButton', 'Outline button', 'Links to /contact/.')],

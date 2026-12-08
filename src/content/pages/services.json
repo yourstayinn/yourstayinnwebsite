@@ -87,46 +87,6 @@
       }
     ]
   },
-  "howItWorks": {
-    "heading": "How it works",
-    "steps": [
-      {
-        "title": "Tell us about your property",
-        "text": "Send us the postcode and a few details. There is no instant figure and no obligation."
-      },
-      {
-        "title": "Review the options together",
-        "text": "We look at the property and talk through which approach suits it, so you can decide with the full picture."
-      },
-      {
-        "title": "Get set up and start welcoming guests",
-        "text": "We prepare the listing, photography and presentation, then go live on a date we agree with you."
-      }
-    ],
-    "button": "Get My Free Revenue Forecast"
-  },
-  "faqs": {
-    "heading": "Questions landlords ask",
-    "questions": [
-      {
-        "question": "Can you take over my existing Airbnb listing?",
-        "answer": "It depends on the listing, so we look at it individually first. We review how it has been set up and run and what you want from it, then tell you honestly whether it makes sense to carry on with it or start afresh. Send us the property details and we will talk it through."
-      },
-      {
-        "question": "What does my property need before it launches?",
-        "answer": "Mainly a home that is clean, furnished and safe for guests. We look at what is missing, whether that is furnishings, linen or photography, and agree a launch date with you. We also flag the consents and safety steps a short let usually needs. This is not legal advice."
-      },
-      {
-        "question": "How do direct bookings work alongside Airbnb?",
-        "answer": "They sit alongside the booking platforms rather than replacing them. A business or project team gets in touch with us, we talk through the dates and what they need, and a stay is agreed with you through the management service before it is confirmed. Because we manage the property, we can offer dates to a company with the existing bookings in view. Direct guests are vetted and the property is cleaned between stays, as with any other booking."
-      },
-      {
-        "question": "Do you consider properties outside Bedford and Milton Keynes?",
-        "answer": "We are based around Bedford and Milton Keynes, we also look after Northampton, and we consider other properties case by case, usually within about 45 minutes of Milton Keynes. Send us the postcode and we will look at it individually."
-      }
-    ],
-    "allFaqsButton": "Read all FAQs"
-  },
   "seo": {
     "title": "Airbnb & Short-Let Management Services | YourStayInn",
     "description": "Airbnb and serviced accommodation management for landlords, with day-to-day guest support and a focus on direct bookings for contractor and corporate stays."

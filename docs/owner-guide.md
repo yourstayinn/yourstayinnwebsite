@@ -24,12 +24,12 @@ The header, footer, contact page and floating button all read this file.
 The editor is at `/admin/`. Sign in with GitHub (set-up steps below). It has:
 
 - **Pages**: Home, Services, Book Your Stay, About, Contact, Free revenue forecast, FAQs page, Guides page, the three thank-you pages and the 404 page. Each page lists its sections in the same order as on the website (1. Top of page, 2. …), with headings, paragraphs, button labels, FAQs, reviews and form labels in labelled fields.
-- **Shared: header, footer and repeated sections**: the header and menus, the footer, the postcode box (Home and Services), the forecast band (FAQs, Guides and the landing pages) and the guest reviews (Book Your Stay and About). A change here shows on every page that uses it.
+- **Shared: header, footer and repeated sections**: the header and menus, the footer, the postcode box (Home and Services), the forecast band (FAQs page and the area and service pages) and the guest reviews (Book Your Stay and About). A change here shows on every page that uses it. Home "How it works" and "Questions landlords ask" also appear on Services. About "How can we help?" also appears at the bottom of Guides. Edit those on Home and About.
 - **Other pages**: /airbnb-management/, /direct-bookings/, /how-it-works/, /management-fees/, /serviced-accommodation-management/ and /locations/.
 - **Site settings**: phone, email, WhatsApp, company details and social links.
 - **Guides**, **Areas (town pages)**, **FAQs** and **Legal pages**.
 
-What stays fixed, on purpose: page addresses, where each button and link goes, the photos, form names, form field names, the spam trap and the values a form sends. You change the wording; the editor cannot break navigation or the forms. Lists tied to a link, photo or form value (menus, footer links, form choices, the Book Your Stay cards) can be reworded but not added to or removed. Card grids keep their number of cards so the layout holds. FAQs on Home and Services, the Why-landlords paragraphs and the guest reviews can be added to and removed.
+What stays fixed, on purpose: page addresses, where each button and link goes, the photos, form names, form field names, the spam trap and the values a form sends. You change the wording; the editor cannot break navigation or the forms. Lists tied to a link, photo or form value (menus, footer links, form choices, the Book Your Stay cards) can be reworded but not added to or removed. Card grids keep their number of cards so the layout holds. The homepage questions (also shown on Services), the Why-landlords paragraphs and the guest reviews can be added to and removed.
 
 In a sentence with a fixed link (consent lines, the privacy note, the Contact page lines), put [square brackets] around the words that should be the link.
 

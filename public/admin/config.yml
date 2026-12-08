@@ -34,7 +34,7 @@ collections:
         label: Home
         file: src/content/pages/home.json
         preview_path: ""
-        description: 'The postcode box at the bottom is shared with Services: edit it under "Shared: header, footer and repeated sections".'
+        description: 'How it works and Questions landlords ask also appear on the Services page. The postcode box at the bottom is shared with Services: edit it under "Shared: header, footer and repeated sections".'
         fields:
           - label: 1. Top of page
             name: hero
@@ -174,7 +174,7 @@ collections:
                 name: steps
                 widget: list
                 collapsed: true
-                hint: These four steps also appear on /how-it-works/.
+                hint: These steps also appear on the Services page, in the same order, and on /how-it-works/. The number of steps is fixed so the layout keeps its shape.
                 allow_add: false
                 allow_remove: false
                 fields:
@@ -188,26 +188,12 @@ collections:
               - label: Button
                 name: button
                 widget: string
-                hint: Scrolls to the postcode box.
-          - label: 6. Client reviews
-            name: reviews
-            widget: object
-            collapsed: false
-            fields:
-              - label: Heading
-                name: heading
-                widget: string
-              - label: Placeholder card text
-                name: placeholderQuote
-                widget: text
-                hint: Shown on five placeholder cards until real client reviews are added.
-              - label: Placeholder card name line
-                name: placeholderByline
-                widget: string
-          - label: 7. Questions landlords ask
+                hint: Scrolls to the postcode box on Home and on Services. The wording is shared.
+          - label: 6. Questions landlords ask
             name: faqs
             widget: object
             collapsed: false
+            hint: This block also appears on the Services page, with the same questions, answers, order and button.
             fields:
               - label: Heading
                 name: heading
@@ -216,7 +202,7 @@ collections:
                 name: questions
                 widget: list
                 collapsed: true
-                hint: Only the questions on this page. The full FAQ page is edited under "FAQs".
+                hint: These questions also appear on the Services page, in this order. The full FAQ page is edited under "FAQs".
                 label_singular: question
                 fields:
                   - label: Question
@@ -229,7 +215,7 @@ collections:
               - label: Button
                 name: allFaqsButton
                 widget: string
-                hint: Links to /faqs/.
+                hint: Links to /faqs/. The same button appears on the Services page.
           - label: Search results (not shown on the page)
             name: seo
             widget: object
@@ -247,7 +233,7 @@ collections:
         label: Services
         file: src/content/pages/services.json
         preview_path: services/
-        description: 'The postcode box at the bottom is shared with Home: edit it under "Shared: header, footer and repeated sections".'
+        description: 'How it works and Questions landlords ask are the same as the homepage. Edit them on Home, sections 5 and 6, so the two pages stay identical. The postcode box at the bottom is shared with Home: edit it under "Shared: header, footer and repeated sections".'
         fields:
           - label: 1. Top of page
             name: hero
@@ -374,59 +360,6 @@ collections:
                     name: text
                     widget: text
                 summary: "{{fields.title}}"
-          - label: 5. How it works
-            name: howItWorks
-            widget: object
-            collapsed: false
-            fields:
-              - label: Heading
-                name: heading
-                widget: string
-              - label: Steps (numbered automatically)
-                name: steps
-                widget: list
-                collapsed: true
-                hint: Edit or reorder the items. The number of items is fixed so the layout keeps its shape.
-                allow_add: false
-                allow_remove: false
-                fields:
-                  - label: Step heading
-                    name: title
-                    widget: string
-                  - label: Step text
-                    name: text
-                    widget: text
-                summary: "{{fields.title}}"
-              - label: Button
-                name: button
-                widget: string
-                hint: Scrolls to the postcode box.
-          - label: 6. Questions landlords ask
-            name: faqs
-            widget: object
-            collapsed: false
-            fields:
-              - label: Heading
-                name: heading
-                widget: string
-              - label: Questions and answers
-                name: questions
-                widget: list
-                collapsed: true
-                hint: Only the questions on this page. The full FAQ page is edited under "FAQs".
-                label_singular: question
-                fields:
-                  - label: Question
-                    name: question
-                    widget: string
-                  - label: Answer
-                    name: answer
-                    widget: text
-                summary: "{{fields.question}}"
-              - label: Button
-                name: allFaqsButton
-                widget: string
-                hint: Links to /faqs/.
           - label: Search results (not shown on the page)
             name: seo
             widget: object
@@ -831,6 +764,7 @@ collections:
             name: help
             widget: object
             collapsed: false
+            hint: This section also appears at the bottom of the Guides page, with the same wording, buttons and links.
             fields:
               - label: Heading
                 name: heading
@@ -1285,7 +1219,7 @@ collections:
         label: Guides page
         file: src/content/pages/guides.json
         preview_path: guides/
-        description: 'Each guide is edited under "Guides". The band at the bottom is shared: see "Shared: header, footer and repeated sections".'
+        description: Each guide is edited under "Guides". The "How can we help?" section at the bottom is edited on the About page, section 6, so the two pages stay identical.
         fields:
           - label: 1. Top of page
             name: hero
@@ -1605,7 +1539,7 @@ collections:
             widget: string
             hint: Opens the forecast form with the postcode filled in.
       - name: ctaBand
-        label: Forecast band (bottom of FAQs, Guides and the area and service pages)
+        label: Forecast band (bottom of the FAQs page and the area and service pages)
         file: src/content/shared/cta-band.json
         preview_path: faqs/
         fields:

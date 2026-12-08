@@ -1,0 +1,31 @@
+---
+interface Question {
+  question: string;
+  answer: string;
+}
+
+interface Props {
+  heading: string;
+  questions: Question[];
+  allFaqsButton: string;
+  sectionId?: string;
+  headingId?: string;
+}
+
+const { heading, questions, allFaqsButton, sectionId, headingId } = Astro.props;
+---
+
+<section class="section section-pale" id={sectionId} aria-labelledby={headingId}>
+  <div class="wrap">
+    <h2 id={headingId}>{heading}</h2>
+    <div class="faq-list faq-rows">
+      {questions.map((entry) => (
+        <details>
+          <summary>{entry.question}</summary>
+          <p>{entry.answer}</p>
+        </details>
+      ))}
+    </div>
+    <p class="faq-all"><a class="btn btn-ghost" href="/faqs/">{allFaqsButton}</a></p>
+  </div>
+</section>

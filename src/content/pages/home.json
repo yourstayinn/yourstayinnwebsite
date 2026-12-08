@@ -116,11 +116,6 @@
     ],
     "button": "Get My Free Revenue Projection"
   },
-  "reviews": {
-    "heading": "Client reviews",
-    "placeholderQuote": "This space is reserved for a client review.",
-    "placeholderByline": "Placeholder for client name and role"
-  },
   "faqs": {
     "heading": "Questions landlords ask",
     "questions": [

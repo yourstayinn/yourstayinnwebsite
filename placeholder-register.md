@@ -8,7 +8,7 @@ Items still needed before launch. Supplied items are marked supplied.
 | P02 | Home hero | Photograph of a managed property or a real local scene | Tharusha | Stock placeholder. Unsplash photo `1600210492486-724fe5c67fb0`, [Unsplash Licence](https://unsplash.com/license). Not a YourStayInn property. |
 | P03 | About | Founder photo and biography | Tharusha | Not used. Since edit7 the About page has no team profiles or founder name, by request. `founderName` stays in settings but is not rendered. |
 | P04 | Footer and legal | Company number, registered office, VAT status | Tharusha | Company number 17597839 and registered office 20 Wenlock Road, London, N1 7GU confirmed 5 Dec 2026 and shown in the footer and on the policy pages. VAT number still empty and not shown. |
-| P05 | Trust | Real reviews, with permission | Tharusha | Homepage has five labelled placeholder slots in a carousel. No names, quotes, ratings or stars. `showTestimonials` stays false until real reviews are supplied with permission. |
+| P05 | Trust | Real reviews, with permission | Tharusha | Homepage client-review placeholders have been removed. Guest reviews remain on Book Your Stay and About, quoted from Kandy Property Group and labelled as such. `showTestimonials` stays false. Do not add reviews until they are real and you have permission. |
 | P06 | Trust | A real, dated case study | Tharusha | Not on the site. |
 | P07 | Stats | Occupancy and direct-booking share, from YourStayInn’s own records | Tharusha | Hidden. `showStats` is false. Values in settings are empty. |
 | P08 | Fees | Fee percentage, VAT treatment, onboarding cost, minimum term | Tharusha | Hidden. `showFees` is false. The settings file holds `managementFee` for a later switch. It is not rendered. |

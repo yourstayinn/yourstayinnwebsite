@@ -1,7 +1,7 @@
 ---
 import BaseLayout from '../../layouts/BaseLayout.astro';
 import PageHero from '../../components/PageHero.astro';
-import CtaBand from '../../components/CtaBand.astro';
+import HowCanWeHelp from '../../components/HowCanWeHelp.astro';
 import { getCollection } from 'astro:content';
 import { linked, pages } from '../../lib/content';
 
@@ -79,5 +79,5 @@ const crumbs = [
       ))}
     </div>
   </section>
-  <CtaBand />
+  <HowCanWeHelp copy={pages.about.help} />
 </BaseLayout>

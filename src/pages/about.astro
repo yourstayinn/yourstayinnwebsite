@@ -2,6 +2,7 @@
 import BaseLayout from '../layouts/BaseLayout.astro';
 import Photo from '../components/Photo.astro';
 import Testimonials from '../components/Testimonials.astro';
+import HowCanWeHelp from '../components/HowCanWeHelp.astro';
 import { pages, shared } from '../lib/content';
 import livingRoom from '../assets/placeholders/living-room.jpg';
 
@@ -114,26 +115,5 @@ const aboutReviews = order.length > 0 ? order.map((index) => allReviews[index]) 
     reviews={aboutReviews}
   />
 
-  <section class="section section-pale" id="how-can-we-help" aria-labelledby="help-heading">
-    <div class="wrap">
-      <h2 id="help-heading">{copy.help.heading}</h2>
-      <div class="help-grid">
-        <article class="help-card">
-          <h3>{copy.help.landlordHeading}</h3>
-          <p>{copy.help.landlordText}</p>
-          <div class="help-actions">
-            <a class="btn btn-enquiry" href="/services/">{copy.help.landlordButton}</a>
-            <a class="help-link" href="/contact/#landlord-enquiry">{copy.help.landlordLink}</a>
-          </div>
-        </article>
-        <article class="help-card">
-          <h3>{copy.help.guestHeading}</h3>
-          <p>{copy.help.guestText}</p>
-          <div class="help-actions">
-            <a class="btn btn-enquiry" href="/stay/#booking-enquiry">{copy.help.guestButton}</a>
-          </div>
-        </article>
-      </div>
-    </div>
-  </section>
+  <HowCanWeHelp copy={copy.help} />
 </BaseLayout>
