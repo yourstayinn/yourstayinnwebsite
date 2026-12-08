@@ -420,15 +420,8 @@ a {
 .logo-lockup img {
   display: block;
   width: auto;
+  height: 2.4375rem;
   max-width: none;
-}
-
-.logo-lockup .logo-word {
-  height: 0.86rem;
-}
-
-.logo-lockup .logo-mark {
-  height: 1.28rem;
 }
 
 .logo-link {
@@ -1341,16 +1334,8 @@ body {
     width: 6.25rem;
   }
 
-  .logo-lockup {
-    gap: 0.625rem;
-  }
-
-  .logo-lockup .logo-word {
-    height: 1.02rem;
-  }
-
-  .logo-lockup .logo-mark {
-    height: 1.52rem;
+  .logo-lockup img {
+    height: 2.8125rem;
   }
 
   .platform-banner-section {
@@ -1407,16 +1392,8 @@ body {
 }
 
 @media (min-width: 72rem) {
-  .logo-lockup {
-    gap: 0.625rem;
-  }
-
-  .logo-lockup .logo-word {
-    height: 1.27rem;
-  }
-
-  .logo-lockup .logo-mark {
-    height: 1.9rem;
+  .logo-lockup img {
+    height: 2.8125rem;
   }
 
   .desktop-nav {
@@ -1463,16 +1440,12 @@ body {
     gap: 0.4rem;
   }
 
-  .logo-lockup {
-    gap: 0.4rem;
+  .logo-lockup img {
+    height: 2.0625rem;
   }
 
-  .logo-lockup .logo-word {
-    height: 0.74rem;
-  }
-
-  .logo-lockup .logo-mark {
-    height: 1.1rem;
+  .header-cta {
+    padding-inline: 0.55rem;
   }
 
   .platform-banner {
