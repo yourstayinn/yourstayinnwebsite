@@ -24,6 +24,70 @@
 [context.branch-deploy]
   command = "npm run build && cp deploy/headers-preview.txt dist/_headers"
 
+# Domain aliases serve the site, so force them onto the canonical host.
+# These match the Host header only, so yourstayinn-preview.netlify.app and
+# deploy-preview hosts are untouched. Query strings pass through because the
+# rules do not match on query. force is the ! flag: the page exists, redirect anyway.
+[[redirects]]
+  from = "http://yourstayinn.co.uk/*"
+  to = "https://yourstayinn.com/:splat"
+  status = 301
+  force = true
+
+[[redirects]]
+  from = "https://yourstayinn.co.uk/*"
+  to = "https://yourstayinn.com/:splat"
+  status = 301
+  force = true
+
+[[redirects]]
+  from = "http://www.yourstayinn.co.uk/*"
+  to = "https://yourstayinn.com/:splat"
+  status = 301
+  force = true
+
+[[redirects]]
+  from = "https://www.yourstayinn.co.uk/*"
+  to = "https://yourstayinn.com/:splat"
+  status = 301
+  force = true
+
+[[redirects]]
+  from = "http://yourstayinn.uk/*"
+  to = "https://yourstayinn.com/:splat"
+  status = 301
+  force = true
+
+[[redirects]]
+  from = "https://yourstayinn.uk/*"
+  to = "https://yourstayinn.com/:splat"
+  status = 301
+  force = true
+
+[[redirects]]
+  from = "http://www.yourstayinn.uk/*"
+  to = "https://yourstayinn.com/:splat"
+  status = 301
+  force = true
+
+[[redirects]]
+  from = "https://www.yourstayinn.uk/*"
+  to = "https://yourstayinn.com/:splat"
+  status = 301
+  force = true
+
+[[redirects]]
+  from = "http://www.yourstayinn.com/*"
+  to = "https://yourstayinn.com/:splat"
+  status = 301
+  force = true
+
+[[redirects]]
+  from = "https://www.yourstayinn.com/*"
+  to = "https://yourstayinn.com/:splat"
+  status = 301
+  force = true
+
 # The terms page moved from /terms/ to /terms-of-service/ (edit8).
 [[redirects]]
   from = "/terms"

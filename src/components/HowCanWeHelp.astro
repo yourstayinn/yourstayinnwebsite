@@ -1,0 +1,41 @@
+---
+interface HelpCopy {
+  heading: string;
+  landlordHeading: string;
+  landlordText: string;
+  landlordButton: string;
+  landlordLink: string;
+  guestHeading: string;
+  guestText: string;
+  guestButton: string;
+}
+
+interface Props {
+  copy: HelpCopy;
+}
+
+const { copy } = Astro.props;
+---
+
+<section class="section section-pale" id="how-can-we-help" aria-labelledby="help-heading">
+  <div class="wrap">
+    <h2 id="help-heading">{copy.heading}</h2>
+    <div class="help-grid">
+      <article class="help-card">
+        <h3>{copy.landlordHeading}</h3>
+        <p>{copy.landlordText}</p>
+        <div class="help-actions">
+          <a class="btn btn-enquiry" href="/services/">{copy.landlordButton}</a>
+          <a class="help-link" href="/contact/#landlord-enquiry">{copy.landlordLink}</a>
+        </div>
+      </article>
+      <article class="help-card">
+        <h3>{copy.guestHeading}</h3>
+        <p>{copy.guestText}</p>
+        <div class="help-actions">
+          <a class="btn btn-enquiry" href="/stay/#booking-enquiry">{copy.guestButton}</a>
+        </div>
+      </article>
+    </div>
+  </div>
+</section>

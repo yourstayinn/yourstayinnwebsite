@@ -2,8 +2,7 @@
 import { getImage } from 'astro:assets';
 import logoOnDark from '../assets/brand/logo-on-dark.png';
 import logoOnLight from '../assets/brand/logo-on-light.png';
-import logoWord from '../assets/brand/logo-horizontal-word.png';
-import logoMark from '../assets/brand/logo-horizontal-mark.png';
+import headerLockup from '../assets/brand/header-lockup-white.png';
 
 interface Props {
   variant: 'on-dark' | 'on-light';
@@ -25,26 +24,18 @@ async function sources(image: ImageMetadata, format: 'avif' | 'webp' | 'png', si
 const avif = horizontal ? '' : await sources(src, 'avif', widths);
 const webp = horizontal ? '' : await sources(src, 'webp', widths);
 const png = horizontal ? null : await getImage({ src, width: 480, format: 'png' });
-const wordAvif = horizontal ? await sources(logoWord, 'avif', [360, 520, 760]) : '';
-const wordWebp = horizontal ? await sources(logoWord, 'webp', [360, 520, 760]) : '';
-const wordPng = horizontal ? await getImage({ src: logoWord, width: 760, format: 'png' }) : null;
-const markAvif = horizontal ? await sources(logoMark, 'avif', [80, 140, 220]) : '';
-const markWebp = horizontal ? await sources(logoMark, 'webp', [80, 140, 220]) : '';
-const markPng = horizontal ? await getImage({ src: logoMark, width: 220, format: 'png' }) : null;
+const lockAvif = horizontal ? await sources(headerLockup, 'avif', [260, 400, 600]) : '';
+const lockWebp = horizontal ? await sources(headerLockup, 'webp', [260, 400, 600]) : '';
+const lockPng = horizontal ? await getImage({ src: headerLockup, width: 600, format: 'png' }) : null;
 ---
 
 {
   horizontal ? (
     <span class="logo-lockup">
       <picture>
-        <source type="image/avif" srcset={wordAvif} sizes="180px" />
-        <source type="image/webp" srcset={wordWebp} sizes="180px" />
-        <img class="logo-word" src={wordPng?.src} alt="YourStayInn" width="1290" height="242" decoding="async" />
-      </picture>
-      <picture>
-        <source type="image/avif" srcset={markAvif} sizes="48px" />
-        <source type="image/webp" srcset={markWebp} sizes="48px" />
-        <img class="logo-mark" src={markPng?.src} alt="" width="319" height="487" decoding="async" />
+        <source type="image/avif" srcset={lockAvif} sizes="(min-width: 720px) 151px, 131px" />
+        <source type="image/webp" srcset={lockWebp} sizes="(min-width: 720px) 151px, 131px" />
+        <img src={lockPng?.src} alt="YourStayInn home" width="1606" height="480" decoding="async" />
       </picture>
     </span>
   ) : (

@@ -2,7 +2,8 @@
 import BaseLayout from '../layouts/BaseLayout.astro';
 import Photo from '../components/Photo.astro';
 import Comparison from '../components/Comparison.astro';
-import Testimonials from '../components/Testimonials.astro';
+import HowItWorks from '../components/HowItWorks.astro';
+import LandlordFaqs from '../components/LandlordFaqs.astro';
 import ForecastStart from '../components/ForecastStart.astro';
 import { faqNode } from '../lib/seo';
 import { pages } from '../lib/content';
@@ -91,40 +92,18 @@ const faqLd = faqNode(faqs);
     </div>
   </section>
 
-  <section class="section how-works" id="how-it-works">
-    <div class="wrap">
-      <h2>{copy.howItWorks.heading}</h2>
-      <ol class="steps">
-        {copy.howItWorks.steps.map((step, index) => (
-          <li>
-            <span class="step-n">{index + 1}</span>
-            <div>
-              <h3>{step.title}</h3>
-              <p>{step.text}</p>
-            </div>
-          </li>
-        ))}
-      </ol>
-      <a class="btn btn-enquiry" href="#start-forecast">{copy.howItWorks.button}</a>
-    </div>
-  </section>
+  <HowItWorks
+    heading={copy.howItWorks.heading}
+    steps={copy.howItWorks.steps}
+    button={copy.howItWorks.button}
+    buttonHref="#start-forecast"
+  />
 
-  <Testimonials heading={copy.reviews.heading} placeholderQuote={copy.reviews.placeholderQuote} placeholderByline={copy.reviews.placeholderByline} />
-
-  <section class="section section-pale">
-    <div class="wrap">
-      <h2>{copy.faqs.heading}</h2>
-      <div class="faq-list faq-rows">
-        {faqs.map((entry) => (
-          <details>
-            <summary>{entry.question}</summary>
-            <p>{entry.answer}</p>
-          </details>
-        ))}
-      </div>
-      <p class="faq-all"><a class="btn btn-ghost" href="/faqs/">{copy.faqs.allFaqsButton}</a></p>
-    </div>
-  </section>
+  <LandlordFaqs
+    heading={copy.faqs.heading}
+    questions={faqs}
+    allFaqsButton={copy.faqs.allFaqsButton}
+  />
 
   <ForecastStart />
 </BaseLayout>
