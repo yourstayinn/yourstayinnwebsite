@@ -10,7 +10,10 @@
   --color-white: #ffffff;
   --color-pale-blue: #eef4fb;
   --color-champagne: #f7f2e8;
-  --color-tangerine: #ffaa64;
+  /* #DD522D is the only accent. Hover is each channel at 88%. on-dark is mixed 25% toward white so small text on navy, including the translucent example box, clears 4.5:1. */
+  --color-accent: #dd522d;
+  --color-accent-hover: #c24828;
+  --color-accent-on-dark: #e67d62;
   --color-terracotta: #a34c3c;
   --color-ivory: #f7f3eb;
   --color-clay: #f3e4de;
@@ -100,8 +103,16 @@ a {
 }
 
 .on-navy :focus-visible,
-.site-header :focus-visible,
-.mobile-bar :focus-visible {
+.site-header :focus-visible {
+  outline-color: #fff;
+}
+
+.site-footer :focus-visible,
+.direct-band :focus-visible,
+.network-band :focus-visible,
+.two-sides :focus-visible,
+.how-works :focus-visible,
+.diff-ours :focus-visible {
   outline-color: #fff;
 }
 
@@ -241,13 +252,13 @@ a {
   place-items: center;
   border: 0;
   border-radius: 999px;
-  background: var(--color-tangerine);
+  background: var(--color-accent);
   color: #00273d;
   cursor: pointer;
 }
 
 .review-arrow:hover {
-  background: #f29a52;
+  background: var(--color-accent-hover);
 }
 
 .review-arrow:focus-visible {
@@ -320,14 +331,17 @@ a {
 }
 
 .btn-enquiry {
-  background: var(--color-tangerine);
-  color: var(--color-navy);
+  background: var(--color-accent);
+  color: #fff;
   border-color: transparent;
+  /* 1.175rem / 700 is large text. White on #DD522D is 3.95:1, above the 3:1 large-text bar. */
+  font-weight: 700;
+  font-size: 1.175rem;
 }
 
 .btn-enquiry:hover {
-  background: #f29a52;
-  color: var(--color-navy);
+  background: var(--color-accent-hover);
+  color: #fff;
 }
 
 .btn-enquiry:focus-visible {
@@ -567,12 +581,25 @@ a {
 }
 
 .header-cta {
-  min-height: 2.15rem;
-  padding: 0.28rem 0.95rem;
-  font-size: 0.8rem;
-  font-weight: 600;
+  min-height: 2.6rem;
+  padding: 0.4rem 0.95rem;
+  font-size: 1.175rem;
+  font-weight: 700;
+  color: #fff;
   white-space: nowrap;
   border-radius: 999px;
+}
+
+/* Below this width the large label pushes the Menu button off screen.
+   The smaller label uses the darker accent so white text still clears 4.5:1. */
+@media (max-width: 32.5rem) {
+  .header-cta {
+    min-height: 2.15rem;
+    padding: 0.28rem 0.7rem;
+    font-size: 0.8rem;
+    font-weight: 700;
+    background: var(--color-accent-hover);
+  }
 }
 
 .menu-btn {
@@ -748,7 +775,7 @@ a {
 }
 
 .diff-ours .diff-kicker {
-  color: var(--color-tangerine);
+  color: var(--color-accent-on-dark);
 }
 
 .diff-ours p:last-child {
@@ -892,6 +919,7 @@ a {
   color: #fff;
   font-family: var(--font-display), sans-serif;
   font-weight: 700;
+  font-size: 1.2rem;
 }
 
 .how-works {
@@ -908,8 +936,8 @@ a {
 
 .how-works .step-n {
   background: transparent;
-  color: var(--color-tangerine);
-  border: 1.5px solid var(--color-tangerine);
+  color: var(--color-accent);
+  border: 1.5px solid var(--color-accent);
 }
 
 .how-works .btn-enquiry:focus-visible {
@@ -1250,6 +1278,12 @@ textarea {
   background: #1ebe5a;
 }
 
+.whatsapp:focus-visible {
+  outline: 3px solid #fff;
+  outline-offset: 2px;
+  box-shadow: 0 0 0 6px var(--color-navy);
+}
+
 .mobile-bar {
   position: fixed;
   left: 0;
@@ -1442,6 +1476,18 @@ body {
   font-size: 0.95rem;
 }
 
+.mobile-bar .btn-enquiry {
+  font-size: 1.175rem;
+  font-weight: 700;
+  color: #fff;
+}
+
+.mobile-bar .btn-enquiry:focus-visible,
+.mobile-bar .btn-ghost:focus-visible {
+  outline: 2px solid var(--color-navy);
+  outline-offset: 3px;
+}
+
 /* Search-style pill form (Where is the property?) and FAQ button */
 .faq-all {
   margin: 1.75rem 0 0;
@@ -1601,13 +1647,13 @@ body {
   display: inline-block;
   margin: 0 0 1rem;
   padding: 0.3rem 0.85rem;
-  border: 1.5px solid var(--color-tangerine);
+  border: 1.5px solid var(--color-accent);
   border-radius: 999px;
   font-size: 0.8rem;
   font-weight: 700;
   letter-spacing: 0.1em;
   text-transform: uppercase;
-  color: var(--color-tangerine) !important;
+  color: var(--color-accent-on-dark) !important;
 }
 
 .direct-band h2 {
@@ -1628,7 +1674,7 @@ body {
 .direct-example {
   margin: 1.5rem 0;
   padding: 1.15rem 1.35rem;
-  border-left: 4px solid var(--color-tangerine);
+  border-left: 4px solid var(--color-accent);
   border-radius: 0 14px 14px 0;
   background: rgba(255, 255, 255, 0.07);
 }
@@ -1643,7 +1689,7 @@ body {
   font-weight: 700;
   letter-spacing: 0.1em;
   text-transform: uppercase;
-  color: var(--color-tangerine);
+  color: var(--color-accent-on-dark);
 }
 
 .direct-note {
@@ -1672,7 +1718,7 @@ body {
 
 .direct-reasons li {
   padding-left: 1rem;
-  border-left: 4px solid var(--color-tangerine);
+  border-left: 4px solid var(--color-accent);
 }
 
 .direct-band .direct-reasons h4 {
@@ -1829,13 +1875,13 @@ body {
   display: inline-block;
   margin: 0 0 1rem;
   padding: 0.3rem 0.85rem;
-  border: 1.5px solid var(--color-tangerine);
+  border: 1.5px solid var(--color-accent);
   border-radius: 999px;
   font-size: 0.8rem;
   font-weight: 700;
   letter-spacing: 0.1em;
   text-transform: uppercase;
-  color: var(--color-tangerine) !important;
+  color: var(--color-accent-on-dark) !important;
 }
 
 .network-band h2 {
@@ -1855,7 +1901,7 @@ body {
 
 .network-band .network-note {
   padding-left: 1rem;
-  border-left: 4px solid var(--color-tangerine);
+  border-left: 4px solid var(--color-accent);
   margin: 1.25rem 0 1.5rem;
 }
 
@@ -1907,8 +1953,8 @@ body {
 }
 
 .how-light .step-n {
-  background: var(--color-tangerine);
-  border-color: var(--color-tangerine);
+  background: var(--color-accent);
+  border-color: var(--color-accent);
   color: #00273d;
 }
 
@@ -2100,7 +2146,7 @@ body {
   padding: 1.6rem 1.5rem;
   border-radius: 16px;
   background: #fff;
-  border-top: 4px solid var(--color-tangerine);
+  border-top: 4px solid var(--color-accent);
 }
 
 .two-sides .side-panel h3 {
@@ -2135,7 +2181,7 @@ body {
   display: block;
   width: 3px;
   height: 1.5rem;
-  background: var(--color-tangerine);
+  background: var(--color-accent);
 }
 
 .side-node {
@@ -2144,7 +2190,7 @@ body {
   width: 3.25rem;
   height: 3.25rem;
   border-radius: 999px;
-  background: var(--color-tangerine);
+  background: var(--color-accent);
   color: #00273d;
 }
 
@@ -2312,8 +2358,8 @@ main section[id] {
 }
 
 .site-footer a.social-icon:hover {
-  border-color: var(--color-tangerine);
-  color: var(--color-tangerine);
+  border-color: var(--color-accent);
+  color: var(--color-accent);
   text-decoration: none;
 }
 
@@ -2436,9 +2482,10 @@ main section[id] {
   width: 2.25rem;
   height: 2.25rem;
   border-radius: 999px;
-  background: var(--color-tangerine);
+  background: var(--color-accent);
   color: var(--color-navy);
   font-weight: 700;
+  font-size: 1.2rem;
   font-family: var(--font-display), "Plus Jakarta Sans", sans-serif;
 }
 
@@ -2475,7 +2522,7 @@ main section[id] {
   width: 2.5rem;
   height: 3px;
   border-radius: 3px;
-  background: var(--color-tangerine);
+  background: var(--color-accent);
 }
 
 .forecast-page .footnote a {
@@ -2524,7 +2571,7 @@ main section[id] {
 
 .contact-list div {
   padding-left: 0.9rem;
-  border-left: 3px solid var(--color-tangerine);
+  border-left: 3px solid var(--color-accent);
 }
 
 .contact-list dt {
@@ -2594,6 +2641,7 @@ main section[id] {
   padding: 0.6rem 1.25rem;
   border: 1.5px solid var(--color-navy);
   border-radius: 999px;
+  font-size: 1.175rem;
   font-weight: 700;
   color: var(--color-navy);
   text-decoration: none;
@@ -2601,8 +2649,16 @@ main section[id] {
 
 .jump-link:hover,
 .jump-link:focus-visible {
-  background: var(--color-tangerine);
-  border-color: var(--color-tangerine);
+  background: var(--color-accent);
+  border-color: var(--color-accent);
+  color: #fff;
+}
+
+.jump-link:hover .jump-count,
+.jump-link:focus-visible .jump-count {
+  color: #fff;
+  font-size: 1.175rem;
+  font-weight: 700;
 }
 
 .jump-count {
@@ -2636,7 +2692,7 @@ main section[id] {
   bottom: 0.2em;
   width: 4px;
   border-radius: 4px;
-  background: var(--color-tangerine);
+  background: var(--color-accent);
 }
 
 .faq-group-head p {
@@ -2705,7 +2761,7 @@ main section[id] {
 }
 
 .faq-item[open] .faq-icon {
-  background: var(--color-tangerine);
+  background: var(--color-accent);
 }
 
 .faq-item[open] .faq-icon::after {
@@ -2756,9 +2812,9 @@ main section[id] {
 /* Policy pages */
 .draft-banner {
   padding: 0.8rem 1rem;
-  border: 1.5px dashed var(--color-tangerine);
+  border: 1.5px dashed var(--color-accent);
   border-radius: 12px;
-  background: #fff6ee;
+  background: #fcf1ee;
   color: var(--color-navy);
 }
 
