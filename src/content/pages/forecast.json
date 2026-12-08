@@ -1,0 +1,103 @@
+{
+  "hero": {
+    "heading": "Free revenue projection",
+    "lede": "Tell us about the property. We prepare the projection and share it with you, with no obligation to go ahead."
+  },
+  "howItWorks": {
+    "heading": "How the projection works",
+    "points": [
+      {
+        "title": "Tell us about the property",
+        "text": "Four short steps: the property, where things stand, practical details and your details."
+      },
+      {
+        "title": "We prepare the forecast",
+        "text": "We put it together ourselves, specific to your property."
+      },
+      {
+        "title": "We share it with you",
+        "text": "We talk the numbers through with you. There is no obligation to go ahead."
+      }
+    ]
+  },
+  "form": {
+    "intro": "Tell us about the property. All questions are on this page if the steps do not load.",
+    "chooseOne": "Choose one",
+    "continueButton": "Continue",
+    "backButton": "Back",
+    "step1": {
+      "heading": "The property",
+      "postcodeLabel": "Postcode",
+      "propertyTypeLabel": "Property type",
+      "propertyTypeOptions": [
+        "House",
+        "Flat",
+        "Apartment",
+        "Other"
+      ],
+      "bedroomsLabel": "Bedrooms",
+      "bathroomsLabel": "Bathrooms",
+      "furnishedLabel": "Is it furnished?",
+      "furnishedOptions": [
+        "Yes",
+        "Partly",
+        "No"
+      ]
+    },
+    "step2": {
+      "heading": "Where things stand",
+      "situationLabel": "Current situation",
+      "situationOptions": [
+        "Tenanted on a long let",
+        "Vacant",
+        "I self-manage short lets",
+        "With another management company",
+        "Just bought",
+        "Being refurbished",
+        "Thinking of buying"
+      ]
+    },
+    "step3": {
+      "heading": "Practical details",
+      "outdoorOptions": [
+        "Yes",
+        "No"
+      ],
+      "parkingOptions": [
+        "Yes",
+        "No",
+        "Not sure"
+      ],
+      "photoLinkLabel": "Link to photos, if you have one (optional)",
+      "notesLabel": "Anything else we should know? (optional)",
+      "timelineLabel": "When might you want to start?",
+      "outdoorLabel": "Outdoor space",
+      "parkingLabel": "Parking",
+      "timelineOptions": [
+        "As soon as possible",
+        "Within 1 month",
+        "1 to 3 months",
+        "3 to 6 months",
+        "Just researching"
+      ]
+    },
+    "step4": {
+      "heading": "How we reach you",
+      "nameLabel": "Name",
+      "emailLabel": "Email",
+      "phoneLabel": "Phone",
+      "contactMethodLabel": "Preferred contact",
+      "contactMethodOptions": [
+        "Phone",
+        "Email",
+        "WhatsApp"
+      ],
+      "consent": "I agree to YourStayInn contacting me about this forecast. See our [privacy policy].",
+      "submitButton": "Request my forecast"
+    }
+  },
+  "seo": {
+    "title": "Free revenue forecast for landlords | YourStayInn",
+    "description": "Request a free revenue forecast for your property. We prepare it and share it with you, with no obligation."
+  }
+}

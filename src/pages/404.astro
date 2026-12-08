@@ -1,0 +1,25 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import { pages } from '../lib/content';
+
+const copy = pages.notFound;
+const hrefs = ['/', '/free-revenue-forecast/', '/locations/', '/stay/', '/contact/'];
+---
+
+<BaseLayout
+  title={copy.seo.title}
+  description={copy.seo.description}
+  noindex={true}
+>
+  <div class="section">
+    <div class="wrap">
+      <h1>{copy.heading}</h1>
+      <p class="lede">{copy.lede}</p>
+      <ul class="link-list">
+        {hrefs.map((href, index) => (
+          <li><a href={href}>{copy.links[index]}</a></li>
+        ))}
+      </ul>
+    </div>
+  </div>
+</BaseLayout>

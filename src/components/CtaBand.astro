@@ -1,0 +1,20 @@
+---
+import { shared } from '../lib/content';
+interface Props {
+  title?: string;
+  text?: string;
+}
+const copy = shared.ctaBand;
+const { title = copy.heading, text = copy.text } = Astro.props;
+---
+
+<section class="section section-pale cta-band">
+  <div class="wrap">
+    <h2>{title}</h2>
+    <p class="lede">{text}</p>
+    <div class="cluster">
+      <a class="btn btn-enquiry" href="/free-revenue-forecast/">{copy.primaryButton}</a>
+      <a class="btn btn-ghost" href="/contact/">{copy.secondaryButton}</a>
+    </div>
+  </div>
+</section>

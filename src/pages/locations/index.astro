@@ -1,0 +1,36 @@
+---
+import { getEntry } from 'astro:content';
+import PageShell from '../../components/PageShell.astro';
+import { getCollection } from 'astro:content';
+
+const locations = (await getCollection('locations')).sort((a, b) => a.data.order - b.data.order);
+
+const entry = await getEntry('morePages', 'areas');
+if (!entry) throw new Error('Missing page content: areas');
+// Markdown headings get automatic ids; these pages never had them, so they are removed to keep the markup unchanged.
+const body = (entry.rendered?.html ?? '').replace(/<h([2-6]) id="[^"]*">/g, '<h$1>');
+const crumbs = [
+  { name: 'Home', href: '/' },
+  { name: 'Areas', href: '/locations/' },
+];
+---
+
+<PageShell
+  title={entry.data.title}
+  seoTitle={entry.data.seoTitle}
+  description={entry.data.description}
+  lede={entry.data.lede}
+  crumbs={crumbs}
+>
+  <div class="area-grid">
+    {locations.map((location) => (
+      <a class="area-card" href={`/locations/${location.id}/`}>
+        <p class="kicker">{location.data.county}</p>
+        <h3>{location.data.town}</h3>
+        <p>{location.data.intro}</p>
+        <span>{entry.data.cardLinkPrefix} {location.data.town}</span>
+      </a>
+    ))}
+  </div>
+  <Fragment set:html={body} />
+</PageShell>

@@ -1,0 +1,109 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import Photo from '../components/Photo.astro';
+import Comparison from '../components/Comparison.astro';
+import HowItWorks from '../components/HowItWorks.astro';
+import LandlordFaqs from '../components/LandlordFaqs.astro';
+import ForecastStart from '../components/ForecastStart.astro';
+import { faqNode } from '../lib/seo';
+import { pages } from '../lib/content';
+import livingRoom from '../assets/placeholders/living-room.jpg';
+
+const copy = pages.home;
+const faqs = copy.faqs.questions;
+const faqLd = faqNode(faqs);
+---
+
+<BaseLayout
+  title={copy.seo.title}
+  description={copy.seo.description}
+  extraLd={[faqLd]}
+>
+  <section class="wrap hero">
+    <div class="hero-copy">
+      <h1>{copy.hero.heading}</h1>
+      <p class="lede">{copy.hero.lede}</p>
+      <div class="cluster">
+        <a class="btn btn-enquiry" href="#start-forecast">{copy.hero.primaryButton}</a>
+        <a class="btn btn-ghost" href="#how-it-works">{copy.hero.secondaryButton}</a>
+      </div>
+      <ul class="proof">
+        {copy.hero.proofPoints.map((point) => (
+          <li>
+            <svg width="18" height="18" viewBox="0 0 20 20" aria-hidden="true"><path d="M4 10.5 8 14.5 16 6" fill="none" stroke="#0B2D52" stroke-width="1.8" /></svg>
+            {point}
+          </li>
+        ))}
+      </ul>
+      <p class="guest-line">{copy.hero.guestLineText} <a href="/stay/">{copy.hero.guestLineLink}</a></p>
+    </div>
+    <Photo
+      src={livingRoom}
+      alt={copy.hero.imageAlt}
+      sizes="(min-width: 960px) 520px, 100vw"
+      priority
+    />
+  </section>
+
+  <section class="platform-banner-section" aria-label="Booking platforms">
+    <div class="wrap">
+      <ul class="platform-banner">
+        <li><img class="is-airbnb" src="/platforms/airbnb.svg" alt="Airbnb" width="320" height="100" /></li>
+        <li><img src="/platforms/booking.svg" alt="Booking.com" width="400" height="66" /></li>
+        <li>
+          <img class="is-vrbo" src="/platforms/vrbo.svg" alt="Vrbo" width="125" height="40" />
+          <span class="visually-hidden">Vrbo wordmark by Denise Neves, CC BY-SA 4.0.</span>
+        </li>
+        <li><img class="is-expedia" src="/platforms/expedia.svg" alt="Expedia" width="1000" height="201" /></li>
+        <li><img class="is-silverdoor" src="/platforms/silverdoor.svg" alt="SilverDoor" width="1853" height="274" /></li>
+      </ul>
+    </div>
+  </section>
+
+  <section class="section section-pale why-switch">
+    <div class="wrap">
+      <h2>{copy.whySwitch.heading}</h2>
+      {copy.whySwitch.paragraphs.map((paragraph) => <p>{paragraph}</p>)}
+    </div>
+  </section>
+
+  <section class="section">
+    <div class="wrap">
+      <h2>{copy.comparison.heading}</h2>
+      <p class="lede">{copy.comparison.lede}</p>
+      <Comparison copy={copy.comparison} />
+      <p class="footnote">{copy.comparison.footnote}</p>
+      <a class="btn btn-enquiry" href="#start-forecast">{copy.comparison.button}</a>
+    </div>
+  </section>
+
+  <section class="section section-pale">
+    <div class="wrap">
+      <h2>{copy.included.heading}</h2>
+      <p class="lede">{copy.included.lede}</p>
+      <div class="card-grid eight">
+        {copy.included.cards.map((item) => (
+          <article class="card">
+            <h3>{item.title}</h3>
+            <p>{item.text}</p>
+          </article>
+        ))}
+      </div>
+    </div>
+  </section>
+
+  <HowItWorks
+    heading={copy.howItWorks.heading}
+    steps={copy.howItWorks.steps}
+    button={copy.howItWorks.button}
+    buttonHref="#start-forecast"
+  />
+
+  <LandlordFaqs
+    heading={copy.faqs.heading}
+    questions={faqs}
+    allFaqsButton={copy.faqs.allFaqsButton}
+  />
+
+  <ForecastStart />
+</BaseLayout>

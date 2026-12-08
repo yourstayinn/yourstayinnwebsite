@@ -1,0 +1,74 @@
+---
+import Logo from './Logo.astro';
+import { site, telHref } from '../lib/site';
+import { shared } from '../lib/content';
+
+const copy = shared.header;
+const navHrefs = ['/services/', '/guides/', '/about/', '/stay/'];
+const mobileHrefs = ['/services/', '/guides/', '/about/', '/stay/', '/faqs/', '/contact/'];
+
+const path = Astro.url.pathname;
+const current = (href: string) => (href === '/' ? path === '/' : path === href || path.startsWith(href));
+---
+
+<header class="site-header on-navy">
+  <a class="skip" href="#main">{copy.skipLink}</a>
+  <div class="header-bar">
+    <a class="logo-link" href="/" aria-label="YourStayInn home">
+      <Logo variant="on-dark" size="header" />
+    </a>
+    <nav class="desktop-nav" aria-label="Primary">
+      {navHrefs.map((href, index) => (
+        <a href={href} aria-current={current(href) ? 'page' : undefined}>{copy.navigation[index]}</a>
+      ))}
+    </nav>
+    <div class="header-tools">
+      <a class="header-phone" href={telHref()}>{site.phoneDisplay}</a>
+      <a class="btn btn-enquiry header-cta" href="/#start-forecast">
+        <span class="header-cta-short">{copy.forecastButtonShort}</span>
+        <span class="header-cta-full">{copy.forecastButtonFull}</span>
+      </a>
+      <button class="menu-btn" type="button" aria-expanded="false" aria-controls="mobile-nav" data-menu>
+        {copy.menuButton}
+      </button>
+    </div>
+  </div>
+  <nav id="mobile-nav" class="mobile-nav" data-menu-panel hidden aria-label="Mobile">
+    {mobileHrefs.map((href, index) => (
+      <a href={href}>{copy.mobileMenu[index]}</a>
+    ))}
+    <a href={telHref()}>{copy.mobileMenuCallPrefix} {site.phoneDisplay}</a>
+  </nav>
+</header>
+
+<style>
+  .header-cta-full { display: none; }
+  @media (min-width: 72rem) {
+    .header-cta-short { display: none; }
+    .header-cta-full { display: inline; }
+  }
+</style>
+
+<script>
+  const button = document.querySelector('[data-menu]');
+  const panel = document.querySelector('[data-menu-panel]');
+  if (button instanceof HTMLButtonElement && panel instanceof HTMLElement) {
+    const close = () => {
+      panel.hidden = true;
+      button.setAttribute('aria-expanded', 'false');
+    };
+    button.addEventListener('click', () => {
+      const open = button.getAttribute('aria-expanded') === 'true';
+      panel.hidden = open;
+      button.setAttribute('aria-expanded', open ? 'false' : 'true');
+      if (!open) {
+        const first = panel.querySelector('a');
+        if (first instanceof HTMLElement) first.focus();
+      }
+    });
+    panel.querySelectorAll('a').forEach((link) => link.addEventListener('click', close));
+    document.addEventListener('keydown', (event) => {
+      if (event.key === 'Escape') close();
+    });
+  }
+</script>

@@ -1,0 +1,48 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import PageHero from '../components/PageHero.astro';
+import ContactForm from '../components/ContactForm.astro';
+import { site, telHref, mailHref } from '../lib/site';
+import { linked, pages } from '../lib/content';
+
+const copy = pages.contact;
+const crumbs = [
+  { name: 'Home', href: '/' },
+  { name: 'Contact', href: '/contact/' },
+];
+---
+
+<BaseLayout
+  title={copy.seo.title}
+  description={copy.seo.description}
+  crumbs={crumbs}
+>
+  <PageHero
+    title={copy.hero.heading}
+    lede={copy.hero.lede}
+    crumbs={crumbs}
+  />
+  <section class="section contact-area" aria-label="Contact details and landlord enquiry">
+    <div class="wrap contact-layout">
+      <div class="contact-details">
+        <h2>{copy.details.heading}</h2>
+        <dl class="contact-list">
+          <div>
+            <dt>{copy.details.phoneLabel}</dt>
+            <dd><a href={telHref()}>{site.phoneDisplay}</a></dd>
+          </div>
+          <div>
+            <dt>{copy.details.emailLabel}</dt>
+            <dd><a href={mailHref()}>{site.email}</a></dd>
+          </div>
+        </dl>
+        <p class="contact-forecast" set:html={linked(copy.details.forecastLine, '/free-revenue-forecast/')} />
+        <p class="contact-more" set:html={linked(copy.details.stayLine, '/stay/#booking-enquiry')} />
+      </div>
+      <div class="form-card scroll-target" id="landlord-enquiry">
+        <h2>{copy.enquiry.heading}</h2>
+        <ContactForm copy={copy.enquiry.form} />
+      </div>
+    </div>
+  </section>
+</BaseLayout>

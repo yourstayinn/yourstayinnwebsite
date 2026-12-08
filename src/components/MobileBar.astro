@@ -1,0 +1,10 @@
+---
+import { telHref } from '../lib/site';
+import { shared } from '../lib/content';
+const copy = shared.header;
+---
+
+<div class="mobile-bar" aria-label="Quick actions">
+  <a class="btn btn-ghost" href={telHref()}>{copy.mobileBarCall}</a>
+  <a class="btn btn-enquiry" href="/#start-forecast">{copy.mobileBarForecast}</a>
+</div>

@@ -1,0 +1,129 @@
+{
+  "hero": {
+    "heading": "Your Stay Inn tailored to you.",
+    "lede": "Tell us where you need to stay in the UK, for how long and what matters to you. We’ll search our nationwide property network for suitable options, whether you’re booking for work, relocating or arranging temporary accommodation through insurance.",
+    "audience": "Booking for yourself, or arranging a stay for someone else, such as staff, a crew, a family or a policyholder? Either way, start here.",
+    "button": "Tell us about your stay",
+    "proofPoints": [
+      "For you or on behalf of someone else",
+      "Contractors, insurance and relocation",
+      "Options and rates sent to you",
+      "Special requests accommodated "
+    ],
+    "imageAlt": "Bed with white linen, a wooden bedside table and a small lamp."
+  },
+  "whatWeArrange": {
+    "heading": "What we can arrange",
+    "lede": "Furnished accommodation for the people staying, and a simple route for the person arranging it. Here are the kinds of stay we help with.",
+    "cards": [
+      {
+        "title": "Corporate stays",
+        "text": "Corporate accommodation for individual business travellers, visiting staff and people on temporary assignments. We look for a furnished place that suits the way they work.",
+        "example": "For example, a place near the office for a month.",
+        "imageAlt": "Two colleagues high-fiving across a desk in a bright office."
+      },
+      {
+        "title": "Contractor accommodation",
+        "text": "Contractor accommodation for individuals and crews. Tell us what the team needs, such as separate beds, parking for a van or staggered arrival dates, and we look for properties that fit.",
+        "example": "For example, a crew arriving over three weeks, with room to park the van.",
+        "imageAlt": "Two workers in hard hats and hi-vis vests looking over a clipboard on site."
+      },
+      {
+        "title": "Relocation stays",
+        "text": "Relocation stays for individuals or families who need a furnished place while they settle into a new area, or while they wait to move into a permanent home.",
+        "example": "For example, a family renting a furnished home while a house purchase completes.",
+        "imageAlt": "Stacked removal boxes waiting to be unpacked in a new home."
+      },
+      {
+        "title": "Temporary accommodation for insurance bookings",
+        "text": "For people whose home is being repaired. If you are the one staying, tell us what your household needs. If you are arranging it for someone else, such as an insurer, loss adjuster or claims handler, send us the details and we will look for suitable options.",
+        "example": "For example, a family who needs to stay close to school during repairs.",
+        "imageAlt": "Three generations of a family standing together outdoors, holding hands."
+      }
+    ],
+    "cardButton": "Ask about this type of stay"
+  },
+  "network": {
+    "tag": "Our property network",
+    "heading": "Find the best accommodation for your team",
+    "lead": "We can arrange stays anywhere in the UK. For every enquiry we look across our own properties and our nationwide accommodation network, to find options that fit the location, dates, budget and practical requirements.",
+    "paragraph": "A wider network means more choice for you. It also lets us access competitive off-market rates, especially for longer stays or repeat bookings.",
+    "note": "Availability and rates are subject to your enquiry. We will confirm what is possible once we know what you need.",
+    "button": "Just send us your requirements",
+    "points": [
+      {
+        "title": "More choice",
+        "text": "We look across our own properties and a wider accommodation network, not just one set of homes or platform."
+      },
+      {
+        "title": "Rates checked",
+        "text": "A wider network lets us access off-market competitive rates, especially for longer stays or repeat bookings."
+      },
+      {
+        "title": "Tailored to your stay",
+        "text": "We’ll check the details that matter to you and find accommodation that fits your stay."
+      }
+    ]
+  },
+  "howItWorks": {
+    "heading": "How it works",
+    "steps": [
+      {
+        "title": "Tell us what you need",
+        "text": "Share the location, dates, number of guests and any specific requirements."
+      },
+      {
+        "title": "Get suitable options",
+        "text": "We check availability across our network and come back with options and rates."
+      },
+      {
+        "title": "Confirm your stay",
+        "text": "Once you choose an option, we coordinate the booking. If your plans change, get in touch and we’ll check what’s possible."
+      }
+    ],
+    "button": "Tell us about your stay"
+  },
+  "reviews": {
+    "heading": "Guest reviews"
+  },
+  "enquiry": {
+    "heading": "Tell us about your stay",
+    "lede": "Send us your requirements and we’ll get in touch to discuss suitable options.",
+    "form": {
+      "bookingTypeLabel": "Booking type (optional)",
+      "requirementsPlaceholder": "For example, parking for a van, separate beds, pets, close to a workplace or a school",
+      "requirementsLabel": "Requirements (optional)",
+      "phoneLabel": "Phone",
+      "checkinLabel": "Check-in date",
+      "flexibleLabel": "My dates are flexible",
+      "nameLabel": "Full name",
+      "submitButton": "Send booking enquiry",
+      "bookingTypeOptions": [
+        "Corporate stay",
+        "Contractor accommodation",
+        "Relocation stay",
+        "Insurance / temporary accommodation",
+        "Other"
+      ],
+      "budgetPlaceholder": "For example, per night or in total",
+      "checkoutLabel": "Check-out date",
+      "chooseOne": "Choose one",
+      "budgetLabel": "Budget (optional)",
+      "aboutYouHeading": "About you",
+      "companyLabel": "Company name (optional)",
+      "theStayHeading": "The stay",
+      "emailLabel": "Email",
+      "guestsLabel": "Number of guests",
+      "privacyNote": "We use these details only to reply about your enquiry. This is an enquiry, not a confirmed booking. See our [privacy policy].",
+      "flexibleDetailsPlaceholder": "For example, any week in March",
+      "flexibleDetailsLabel": "Flexible dates details (optional)",
+      "locationPlaceholder": "For example, a town, city or postcode anywhere in the UK",
+      "locationLabel": "Preferred location or postcode",
+      "onBehalfLabel": "I'm booking on behalf of someone else"
+    }
+  },
+  "seo": {
+    "title": "Furnished Accommodation for Work & Relocation | YourStayInn",
+    "description": "Enquire about furnished accommodation anywhere in the UK for business travel, contractor stays, relocations or insurance bookings. We search our nationwide property network for suitable options."
+  }
+}

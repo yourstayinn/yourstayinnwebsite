@@ -1,0 +1,23 @@
+{
+  "skipLink": "Skip to content",
+  "navigation": [
+    "Services",
+    "Guides",
+    "About",
+    "Book Your Stay"
+  ],
+  "forecastButtonShort": "Free Projection",
+  "forecastButtonFull": "Free Revenue Projection ",
+  "menuButton": "Menu",
+  "mobileMenu": [
+    "Services",
+    "Guides",
+    "About",
+    "Book Your Stay",
+    "FAQs",
+    "Contact"
+  ],
+  "mobileMenuCallPrefix": "Call",
+  "mobileBarCall": "Call",
+  "mobileBarForecast": "Free revenue projection"
+}

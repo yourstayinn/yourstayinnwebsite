@@ -1,0 +1,94 @@
+{
+  "hero": {
+    "heading": "Airbnb and short-let management for landlords",
+    "lede": "Short lets and serviced accommodation, including Airbnb stays, give guests the privacy of a furnished home with hotel-style convenience. Guests can book by the night, week or month, with their own kitchen and living space. At YourStayInn, we manage your property from check-in to check-out.",
+    "button": "Get My Free Revenue Projection",
+    "proofPoints": [
+      "Fully managed",
+      "24/7 guest support",
+      "Maintenance handled",
+      "Monthly payouts"
+    ],
+    "imageAlt": "Furnished flat with a grey sofa, a small wooden table, a desk and plenty of plants."
+  },
+  "directBookings": {
+    "heading": "Direct bookings for contractors, project teams and businesses",
+    "exampleLabel": "For example",
+    "paragraph": "Think of a company that needs somewhere for a crew for several weeks. People arrive on different dates as the job builds up, and if the project runs over, the company will want the option to extend. Talking to us directly makes a stay like that easier to plan, because we can match the dates and the practical needs to the right property.",
+    "reasons": [
+      {
+        "title": "Businesses come back",
+        "text": "A company that has had a good stay will often return when it has another project in the area, which can make future bookings easier to find."
+      },
+      {
+        "title": "Fewer changeovers",
+        "text": "Longer stays mean fewer changeovers and fewer gaps in the calendar."
+      },
+      {
+        "title": "Another route to guests",
+        "text": "Direct enquiries sit alongside Airbnb and the other booking platforms, so the property is not relying on a single source of bookings."
+      }
+    ],
+    "note": "Not every property suits contractor stays, and we will tell you honestly if yours does not.",
+    "reasonsHeading": "Why it matters to landlords",
+    "exampleText": "A project team needs a furnished home near a work site for several weeks, with some people arriving first and others following. We talk through the details, check the property suits, and book a tailored stay.",
+    "tag": "What we specialise in",
+    "lead": "Alongside Airbnb and the other booking platforms, we work directly with contractors, project teams and businesses that need furnished accommodation. It’s this that gives your property another way to attract bookings, including longer stays and repeat business."
+  },
+  "ourServices": {
+    "heading": "Our services",
+    "lede": "We look at your property and use the mix that suits it. Whether that is Airbnb management, short-let management or serviced accommodation management, you deal with one team.",
+    "cards": [
+      {
+        "title": "Airbnb and short-let management",
+        "text": "YourStayInn keeps your short let running day to day, from adjusting rates daily and answering guest messages to arranging fresh linen and sorting repairs. YourStayInn takes care of the work, giving you more time back while your property earns."
+      },
+      {
+        "title": "Serviced accommodation management",
+        "text": "Serviced accommodation suits contractors working near a site, business travellers on assignment, families between homes and people who need temporary accommodation while their home is being repaired. We run the property with that pattern in mind."
+      },
+      {
+        "title": "Multi-unit and Block Management ",
+        "text": "We bring the day-to-day running of all your short lets together, from managing bookings to arranging cleaning and repairs. We set rates for each property with the wider portfolio in mind. When your properties are near each other, we can schedule changeovers and maintenance together to make better use of time on site."
+      }
+    ]
+  },
+  "whatWeHandle": {
+    "heading": "What we handle for you",
+    "lede": "Day to day, the property is looked after so that you are not. Here is what that covers.",
+    "cards": [
+      {
+        "title": "Getting the property and listing ready",
+        "text": "A listing written for guests, with photographs that show the property clearly, prepared before go-live."
+      },
+      {
+        "title": "Managing bookings and availability",
+        "text": "Bookings from the platforms and direct enquiries, with nightly rates reviewed against local demand."
+      },
+      {
+        "title": "Speaking to guests",
+        "text": "Guests are vetted before arrival, and we handle their questions while the stay is underway."
+      },
+      {
+        "title": "Coordinating check-ins",
+        "text": "We coordinate arrivals so each guest knows how to get in and what to expect."
+      },
+      {
+        "title": "Arranging cleaning and linen",
+        "text": "A professional clean and fresh linen between stays, checked before the next guest."
+      },
+      {
+        "title": "Coordinating maintenance",
+        "text": "We arrange repairs and keep you informed, so you do not field the calls yourself."
+      },
+      {
+        "title": "Keeping you updated",
+        "text": "One clear statement each month with your payout, so you can see how the property is performing."
+      }
+    ]
+  },
+  "seo": {
+    "title": "Airbnb & Short-Let Management Services | YourStayInn",
+    "description": "Airbnb and serviced accommodation management for landlords, with day-to-day guest support and a focus on direct bookings for contractor and corporate stays."
+  }
+}

@@ -1,0 +1,25 @@
+---
+import { getEntry } from 'astro:content';
+import PageShell from '../components/PageShell.astro';
+import { serviceNode } from '../lib/seo';
+
+const entry = await getEntry('morePages', 'direct-bookings');
+if (!entry) throw new Error('Missing page content: direct-bookings');
+// Markdown headings get automatic ids; these pages never had them, so they are removed to keep the markup unchanged.
+const body = (entry.rendered?.html ?? '').replace(/<h([2-6]) id="[^"]*">/g, '<h$1>');
+const crumbs = [
+  { name: 'Home', href: '/' },
+  { name: 'Direct bookings', href: '/direct-bookings/' },
+];
+---
+
+<PageShell
+  title={entry.data.title}
+  seoTitle={entry.data.seoTitle}
+  description={entry.data.description}
+  lede={entry.data.lede}
+  crumbs={crumbs}
+  extraLd={[serviceNode('Direct bookings', 'Direct booking management for short lets', '/direct-bookings/')]}
+>
+  <Fragment set:html={body} />
+</PageShell>

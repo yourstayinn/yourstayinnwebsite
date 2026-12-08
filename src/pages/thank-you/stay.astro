@@ -1,0 +1,13 @@
+---
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import { pages } from '../../lib/content';
+
+const copy = pages.thankYou.stay;
+---
+<BaseLayout title={copy.seoTitle} description={copy.seoDescription} noindex={true} showMobileBar={false}>
+  <div class="section"><div class="wrap-narrow">
+    <h1>{copy.heading}</h1>
+    <p>{copy.text}</p>
+    <a class="btn" href="/stay/">{copy.button}</a>
+  </div></div>
+</BaseLayout>

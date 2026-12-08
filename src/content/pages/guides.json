@@ -1,0 +1,29 @@
+{
+  "seo": {
+    "title": "Guides for landlords and guests | YourStayInn",
+    "description": "Practical guides on fees, rules, setup and income for landlords considering short lets near Milton Keynes, plus articles for guests booking directly."
+  },
+  "hero": {
+    "heading": "Guides",
+    "lede": "Practical reading for property owners and for guests arranging accommodation. The guides are not legal or tax advice."
+  },
+  "guidesCountLabel": "guides",
+  "comingSoonLabel": "Coming soon",
+  "categoryLabels": {
+    "fees": "Fees",
+    "rules": "Rules",
+    "setup": "Setup",
+    "income": "Income"
+  },
+  "owners": {
+    "heading": "For property owners",
+    "text": "Landlord guides on fees, rules, setup and income, for anyone weighing up short letting or a management company.",
+    "empty": "Guides for property owners are coming soon."
+  },
+  "guests": {
+    "heading": "For guests",
+    "text": "Articles for people arranging furnished accommodation and booking directly with us.",
+    "empty": "Articles for guests are coming soon.",
+    "emptyFollowUp": "In the meantime, [tell us about your stay] and we will help directly."
+  }
+}

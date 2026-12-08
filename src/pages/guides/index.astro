@@ -1,0 +1,83 @@
+---
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import PageHero from '../../components/PageHero.astro';
+import HowCanWeHelp from '../../components/HowCanWeHelp.astro';
+import { getCollection } from 'astro:content';
+import { linked, pages } from '../../lib/content';
+
+const copy = pages.guidesPage;
+
+const guides = (await getCollection('guides')).sort((a, b) => a.data.title.localeCompare(b.data.title));
+const labels: Record<string, string> = copy.categoryLabels;
+const groups = [
+  {
+    id: 'property-owners',
+    heading: copy.owners.heading,
+    text: copy.owners.text,
+    entries: guides.filter((guide) => guide.data.audience === 'owners'),
+    empty: copy.owners.empty,
+  },
+  {
+    id: 'guests',
+    heading: copy.guests.heading,
+    text: copy.guests.text,
+    entries: guides.filter((guide) => guide.data.audience === 'guests'),
+    empty: copy.guests.empty,
+  },
+];
+const crumbs = [
+  { name: 'Home', href: '/' },
+  { name: 'Guides', href: '/guides/' },
+];
+---
+
+<BaseLayout
+  title={copy.seo.title}
+  description={copy.seo.description}
+  crumbs={crumbs}
+>
+  <PageHero
+    title={copy.hero.heading}
+    lede={copy.hero.lede}
+    crumbs={crumbs}
+  />
+  <section class="section guides-page">
+    <div class="wrap">
+      <nav class="jump-links" aria-label="Guide categories">
+        {groups.map((group) => (
+          <a class="jump-link" href={`#${group.id}`}>
+            {group.heading}
+            <span class="jump-count">{group.entries.length > 0 ? `${group.entries.length} ${copy.guidesCountLabel}` : copy.comingSoonLabel}</span>
+          </a>
+        ))}
+      </nav>
+      {groups.map((group) => (
+        <section class="guide-group scroll-target" id={group.id} aria-labelledby={`${group.id}-heading`}>
+          <div class="faq-group-head">
+            <h2 id={`${group.id}-heading`}>{group.heading}</h2>
+            <p>{group.text}</p>
+          </div>
+          {group.entries.length > 0 ? (
+            <ul class="guide-list guide-grid">
+              {group.entries.map((guide) => (
+                <li>
+                  <a href={`/guides/${guide.id}/`}>
+                    <span class="kicker">{labels[guide.data.category]}</span>
+                    <strong>{guide.data.title}</strong>
+                    <p>{guide.data.description}</p>
+                  </a>
+                </li>
+              ))}
+            </ul>
+          ) : (
+            <p class="coming-soon">
+              {group.empty}
+              {group.id === 'guests' && <> <Fragment set:html={linked(copy.guests.emptyFollowUp, '/stay/#booking-enquiry')} /></>}
+            </p>
+          )}
+        </section>
+      ))}
+    </div>
+  </section>
+  <HowCanWeHelp copy={pages.about.help} />
+</BaseLayout>

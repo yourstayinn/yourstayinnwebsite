@@ -1,0 +1,78 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import PageHero from '../components/PageHero.astro';
+import CtaBand from '../components/CtaBand.astro';
+import { getCollection } from 'astro:content';
+import { faqNode } from '../lib/seo';
+import { pages } from '../lib/content';
+
+const copy = pages.faqsPage;
+
+const faqs = (await getCollection('faqs')).sort((a, b) => a.data.order - b.data.order);
+const groups = [
+  {
+    id: 'property-owners',
+    heading: copy.owners.heading,
+    text: copy.owners.text,
+    entries: faqs.filter((entry) => entry.data.audience === 'landlord'),
+    link: { label: copy.owners.link, href: '/services/' },
+  },
+  {
+    id: 'guests',
+    heading: copy.guests.heading,
+    text: copy.guests.text,
+    entries: faqs.filter((entry) => entry.data.audience === 'guest'),
+    link: { label: copy.guests.link, href: '/stay/#booking-enquiry' },
+  },
+];
+const crumbs = [
+  { name: 'Home', href: '/' },
+  { name: 'FAQs', href: '/faqs/' },
+];
+// FAQPage JSON-LD lists exactly the questions shown on the page, in the same order.
+const visible = groups.flatMap((group) => group.entries);
+---
+
+<BaseLayout
+  title={copy.seo.title}
+  description={copy.seo.description}
+  crumbs={crumbs}
+  extraLd={[faqNode(visible.map((entry) => ({ question: entry.data.question, answer: entry.body ?? '' })))]}
+>
+  <PageHero title={copy.hero.heading} lede={copy.hero.lede} crumbs={crumbs} />
+
+  <section class="section faq-page">
+    <div class="wrap wrap-faq">
+      <nav class="jump-links" aria-label="FAQ groups">
+        {groups.map((group) => (
+          <a class="jump-link" href={`#${group.id}`}>
+            {group.heading}
+            <span class="jump-count">{group.entries.length} {copy.questionsCountLabel}</span>
+          </a>
+        ))}
+      </nav>
+
+      {groups.map((group) => (
+        <section class="faq-group scroll-target" id={group.id} aria-labelledby={`${group.id}-heading`}>
+          <div class="faq-group-head">
+            <h2 id={`${group.id}-heading`}>{group.heading}</h2>
+            <p>{group.text}</p>
+          </div>
+          <div class="faq-accordion">
+            {group.entries.map((entry) => (
+              <details class="faq-item">
+                <summary>
+                  <span class="faq-q">{entry.data.question}</span>
+                  <span class="faq-icon" aria-hidden="true"></span>
+                </summary>
+                <div class="faq-a"><p>{entry.body}</p></div>
+              </details>
+            ))}
+          </div>
+          <p class="faq-group-link"><a href={group.link.href}>{group.link.label}</a></p>
+        </section>
+      ))}
+    </div>
+  </section>
+  <CtaBand />
+</BaseLayout>

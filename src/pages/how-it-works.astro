@@ -1,0 +1,38 @@
+---
+import { getEntry } from 'astro:content';
+import PageShell from '../components/PageShell.astro';
+import { pages } from '../lib/content';
+
+// The four steps are shared with the homepage "How it works" section.
+const steps = pages.home.howItWorks.steps;
+
+const entry = await getEntry('morePages', 'how-it-works');
+if (!entry) throw new Error('Missing page content: how-it-works');
+// Markdown headings get automatic ids; these pages never had them, so they are removed to keep the markup unchanged.
+const body = (entry.rendered?.html ?? '').replace(/<h([2-6]) id="[^"]*">/g, '<h$1>');
+const crumbs = [
+  { name: 'Home', href: '/' },
+  { name: 'How it works', href: '/how-it-works/' },
+];
+---
+
+<PageShell
+  title={entry.data.title}
+  seoTitle={entry.data.seoTitle}
+  description={entry.data.description}
+  lede={entry.data.lede}
+  crumbs={crumbs}
+>
+  <ol class="steps">
+    {steps.map((step, index) => (
+      <li>
+        <span class="step-n">{index + 1}</span>
+        <div>
+          <h3>{step.title}</h3>
+          <p>{step.text}</p>
+        </div>
+      </li>
+    ))}
+  </ol>
+  <Fragment set:html={body} />
+</PageShell>

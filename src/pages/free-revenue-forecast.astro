@@ -1,0 +1,69 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import PageHero from '../components/PageHero.astro';
+import ForecastForm from '../components/ForecastForm.astro';
+import { pages } from '../lib/content';
+
+const copy = pages.forecast;
+
+const crumbs = [
+  { name: 'Home', href: '/' },
+  { name: 'Free revenue forecast', href: '/free-revenue-forecast/' },
+];
+const values = {
+  name: Astro.url.searchParams.get('name') ?? '',
+  email: Astro.url.searchParams.get('email') ?? '',
+  phone: Astro.url.searchParams.get('phone') ?? '',
+  postcode: Astro.url.searchParams.get('postcode') ?? '',
+  bedrooms: Astro.url.searchParams.get('bedrooms') ?? '',
+};
+---
+
+<BaseLayout
+  title={copy.seo.title}
+  description={copy.seo.description}
+  crumbs={crumbs}
+>
+  <PageHero
+    title={copy.hero.heading}
+    lede={copy.hero.lede}
+    crumbs={crumbs}
+  />
+  <section class="section forecast-page" aria-label="Request your forecast">
+    <div class="wrap forecast-layout">
+      <aside class="forecast-aside">
+        <h2>{copy.howItWorks.heading}</h2>
+        <ol class="forecast-points">
+          {copy.howItWorks.points.map((point) => (
+            <li>
+              <h3>{point.title}</h3>
+              <p>{point.text}</p>
+            </li>
+          ))}
+        </ol>
+      </aside>
+      <div class="forecast-main">
+      <div class="form-card">
+        <p class="carried" data-carried hidden></p>
+        <ForecastForm values={values} copy={copy.form} />
+      </div>
+      <script>
+        const params = new URLSearchParams(window.location.search);
+        const postcode = params.get('postcode')?.trim() ?? '';
+        if (postcode) {
+          const input = document.querySelector('input[name="postcode"]');
+          if (input instanceof HTMLInputElement) {
+            input.value = postcode;
+            input.setAttribute('value', postcode);
+          }
+          const note = document.querySelector('[data-carried]');
+          if (note) {
+            note.textContent = `Property location: ${postcode}`;
+            if (note instanceof HTMLElement) note.hidden = false;
+          }
+        }
+      </script>
+      </div>
+    </div>
+  </section>
+</BaseLayout>

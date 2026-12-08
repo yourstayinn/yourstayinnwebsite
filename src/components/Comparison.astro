@@ -1,0 +1,28 @@
+---
+interface Props {
+  copy: {
+    traditionalLabel: string;
+    managedLabel: string;
+    rows: { label: string; traditional: string; managed: string }[];
+  };
+}
+const { copy } = Astro.props;
+---
+
+<div class="diff-list">
+  {copy.rows.map((row) => (
+    <article class="diff">
+      <h3>{row.label}</h3>
+      <div class="diff-pair">
+        <div class="diff-traditional">
+          <p class="diff-kicker">{copy.traditionalLabel}</p>
+          <p>{row.traditional}</p>
+        </div>
+        <div class="diff-ours">
+          <p class="diff-kicker">{copy.managedLabel}</p>
+          <p>{row.managed}</p>
+        </div>
+      </div>
+    </article>
+  ))}
+</div>

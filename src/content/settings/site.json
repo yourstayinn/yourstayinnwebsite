@@ -1,0 +1,46 @@
+{
+  "businessName": "YourStayInn",
+  "legalName": "YourStayInn Ltd",
+  "siteUrl": "https://yourstayinn.com",
+  "entityStatement": "YourStayInn Ltd is a short-let and serviced accommodation management company serving landlords within about 45 minutes of Milton Keynes, including Bedford and Northampton.",
+  "phoneDisplay": "0330 088 6036",
+  "phoneTel": "+443300886036",
+  "phoneRaw": "03300886036",
+  "email": "hello@yourstayinn.com",
+  "whatsappE164": "447963981976",
+  "whatsappDisplay": "07963 981976",
+  "whatsappMessage": "Hi YourStayInn, I'd like to ask about…",
+  "showFees": false,
+  "managementFee": "15%",
+  "feeVatNote": "",
+  "showStats": false,
+  "stats": {
+    "directBookingShare": "",
+    "occupancy": ""
+  },
+  "showTestimonials": false,
+  "testimonials": [],
+  "companyNumber": "17597839",
+  "registeredOffice": "20 Wenlock Road, London, N1 7GU",
+  "vatNumber": "",
+  "icoNumber": "ZC311221",
+  "founderName": "Tharusha Wanigatunge",
+  "serviceAreas": [
+    "Milton Keynes",
+    "Bedford",
+    "Northampton"
+  ],
+  "ownerLoginUrl": "",
+  "openingHours": "",
+  "socials": {
+    "facebook": "",
+    "linkedin": "",
+    "instagram": ""
+  },
+  "logo": {
+    "onLight": "/brand/logo-on-light.png",
+    "onDark": "/brand/logo-on-dark.png",
+    "navyBackground": "/og-default.png",
+    "alt": "YourStayInn"
+  }
+}

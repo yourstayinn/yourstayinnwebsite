@@ -1,0 +1,25 @@
+---
+import { getEntry } from 'astro:content';
+import PageShell from '../components/PageShell.astro';
+import { serviceNode } from '../lib/seo';
+
+const entry = await getEntry('morePages', 'airbnb-management');
+if (!entry) throw new Error('Missing page content: airbnb-management');
+// Markdown headings get automatic ids; these pages never had them, so they are removed to keep the markup unchanged.
+const body = (entry.rendered?.html ?? '').replace(/<h([2-6]) id="[^"]*">/g, '<h$1>');
+const crumbs = [
+  { name: 'Home', href: '/' },
+  { name: 'Airbnb management', href: '/airbnb-management/' },
+];
+---
+
+<PageShell
+  title={entry.data.title}
+  seoTitle={entry.data.seoTitle}
+  description={entry.data.description}
+  lede={entry.data.lede}
+  crumbs={crumbs}
+  extraLd={[serviceNode('Airbnb management', 'Short-let and Airbnb property management', '/airbnb-management/')]}
+>
+  <Fragment set:html={body} />
+</PageShell>

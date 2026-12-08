@@ -1,0 +1,39 @@
+---
+import { getCollection, getEntry, render } from 'astro:content';
+import PageShell from '../../components/PageShell.astro';
+import { serviceNode } from '../../lib/seo';
+
+export async function getStaticPaths() {
+  const locations = await getCollection('locations');
+  return locations.map((entry) => ({
+    params: { town: entry.id },
+    props: { entry },
+  }));
+}
+
+const { entry } = Astro.props;
+const { Content } = await render(entry);
+const areasPage = await getEntry('morePages', 'areas');
+const crumbs = [
+  { name: 'Home', href: '/' },
+  { name: 'Areas', href: '/locations/' },
+  { name: entry.data.town, href: `/locations/${entry.id}/` },
+];
+---
+
+<PageShell
+  title={`Airbnb and serviced accommodation management in ${entry.data.town}`}
+  seoTitle={entry.data.seoTitle}
+  description={entry.data.description}
+  lede={entry.data.intro}
+  crumbs={crumbs}
+  extraLd={[serviceNode(`${entry.data.town} short-let management`, 'Local short-let management', `/locations/${entry.id}/`)]}
+>
+  <Content />
+  <h2>{areasPage?.data.otherTownsHeading ?? 'Other towns'}</h2>
+  <p>
+    <a href="/locations/milton-keynes/">Milton Keynes</a>,
+    <a href="/locations/bedford/">Bedford</a>,
+    <a href="/locations/northampton/">Northampton</a>.
+  </p>
+</PageShell>

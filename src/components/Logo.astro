@@ -1,0 +1,50 @@
+---
+import { getImage } from 'astro:assets';
+import logoOnDark from '../assets/brand/logo-on-dark.png';
+import logoOnLight from '../assets/brand/logo-on-light.png';
+import headerLockup from '../assets/brand/header-lockup-white.png';
+
+interface Props {
+  variant: 'on-dark' | 'on-light';
+  size?: 'header' | 'footer';
+}
+
+const { variant, size = 'footer' } = Astro.props;
+const horizontal = size === 'header';
+const src = variant === 'on-dark' ? logoOnDark : logoOnLight;
+const widths = [240, 360, 480];
+
+async function sources(image: ImageMetadata, format: 'avif' | 'webp' | 'png', sizeList: number[]) {
+  const images = await Promise.all(
+    sizeList.map((width) => getImage({ src: image, width, format, quality: 90 })),
+  );
+  return images.map((image) => `${image.src} ${image.attributes.width}w`).join(', ');
+}
+
+const avif = horizontal ? '' : await sources(src, 'avif', widths);
+const webp = horizontal ? '' : await sources(src, 'webp', widths);
+const png = horizontal ? null : await getImage({ src, width: 480, format: 'png' });
+const lockAvif = horizontal ? await sources(headerLockup, 'avif', [260, 400, 600]) : '';
+const lockWebp = horizontal ? await sources(headerLockup, 'webp', [260, 400, 600]) : '';
+const lockPng = horizontal ? await getImage({ src: headerLockup, width: 600, format: 'png' }) : null;
+---
+
+{
+  horizontal ? (
+    <span class="logo-lockup">
+      <picture>
+        <source type="image/avif" srcset={lockAvif} sizes="(min-width: 720px) 151px, 131px" />
+        <source type="image/webp" srcset={lockWebp} sizes="(min-width: 720px) 151px, 131px" />
+        <img src={lockPng?.src} alt="YourStayInn home" width="1606" height="480" decoding="async" />
+      </picture>
+    </span>
+  ) : (
+    <span class="logo-frame">
+      <picture>
+        <source type="image/avif" srcset={avif} sizes="220px" />
+        <source type="image/webp" srcset={webp} sizes="220px" />
+        <img src={png?.src} alt="YourStayInn" width="2000" height="2000" decoding="async" />
+      </picture>
+    </span>
+  )
+}

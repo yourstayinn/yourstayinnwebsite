@@ -1,0 +1,23 @@
+{
+  "enquiry": {
+    "seoTitle": "Enquiry received | YourStayInn",
+    "seoDescription": "We have received your enquiry.",
+    "heading": "Thank you. We have your enquiry.",
+    "text": " We have your enquiry. One of our team will get back to you shortly.",
+    "button": "Back to the homepage"
+  },
+  "forecast": {
+    "seoTitle": "Forecast request received | YourStayInn",
+    "seoDescription": "We have received your revenue forecast request.",
+    "heading": "Thank you. We have your projection request.",
+    "text": "We will work on your projection and share it with you shortly.",
+    "button": "Back to the homepage"
+  },
+  "stay": {
+    "seoTitle": "Booking enquiry received | YourStayInn",
+    "seoDescription": "We have received your booking enquiry. It is not a confirmed booking.",
+    "heading": "Thank you. We have your booking enquiry.",
+    "text": "This is not a confirmed booking. We will be in touch to talk through suitable options. If you need to add something, email hello@yourstayinn.com.",
+    "button": "Back to Book Your Stay"
+  }
+}
