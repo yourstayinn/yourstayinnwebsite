@@ -1,7 +1,7 @@
 ---
-question: "How do I get a revenue forecast?"
+question: How do I get a revenue projection?
 audience: landlord
 order: 2
 ---
 
-Use the free revenue forecast form. Tell us about the property and how to reach you. We prepare the forecast ourselves. There is no instant calculator, and you do not have to proceed.
+Use the free revenue projection form. Tell us about the property and we'll prepare the projection. There is no obligation to proceed.
