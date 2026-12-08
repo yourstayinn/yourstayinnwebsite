@@ -2,8 +2,8 @@
 import { getImage } from 'astro:assets';
 import logoOnDark from '../assets/brand/logo-on-dark.png';
 import logoOnLight from '../assets/brand/logo-on-light.png';
-import logoWord from '../assets/brand/logo-horizontal-word.png';
-import logoMark from '../assets/brand/logo-horizontal-mark.png';
+import logoWord from '../assets/brand/header-wordmark-white.png';
+import logoMark from '../assets/brand/header-icon-white.png';
 
 interface Props {
   variant: 'on-dark' | 'on-light';
@@ -39,12 +39,12 @@ const markPng = horizontal ? await getImage({ src: logoMark, width: 220, format:
       <picture>
         <source type="image/avif" srcset={wordAvif} sizes="180px" />
         <source type="image/webp" srcset={wordWebp} sizes="180px" />
-        <img class="logo-word" src={wordPng?.src} alt="YourStayInn" width="1290" height="242" decoding="async" />
+        <img class="logo-word" src={wordPng?.src} alt="YourStayInn home" width="1287" height="235" decoding="async" />
       </picture>
       <picture>
         <source type="image/avif" srcset={markAvif} sizes="48px" />
         <source type="image/webp" srcset={markWebp} sizes="48px" />
-        <img class="logo-mark" src={markPng?.src} alt="" width="319" height="487" decoding="async" />
+        <img class="logo-mark" src={markPng?.src} alt="" width="313" height="480" decoding="async" />
       </picture>
     </span>
   ) : (
