@@ -6,8 +6,8 @@
     "About",
     "Book Your Stay"
   ],
-  "forecastButtonShort": "Free forecast",
-  "forecastButtonFull": "Free revenue forecast",
+  "forecastButtonShort": "Free Projection",
+  "forecastButtonFull": "Free Revenue Projection ",
   "menuButton": "Menu",
   "mobileMenu": [
     "Services",
@@ -19,5 +19,5 @@
   ],
   "mobileMenuCallPrefix": "Call",
   "mobileBarCall": "Call",
-  "mobileBarForecast": "Free revenue forecast"
+  "mobileBarForecast": "Free revenue projection"
 }
