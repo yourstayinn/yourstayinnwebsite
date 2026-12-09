@@ -2,7 +2,7 @@
 title: Privacy Policy
 seoTitle: "Privacy Policy | YourStayInn"
 description: "How YourStayInn Ltd collects and uses the details you send through this website, and the rights you have under UK data protection law."
-updatedDate: 2026-12-05
+updatedDate: 2026-12-09
 ---
 
 This notice explains how YourStayInn Ltd ("YourStayInn", "we", "us") uses personal information sent to us through yourstayinn.com. We are the controller of that information under the UK General Data Protection Regulation (UK GDPR) and the Data Protection Act 2018.
@@ -54,7 +54,9 @@ If you are unhappy with how we have handled your information, please tell us fir
 
 ## Cookies
 
-This website does not set analytics or advertising cookies. See our [Cookie Policy](/cookie-policy/).
+Necessary items stay on so the site and enquiry forms work. Marketing cookies stay off until you accept them.
+
+If you choose Accept marketing, we load the Meta Pixel, provided by Meta Platforms Ireland Ltd. We use it to see whether Facebook ads lead to a visit and to a completed free revenue forecast request. The pixel sends a page view and, only after that form is successfully sent, one lead event. We do not send your name, email, phone number, address or postcode to Meta. Reject marketing, or withdraw later with Cookie settings in the footer, and the pixel does not load. See our [Cookie Policy](/cookie-policy/).
 
 ## Changes to this notice
 

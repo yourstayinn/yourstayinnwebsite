@@ -1,8 +1,8 @@
 ---
 title: Cookie Policy
 seoTitle: "Cookie Policy | YourStayInn"
-description: "Which cookies yourstayinn.com uses. At present the site does not set analytics or advertising cookies."
-updatedDate: 2026-12-05
+description: "Which cookies yourstayinn.com uses, including the Meta Pixel when you accept marketing cookies."
+updatedDate: 2026-12-09
 ---
 
 This policy explains how yourstayinn.com uses cookies and similar technologies, in line with the Privacy and Electronic Communications Regulations (PECR) and UK GDPR.
@@ -13,13 +13,14 @@ Cookies are small text files that a website stores on your device. Similar techn
 
 ## Cookies we use
 
-At present the public pages of this website do not set any cookies. We do not use Google Analytics, advertising pixels or social media tracking.
+We group cookies into two categories. Necessary items stay on. Marketing cookies stay off until you choose Accept marketing. Nothing is pre-ticked.
 
-- **Forms:** the enquiry forms are processed by our host, Netlify, and do not need a cookie to work.
-- **Fonts:** the fonts are served from this website, not from a third-party font service.
-- **Content management:** the private /admin area used by our team to edit the site may store sign-in details in your browser's local storage. It is not used on public pages.
+- **Necessary.** The enquiry forms are processed by our host, Netlify, and do not need a cookie to be sent. The fonts are served from this website, not from a third-party font service. The private /admin area used by our team may store sign-in details in the browser's local storage. That area is not used on public pages. Your cookie choice itself is stored in this browser's local storage so we can remember it.
+- **Marketing.** If you accept, we load the Meta Pixel, provided by Meta Platforms Ireland Ltd, from connect.facebook.net. Meta may store a cookie (commonly named `_fbp`) to recognise the browser. We use it to measure whether Facebook ads lead to a visit and to a completed free revenue forecast request. We send a page view and, only after that form is successfully sent, one lead event. We do not send your name, email, phone number, address or postcode to Meta. If you reject marketing cookies, or have not chosen yet, the pixel does not load.
 
-Because we do not set non-essential cookies, there is no cookie banner.
+## Your choice
+
+The banner offers Accept marketing and Reject marketing. You can change or withdraw that choice at any time with Cookie settings in the footer. Rejecting or withdrawing stops the pixel on later pages.
 
 ## Third-party services
 
@@ -27,11 +28,11 @@ If you click through to WhatsApp or another website, that service may set its ow
 
 ## Managing cookies
 
-You can block or delete cookies in your browser settings. Doing so will not affect how this website works today.
+You can block or delete cookies in your browser settings. You can also withdraw marketing consent with Cookie settings in the footer. The site and the enquiry forms still work if you reject marketing cookies.
 
 ## Changes
 
-If we add analytics or any other non-essential cookies, we will update this page first and ask for your consent before they are set. [Confirm before launch that no analytics or tracking will be added.]
+If we add any other non-essential cookies, we will update this page and ask for your consent before they are set.
 
 ## Contact
 

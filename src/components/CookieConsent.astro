@@ -1,0 +1,78 @@
+---
+/**
+ * Marketing cookies stay off until the visitor presses Accept marketing.
+ * Cookie settings in the footer reopens this banner so the choice can be changed.
+ */
+---
+
+<div class="cookie-banner" id="cookie-banner" data-cookie-banner hidden role="region" aria-labelledby="cookie-banner-title">
+  <div class="cookie-banner-inner">
+    <h2 id="cookie-banner-title">Cookies on this site</h2>
+    <p id="cookie-banner-status" data-cookie-status>Necessary cookies stay on so the site and enquiry forms work. Marketing cookies stay off unless you accept them.</p>
+    <p>If you accept, we load the Meta Pixel to measure whether Facebook ads lead to a completed free revenue forecast request. We do not send your name, email, phone or postcode to Meta. <a href="/cookie-policy/">Read the cookie policy</a>.</p>
+    <div class="cookie-actions">
+      <button class="btn btn-enquiry" type="button" data-cookie-accept>Accept marketing</button>
+      <button class="btn" type="button" data-cookie-reject>Reject marketing</button>
+    </div>
+  </div>
+</div>
+
+<script>
+  import { CHOICE_KEY, acceptMarketing, bootPixel, rejectMarketing } from '../lib/cookie-pixel';
+
+  const banner = document.querySelector('[data-cookie-banner]');
+  const status = document.querySelector('[data-cookie-status]');
+  if (banner instanceof HTMLElement) {
+    const readChoice = () => {
+      try {
+        return localStorage.getItem(CHOICE_KEY);
+      } catch {
+        return null;
+      }
+    };
+
+    const setOpen = (open: boolean) => {
+      banner.hidden = !open;
+      document.body.classList.toggle('cookie-banner-open', open);
+      const choice = readChoice();
+      if (status) {
+        status.textContent = choice === 'accepted'
+          ? 'Marketing cookies are on. You can reject them to withdraw consent.'
+          : 'Necessary cookies stay on so the site and enquiry forms work. Marketing cookies stay off unless you accept them.';
+      }
+    };
+
+    const focusAccept = () => {
+      const accept = banner.querySelector('[data-cookie-accept]');
+      if (accept instanceof HTMLElement) accept.focus();
+    };
+
+    bootPixel();
+    if (!readChoice()) {
+      setOpen(true);
+      focusAccept();
+    }
+
+    banner.addEventListener('click', (event) => {
+      const target = event.target;
+      if (!(target instanceof HTMLElement)) return;
+      if (target.closest('[data-cookie-accept]')) {
+        if (acceptMarketing()) setOpen(false);
+        else if (status) status.textContent = 'We could not save that choice in this browser, so marketing cookies stay off.';
+      }
+      if (target.closest('[data-cookie-reject]')) {
+        rejectMarketing();
+        setOpen(false);
+      }
+    });
+
+    document.addEventListener('click', (event) => {
+      const target = event.target;
+      if (!(target instanceof HTMLElement)) return;
+      if (!target.closest('[data-cookie-settings]')) return;
+      event.preventDefault();
+      setOpen(true);
+      focusAccept();
+    });
+  }
+</script>
