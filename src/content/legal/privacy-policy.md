@@ -56,7 +56,7 @@ If you are unhappy with how we have handled your information, please tell us fir
 
 Necessary items stay on so the site and enquiry forms work. Marketing cookies stay off until you accept them.
 
-If you choose Accept, we load the Meta Pixel, provided by Meta Platforms Ireland Ltd. We use it to see whether Facebook ads lead to a visit and to a completed free revenue forecast request. The pixel sends a page view and, only after that form is successfully sent, one lead event. We do not send your name, email, phone number, address or postcode to Meta. Choose Reject, or withdraw later with Cookie settings in the footer, and the pixel does not load. The detail is on our [Cookie Policy](/cookie-policy/).
+If you choose Accept, we load the Meta Pixel, provided by Meta Platforms Ireland Ltd. We use it to see whether Facebook ads lead to a visit and to a completed free revenue forecast request. The pixel sends a page view and, only after that form is successfully sent, one lead event. We do not send your name, email, phone number, address or postcode to Meta. Choose Reject, or withdraw later with Change cookie settings on the [Cookie Policy](/cookie-policy/), and the pixel does not load.
 
 ## Changes to this notice
 

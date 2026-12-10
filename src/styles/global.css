@@ -2407,19 +2407,12 @@ main section[id] {
   margin-top: 0;
 }
 
-.footer-legal a,
-.footer-cookie {
+.footer-legal a {
   color: #c9d4e1;
 }
 
-.footer-cookie {
-  background: none;
-  border: 0;
-  padding: 0;
-  font: inherit;
-  cursor: pointer;
-  text-decoration: underline;
-  text-underline-offset: 0.2rem;
+.cookie-policy-settings {
+  margin: 0 0 1.5rem;
 }
 
 @media (min-width: 720px) {

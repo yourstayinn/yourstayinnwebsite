@@ -1,7 +1,7 @@
 ---
 /**
  * Marketing cookies stay off until the visitor presses Accept.
- * Cookie settings in the footer reopens this bar so the choice can be changed.
+ * Change cookie settings on the cookie policy page reopens this bar.
  * The Meta Pixel explanation is on the cookie policy, linked as Learn more.
  */
 ---
@@ -9,7 +9,7 @@
 <div class="cookie-banner" id="cookie-banner" data-cookie-banner hidden role="region" aria-label="Cookies">
   <div class="cookie-banner-inner">
     <p class="cookie-banner-text">
-      <span data-cookie-status>We use optional marketing cookies to measure our ads.</span>
+      <span data-cookie-status>May we use optional cookies for ad analytics.</span>
       <a href="/cookie-policy/">Learn more</a>
     </p>
     <div class="cookie-actions">
@@ -26,7 +26,7 @@
   const banner = document.querySelector('[data-cookie-banner]');
   const status = document.querySelector('[data-cookie-status]');
   const live = document.querySelector('[data-cookie-live]');
-  const defaultStatus = 'We use optional marketing cookies to measure our ads.';
+  const defaultStatus = 'May we use optional cookies for ad analytics.';
   if (banner instanceof HTMLElement) {
     const readChoice = () => {
       try {
