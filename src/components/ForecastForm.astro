@@ -193,9 +193,12 @@ const bedrooms = values.bedrooms ?? '';
       <button class="btn btn-enquiry" type="submit">{copy.step4.submitButton}</button>
     </div>
   </fieldset>
+  <p class="form-error" data-forecast-error hidden role="alert"></p>
 </form>
 
 <script>
+  import { markForecastLead } from '../lib/cookie-pixel';
+
   const form = document.querySelector('[data-forecast]');
   if (form instanceof HTMLFormElement) {
     const steps = [...form.querySelectorAll('[data-step]')];
@@ -227,6 +230,42 @@ const bedrooms = values.bedrooms ?? '';
 
     show(0);
 
+    let sending = false;
+    const error = form.querySelector('[data-forecast-error]');
+    form.addEventListener('submit', async (event) => {
+      event.preventDefault();
+      if (sending) return;
+      if (!form.checkValidity()) {
+        form.reportValidity();
+        return;
+      }
+      sending = true;
+      const submit = form.querySelector('[type="submit"]');
+      if (submit instanceof HTMLButtonElement) submit.disabled = true;
+      if (error instanceof HTMLElement) error.hidden = true;
+      const body = new URLSearchParams();
+      for (const [key, value] of new FormData(form).entries()) {
+        if (typeof value === 'string') body.append(key, value);
+      }
+      try {
+        const response = await fetch(window.location.pathname, {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/x-www-form-urlencoded' },
+          body: body.toString(),
+        });
+        if (!response.ok) throw new Error(String(response.status));
+        markForecastLead();
+        window.location.assign('/thank-you/forecast/');
+      } catch {
+        sending = false;
+        if (submit instanceof HTMLButtonElement) submit.disabled = false;
+        if (error instanceof HTMLElement) {
+          error.hidden = false;
+          error.textContent = 'We could not send that request. Please try again.';
+        }
+      }
+    });
+
     form.addEventListener('click', (event) => {
       const target = event.target;
       if (!(target instanceof HTMLElement)) return;
@@ -244,6 +283,12 @@ const bedrooms = values.bedrooms ?? '';
 </script>
 
 <style>
+  .form-error {
+    margin: 1rem 0 0;
+    color: var(--color-navy);
+    font-weight: 600;
+  }
+
   .sr-only {
     position: absolute;
     width: 1px;
