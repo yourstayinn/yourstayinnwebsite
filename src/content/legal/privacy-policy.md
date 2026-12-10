@@ -17,7 +17,7 @@ To ask about your information, email hello@yourstayinn.com or call 0330 088 6036
 
 We only collect what you choose to send us through the website forms, by email, by phone or on WhatsApp.
 
-- **Free revenue forecast form:** the property postcode, property type, number of bedrooms and bathrooms, whether it is furnished, your current situation, timeline, parking and outdoor space, an optional photo link and notes, and your name, email, phone number and preferred contact method.
+- **Free revenue forecast form:** the property postcode, number of bedrooms, and your name, email and phone number.
 - **Landlord enquiry form (Contact page):** your name, email, phone number, the reason for your enquiry and your message.
 - **Booking enquiry form (Book Your Stay page):** your name, email, phone number, company (optional), whether you are booking for someone else, the location, number of guests, dates and date flexibility, booking type, budget and any requirements you tell us about.
 

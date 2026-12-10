@@ -953,189 +953,38 @@ collections:
             name: form
             widget: object
             collapsed: false
-            hint: Labels and wording only. Field names, the form name, the bedroom and bathroom numbers and where submissions go are fixed.
+            hint: Labels and wording only. The form asks for postcode, bedrooms, name, email and phone. Field names, the form name, the bedroom choices and where submissions go are fixed.
             fields:
               - label: Line above the form
                 name: intro
                 widget: text
-                hint: Replaced by "Step 1 of 4" once the page has loaded.
               - label: Drop-down prompt
                 name: chooseOne
                 widget: string
-              - label: Continue button
-                name: continueButton
+              - label: Property heading
+                name: propertyHeading
                 widget: string
-              - label: Back button
-                name: backButton
+              - label: Postcode label
+                name: postcodeLabel
                 widget: string
-              - label: "Step 1: the property"
-                name: step1
-                widget: object
-                collapsed: false
-                fields:
-                  - label: Step heading
-                    name: heading
-                    widget: string
-                  - label: Postcode label
-                    name: postcodeLabel
-                    widget: string
-                  - label: Property type label
-                    name: propertyTypeLabel
-                    widget: string
-                  - label: Property type choices
-                    name: propertyTypeOptions
-                    widget: list
-                    collapsed: false
-                    hint: The wording people see. The value sent with the form stays the same, so you can only reword these, not add or remove them.
-                    allow_add: false
-                    allow_remove: false
-                    allow_reorder: false
-                    field:
-                      label: Option
-                      name: option
-                      widget: string
-                  - label: Bedrooms label
-                    name: bedroomsLabel
-                    widget: string
-                  - label: Bathrooms label
-                    name: bathroomsLabel
-                    widget: string
-                  - label: Furnished label
-                    name: furnishedLabel
-                    widget: string
-                  - label: Furnished choices
-                    name: furnishedOptions
-                    widget: list
-                    collapsed: false
-                    hint: The wording people see. The value sent with the form stays the same, so you can only reword these, not add or remove them.
-                    allow_add: false
-                    allow_remove: false
-                    allow_reorder: false
-                    field:
-                      label: Option
-                      name: option
-                      widget: string
-              - label: "Step 2: where things stand"
-                name: step2
-                widget: object
-                collapsed: false
-                fields:
-                  - label: Step heading
-                    name: heading
-                    widget: string
-                  - label: Question
-                    name: situationLabel
-                    widget: string
-                  - label: Choices
-                    name: situationOptions
-                    widget: list
-                    collapsed: false
-                    hint: The wording people see. The value sent with the form stays the same, so you can only reword these, not add or remove them.
-                    allow_add: false
-                    allow_remove: false
-                    allow_reorder: false
-                    field:
-                      label: Option
-                      name: option
-                      widget: string
-              - label: "Step 3: practical details"
-                name: step3
-                widget: object
-                collapsed: false
-                fields:
-                  - label: Step heading
-                    name: heading
-                    widget: string
-                  - label: Start date label
-                    name: timelineLabel
-                    widget: string
-                  - label: Start date choices
-                    name: timelineOptions
-                    widget: list
-                    collapsed: false
-                    hint: The wording people see. The value sent with the form stays the same, so you can only reword these, not add or remove them.
-                    allow_add: false
-                    allow_remove: false
-                    allow_reorder: false
-                    field:
-                      label: Option
-                      name: option
-                      widget: string
-                  - label: Parking label
-                    name: parkingLabel
-                    widget: string
-                  - label: Parking choices
-                    name: parkingOptions
-                    widget: list
-                    collapsed: false
-                    hint: The wording people see. The value sent with the form stays the same, so you can only reword these, not add or remove them.
-                    allow_add: false
-                    allow_remove: false
-                    allow_reorder: false
-                    field:
-                      label: Option
-                      name: option
-                      widget: string
-                  - label: Outdoor space label
-                    name: outdoorLabel
-                    widget: string
-                  - label: Outdoor space choices
-                    name: outdoorOptions
-                    widget: list
-                    collapsed: false
-                    hint: The wording people see. The value sent with the form stays the same, so you can only reword these, not add or remove them.
-                    allow_add: false
-                    allow_remove: false
-                    allow_reorder: false
-                    field:
-                      label: Option
-                      name: option
-                      widget: string
-                  - label: Photo link label
-                    name: photoLinkLabel
-                    widget: string
-                  - label: Notes label
-                    name: notesLabel
-                    widget: string
-              - label: "Step 4: how we reach you"
-                name: step4
-                widget: object
-                collapsed: false
-                fields:
-                  - label: Step heading
-                    name: heading
-                    widget: string
-                  - label: Name label
-                    name: nameLabel
-                    widget: string
-                  - label: Email label
-                    name: emailLabel
-                    widget: string
-                  - label: Phone label
-                    name: phoneLabel
-                    widget: string
-                  - label: Preferred contact label
-                    name: contactMethodLabel
-                    widget: string
-                  - label: Preferred contact choices
-                    name: contactMethodOptions
-                    widget: list
-                    collapsed: false
-                    hint: The wording people see. The value sent with the form stays the same, so you can only reword these, not add or remove them.
-                    allow_add: false
-                    allow_remove: false
-                    allow_reorder: false
-                    field:
-                      label: Option
-                      name: option
-                      widget: string
-                  - label: Consent tick box
-                    name: consent
-                    widget: text
-                    hint: Put [square brackets] around the words that should be the link. The link destination is fixed. It goes to the privacy policy.
-                  - label: Send button
-                    name: submitButton
-                    widget: string
+              - label: Bedrooms label
+                name: bedroomsLabel
+                widget: string
+              - label: Contact heading
+                name: detailsHeading
+                widget: string
+              - label: Name label
+                name: nameLabel
+                widget: string
+              - label: Email label
+                name: emailLabel
+                widget: string
+              - label: Phone label
+                name: phoneLabel
+                widget: string
+              - label: Send button
+                name: submitButton
+                widget: string
           - label: Search results (not shown on the page)
             name: seo
             widget: object
