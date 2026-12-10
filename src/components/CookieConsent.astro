@@ -1,27 +1,32 @@
 ---
 /**
- * Marketing cookies stay off until the visitor presses Accept marketing.
- * Cookie settings in the footer reopens this banner so the choice can be changed.
+ * Marketing cookies stay off until the visitor presses Accept.
+ * Cookie settings in the footer reopens this bar so the choice can be changed.
+ * The Meta Pixel explanation is on the cookie policy, linked as Learn more.
  */
 ---
 
-<div class="cookie-banner" id="cookie-banner" data-cookie-banner hidden role="region" aria-labelledby="cookie-banner-title">
+<div class="cookie-banner" id="cookie-banner" data-cookie-banner hidden role="region" aria-label="Cookies">
   <div class="cookie-banner-inner">
-    <h2 id="cookie-banner-title">Cookies on this site</h2>
-    <p id="cookie-banner-status" data-cookie-status>Necessary cookies stay on so the site and enquiry forms work. Marketing cookies stay off unless you accept them.</p>
-    <p>If you accept, we load the Meta Pixel to measure whether Facebook ads lead to a completed free revenue forecast request. We do not send your name, email, phone or postcode to Meta. <a href="/cookie-policy/">Read the cookie policy</a>.</p>
+    <p class="cookie-banner-text">
+      <span data-cookie-status>We use optional marketing cookies to measure our ads.</span>
+      <a href="/cookie-policy/">Learn more</a>
+    </p>
     <div class="cookie-actions">
-      <button class="btn btn-enquiry" type="button" data-cookie-accept>Accept marketing</button>
-      <button class="btn" type="button" data-cookie-reject>Reject marketing</button>
+      <button class="cookie-choice cookie-choice-accept" type="button" data-cookie-accept>Accept</button>
+      <button class="cookie-choice cookie-choice-reject" type="button" data-cookie-reject>Reject</button>
     </div>
   </div>
 </div>
+<p class="sr-only" data-cookie-live aria-live="polite"></p>
 
 <script>
   import { CHOICE_KEY, acceptMarketing, bootPixel, rejectMarketing } from '../lib/cookie-pixel';
 
   const banner = document.querySelector('[data-cookie-banner]');
   const status = document.querySelector('[data-cookie-status]');
+  const live = document.querySelector('[data-cookie-live]');
+  const defaultStatus = 'We use optional marketing cookies to measure our ads.';
   if (banner instanceof HTMLElement) {
     const readChoice = () => {
       try {
@@ -34,11 +39,16 @@
     const setOpen = (open: boolean) => {
       banner.hidden = !open;
       document.body.classList.toggle('cookie-banner-open', open);
-      const choice = readChoice();
-      if (status) {
-        status.textContent = choice === 'accepted'
-          ? 'Marketing cookies are on. You can reject them to withdraw consent.'
-          : 'Necessary cookies stay on so the site and enquiry forms work. Marketing cookies stay off unless you accept them.';
+      if (status) status.textContent = defaultStatus;
+      if (live) {
+        const choice = readChoice();
+        live.textContent = !open
+          ? ''
+          : choice === 'accepted'
+            ? 'Marketing cookies are on. Choose Reject to withdraw consent.'
+            : choice === 'rejected'
+              ? 'Marketing cookies are off. Choose Accept to turn them on.'
+              : 'Marketing cookies are off unless you accept them.';
       }
     };
 
@@ -58,7 +68,7 @@
       if (!(target instanceof HTMLElement)) return;
       if (target.closest('[data-cookie-accept]')) {
         if (acceptMarketing()) setOpen(false);
-        else if (status) status.textContent = 'We could not save that choice in this browser, so marketing cookies stay off.';
+        else if (status) status.textContent = 'Could not save your choice. Marketing stays off.';
       }
       if (target.closest('[data-cookie-reject]')) {
         rejectMarketing();

@@ -2,7 +2,7 @@
 title: Cookie Policy
 seoTitle: "Cookie Policy | YourStayInn"
 description: "Which cookies yourstayinn.com uses, including the Meta Pixel when you accept marketing cookies."
-updatedDate: 2026-12-09
+updatedDate: 2026-12-10
 ---
 
 This policy explains how yourstayinn.com uses cookies and similar technologies, in line with the Privacy and Electronic Communications Regulations (PECR) and UK GDPR.
@@ -13,14 +13,14 @@ Cookies are small text files that a website stores on your device. Similar techn
 
 ## Cookies we use
 
-We group cookies into two categories. Necessary items stay on. Marketing cookies stay off until you choose Accept marketing. Nothing is pre-ticked.
+We group cookies into two categories. Necessary items stay on. Marketing cookies stay off until you choose Accept. Nothing is pre-ticked.
 
 - **Necessary.** The enquiry forms are processed by our host, Netlify, and do not need a cookie to be sent. The fonts are served from this website, not from a third-party font service. The private /admin area used by our team may store sign-in details in the browser's local storage. That area is not used on public pages. Your cookie choice itself is stored in this browser's local storage so we can remember it.
 - **Marketing.** If you accept, we load the Meta Pixel, provided by Meta Platforms Ireland Ltd, from connect.facebook.net. Meta may store a cookie (commonly named `_fbp`) to recognise the browser. We use it to measure whether Facebook ads lead to a visit and to a completed free revenue forecast request. We send a page view and, only after that form is successfully sent, one lead event. We do not send your name, email, phone number, address or postcode to Meta. If you reject marketing cookies, or have not chosen yet, the pixel does not load.
 
 ## Your choice
 
-The banner offers Accept marketing and Reject marketing. You can change or withdraw that choice at any time with Cookie settings in the footer. Rejecting or withdrawing stops the pixel on later pages.
+The bar at the bottom of the page offers Accept and Reject. Learn more opens this page, which is also linked from the footer. You can change or withdraw that choice at any time with Cookie settings in the footer, or by opening the bar again. Rejecting or withdrawing stops the pixel on later pages.
 
 ## Third-party services
 
