@@ -20,7 +20,7 @@ We group cookies into two categories. Necessary items stay on. Marketing cookies
 
 ## Your choice
 
-The bar at the bottom of the page offers Accept and Reject. Learn more opens this page, which is also linked from the footer. You can change or withdraw that choice at any time with Cookie settings in the footer, or by opening the bar again. Rejecting or withdrawing stops the pixel on later pages.
+The bar at the bottom of the page offers Accept and Reject. Learn more opens this page, which is also linked from the footer as Cookie Policy. You can change or withdraw that choice at any time with Change cookie settings on this page. Rejecting or withdrawing stops the pixel on later pages.
 
 ## Third-party services
 
@@ -28,7 +28,7 @@ If you click through to WhatsApp or another website, that service may set its ow
 
 ## Managing cookies
 
-You can block or delete cookies in your browser settings. You can also withdraw marketing consent with Cookie settings in the footer. The site and the enquiry forms still work if you reject marketing cookies.
+You can block or delete cookies in your browser settings. You can also withdraw marketing consent with Change cookie settings on this page. The site and the enquiry forms still work if you reject marketing cookies.
 
 ## Changes
 

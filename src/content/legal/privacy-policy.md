@@ -17,7 +17,7 @@ To ask about your information, email hello@yourstayinn.com or call 0330 088 6036
 
 We only collect what you choose to send us through the website forms, by email, by phone or on WhatsApp.
 
-- **Free revenue forecast form:** the property postcode, property type, number of bedrooms and bathrooms, whether it is furnished, your current situation, timeline, parking and outdoor space, an optional photo link and notes, and your name, email, phone number and preferred contact method.
+- **Free revenue forecast form:** the property postcode, number of bedrooms, and your name, email and phone number.
 - **Landlord enquiry form (Contact page):** your name, email, phone number, the reason for your enquiry and your message.
 - **Booking enquiry form (Book Your Stay page):** your name, email, phone number, company (optional), whether you are booking for someone else, the location, number of guests, dates and date flexibility, booking type, budget and any requirements you tell us about.
 
@@ -56,7 +56,7 @@ If you are unhappy with how we have handled your information, please tell us fir
 
 Necessary items stay on so the site and enquiry forms work. Marketing cookies stay off until you accept them.
 
-If you choose Accept, we load the Meta Pixel, provided by Meta Platforms Ireland Ltd. We use it to see whether Facebook ads lead to a visit and to a completed free revenue forecast request. The pixel sends a page view and, only after that form is successfully sent, one lead event. We do not send your name, email, phone number, address or postcode to Meta. Choose Reject, or withdraw later with Cookie settings in the footer, and the pixel does not load. The detail is on our [Cookie Policy](/cookie-policy/).
+If you choose Accept, we load the Meta Pixel, provided by Meta Platforms Ireland Ltd. We use it to see whether Facebook ads lead to a visit and to a completed free revenue forecast request. The pixel sends a page view and, only after that form is successfully sent, one lead event. We do not send your name, email, phone number, address or postcode to Meta. Choose Reject, or withdraw later with Change cookie settings on the [Cookie Policy](/cookie-policy/), and the pixel does not load.
 
 ## Changes to this notice
 
