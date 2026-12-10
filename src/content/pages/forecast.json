@@ -23,10 +23,8 @@
   "form": {
     "intro": "Tell us about the property.",
     "chooseOne": "Choose one",
-    "propertyHeading": "The property",
     "postcodeLabel": "Postcode",
     "bedroomsLabel": "Bedrooms",
-    "detailsHeading": "How we reach you",
     "nameLabel": "Name",
     "emailLabel": "Email",
     "phoneLabel": "Phone",

@@ -961,17 +961,11 @@ collections:
               - label: Drop-down prompt
                 name: chooseOne
                 widget: string
-              - label: Property heading
-                name: propertyHeading
-                widget: string
               - label: Postcode label
                 name: postcodeLabel
                 widget: string
               - label: Bedrooms label
                 name: bedroomsLabel
-                widget: string
-              - label: Contact heading
-                name: detailsHeading
                 widget: string
               - label: Name label
                 name: nameLabel

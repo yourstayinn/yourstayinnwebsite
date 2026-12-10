@@ -193,10 +193,8 @@ const pages = [
     section('form', '3. Forecast form (right column)', [
       txt('intro', 'Line above the form'),
       str('chooseOne', 'Drop-down prompt'),
-      str('propertyHeading', 'Property heading'),
       str('postcodeLabel', 'Postcode label'),
       str('bedroomsLabel', 'Bedrooms label'),
-      str('detailsHeading', 'Contact heading'),
       str('nameLabel', 'Name label'),
       str('emailLabel', 'Email label'),
       str('phoneLabel', 'Phone label'),

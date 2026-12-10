@@ -18,7 +18,6 @@ const bedrooms = values.bedrooms ?? '';
 ---
 
 <form
-  class="forecast-form"
   name="revenue-forecast"
   method="POST"
   action="/thank-you/forecast/"
@@ -31,7 +30,6 @@ const bedrooms = values.bedrooms ?? '';
   <Honeypot />
   <p class="progress">{copy.intro}</p>
 
-  <h2>{copy.propertyHeading}</h2>
   <div class="fields two">
     <label class="field">
       <span>{copy.postcodeLabel}</span>
@@ -46,10 +44,6 @@ const bedrooms = values.bedrooms ?? '';
         ))}
       </select>
     </label>
-  </div>
-
-  <h2>{copy.detailsHeading}</h2>
-  <div class="fields two">
     <label class="field">
       <span>{copy.nameLabel}</span>
       <input name="name" required autocomplete="name" value={values.name ?? ''} />
@@ -114,10 +108,6 @@ const bedrooms = values.bedrooms ?? '';
 </script>
 
 <style>
-  .forecast-form h2:not(:first-of-type) {
-    margin-top: 1.25rem;
-  }
-
   .form-error {
     margin: 1rem 0 0;
     color: var(--color-navy);
