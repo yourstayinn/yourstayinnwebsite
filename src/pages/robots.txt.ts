@@ -6,8 +6,8 @@ export const GET: APIRoute = () => {
   // Preview and netlify.app builds disallow crawling, same rule as the HTML robots meta.
   const preview = isPreviewBuild();
   const body = preview
-    ? 'User-agent: *\nDisallow: /\n'
-    : 'User-agent: *\nAllow: /\n\nSitemap: https://yourstayinn.com/sitemap-index.xml\n';
+    ? 'User-agent: *\nDisallow: /\nDisallow: /email/\n'
+    : 'User-agent: *\nAllow: /\nDisallow: /email/\n\nSitemap: https://yourstayinn.com/sitemap-index.xml\n';
   return new Response(body, {
     headers: { 'Content-Type': 'text/plain; charset=utf-8' },
   });
