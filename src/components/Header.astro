@@ -8,7 +8,10 @@ const navHrefs = ['/services/', '/guides/', '/about/', '/stay/'];
 const mobileHrefs = ['/services/', '/guides/', '/about/', '/stay/', '/faqs/', '/contact/'];
 
 const path = Astro.url.pathname;
+const onStay = path === '/stay/' || path === '/stay';
 const current = (href: string) => (href === '/' ? path === '/' : path === href || path.startsWith(href));
+const ctaHref = onStay ? '#booking-enquiry' : '/#start-forecast';
+const ctaLabel = onStay ? 'Book your stay' : '';
 ---
 
 <header class="site-header on-navy">
@@ -23,10 +26,11 @@ const current = (href: string) => (href === '/' ? path === '/' : path === href |
       ))}
     </nav>
     <div class="header-tools">
-      <a class="header-phone" href={telHref()}>{site.phoneDisplay}</a>
-      <a class="btn btn-enquiry header-cta" href="/#start-forecast">
-        <span class="header-cta-short">{copy.forecastButtonShort}</span>
-        <span class="header-cta-full">{copy.forecastButtonFull}</span>
+      {!onStay && <a class="header-phone" href={telHref()}>{site.phoneDisplay}</a>}
+      {onStay && <a class="header-phone header-phone-desktop" href={telHref()}>{site.phoneDisplay}</a>}
+      <a class="btn btn-enquiry header-cta" href={ctaHref}>
+        <span class="header-cta-short">{ctaLabel || copy.forecastButtonShort}</span>
+        <span class="header-cta-full">{ctaLabel || copy.forecastButtonFull}</span>
       </a>
       <button class="menu-btn" type="button" aria-expanded="false" aria-controls="mobile-nav" data-menu>
         {copy.menuButton}
@@ -37,15 +41,17 @@ const current = (href: string) => (href === '/' ? path === '/' : path === href |
     {mobileHrefs.map((href, index) => (
       <a href={href}>{copy.mobileMenu[index]}</a>
     ))}
-    <a href={telHref()}>{copy.mobileMenuCallPrefix} {site.phoneDisplay}</a>
+    {!onStay && <a href={telHref()}>{copy.mobileMenuCallPrefix} {site.phoneDisplay}</a>}
   </nav>
 </header>
 
 <style>
   .header-cta-full { display: none; }
+  .header-phone-desktop { display: none; }
   @media (min-width: 72rem) {
     .header-cta-short { display: none; }
     .header-cta-full { display: inline; }
+    .header-phone-desktop { display: inline-flex; }
   }
 </style>
 
