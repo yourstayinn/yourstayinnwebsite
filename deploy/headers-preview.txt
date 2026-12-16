@@ -5,6 +5,9 @@
 /admin/*
   X-Robots-Tag: noindex, nofollow
 
+/email/*
+  X-Robots-Tag: noindex, nofollow
+
 /404.html
   X-Robots-Tag: noindex
 
