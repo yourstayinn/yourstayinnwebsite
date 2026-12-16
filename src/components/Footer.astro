@@ -69,7 +69,7 @@ const socials = site.socials as Record<string, string>;
           return (
             <li>
               {url ? (
-                <a class="social-icon" href={url} rel="noopener" aria-label={icon.label}>{svg}</a>
+                <a class="social-icon" href={url} target="_blank" rel="noopener" aria-label={icon.label}>{svg}</a>
               ) : (
                 <span class="social-icon" aria-hidden="true">{svg}</span>
               )}

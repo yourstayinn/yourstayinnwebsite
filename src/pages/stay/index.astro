@@ -35,6 +35,7 @@ const reviews = shared.guestReviews.reviews.map((review) => ({
   title={copy.seo.title}
   description={copy.seo.description}
   crumbs={crumbs}
+  mobileBar={{ hideCall: true, actionLabel: 'Book your stay', actionHref: '#booking-enquiry' }}
 >
   <section class="wrap hero stay-hero">
     <div class="hero-copy">

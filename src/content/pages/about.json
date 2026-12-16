@@ -24,7 +24,7 @@
     "landlordHeading": "We look after the property",
     "bookerText": "We take direct enquiries from businesses, contractors, relocation bookers and people arranging insurance stays anywhere in the UK. We ask about location, dates, budget and practical requirements, then check our managed properties and nationwide accommodation network for suitable options.",
     "bookerTag": "For bookers",
-    "stayButton": "Tell us about your stay",
+    "stayButton": "Book your stay",
     "intro": "Short-let management and direct bookings are two halves of the same job.",
     "bookerHeading": "We find accommodation around the brief",
     "landlordText": "We handle the day-to-day work of running a furnished short let, from preparing it for guests and coordinating changeovers to keeping owners informed.",
@@ -62,7 +62,7 @@
     "landlordLink": "Send a landlord enquiry",
     "guestHeading": "I need accommodation",
     "guestText": "Tell us where, when and what matters. We will search for furnished accommodation that fits the brief.",
-    "guestButton": "Tell us about your stay"
+    "guestButton": "Book your stay"
   },
   "seo": {
     "title": "About YourStayInn | Property Management & Direct Bookings",
