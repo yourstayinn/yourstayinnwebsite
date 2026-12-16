@@ -1,10 +1,18 @@
 ---
 import { telHref } from '../lib/site';
 import { shared } from '../lib/content';
+
+interface Props {
+  hideCall?: boolean;
+  actionLabel?: string;
+  actionHref?: string;
+}
+
+const { hideCall = false, actionLabel, actionHref } = Astro.props;
 const copy = shared.header;
 ---
 
-<div class="mobile-bar" aria-label="Quick actions">
-  <a class="btn btn-ghost" href={telHref()}>{copy.mobileBarCall}</a>
-  <a class="btn btn-enquiry" href="/#start-forecast">{copy.mobileBarForecast}</a>
+<div class:list={['mobile-bar', { 'mobile-bar-single': hideCall }]} aria-label="Quick actions">
+  {!hideCall && <a class="btn btn-ghost" href={telHref()}>{copy.mobileBarCall}</a>}
+  <a class="btn btn-enquiry" href={actionHref ?? '/#start-forecast'}>{actionLabel ?? copy.mobileBarForecast}</a>
 </div>

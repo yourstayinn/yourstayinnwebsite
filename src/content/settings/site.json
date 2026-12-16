@@ -33,9 +33,9 @@
   "ownerLoginUrl": "",
   "openingHours": "",
   "socials": {
-    "facebook": "",
-    "linkedin": "",
-    "instagram": ""
+    "facebook": "https://www.facebook.com/yourstayinn",
+    "linkedin": "https://www.linkedin.com/company/yourstayinn/",
+    "instagram": "https://www.instagram.com/yourstayinn.uk/"
   },
   "logo": {
     "onLight": "/brand/logo-on-light.png",
