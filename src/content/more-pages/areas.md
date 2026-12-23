@@ -1,8 +1,8 @@
 ---
 title: "Areas we cover"
 seoTitle: "Areas we cover around Milton Keynes | YourStayInn"
-description: "Short-let management in Milton Keynes, Bedford and Northampton. If you are within about 45 minutes of Milton Keynes, ask us."
-lede: "Milton Keynes, Bedford and Northampton. If you are within about 45 minutes of Milton Keynes, send us the postcode."
+description: "Short-let management in Milton Keynes, Bedford, Northampton and Luton. If you are within about 45 minutes of Milton Keynes, ask us."
+lede: "Milton Keynes, Bedford, Northampton and Luton. If you are within about 45 minutes of Milton Keynes, send us the postcode."
 cardLinkPrefix: "Airbnb management in"
 otherTownsHeading: "Other towns"
 ---

@@ -1,13 +1,13 @@
 ---
 title: "Serviced accommodation management"
 seoTitle: "Serviced accommodation management | YourStayInn"
-description: "Management for serviced accommodation in Milton Keynes, Bedford and Northampton. Contractors, corporate guests and relocations."
+description: "Management for serviced accommodation in Milton Keynes, Bedford, Northampton and Luton. Contractors, corporate guests and relocations."
 lede: "A furnished home, looked after between guests, for contractors, corporate stays and people relocating."
 ---
 
 ## Who stays
 
-Serviced accommodation is a furnished stay with the practical details handled: cleaning, linen, and someone to contact if something goes wrong. Typical guests around Milton Keynes, Bedford and Northampton include contractors on a project, corporate visitors, and households between homes.
+Serviced accommodation is a furnished stay with the practical details handled: cleaning, linen, and someone to contact if something goes wrong. Typical guests around Milton Keynes, Bedford, Northampton and Luton include contractors on a project, corporate visitors, and households between homes.
 
 ## How it differs from a holiday let
 

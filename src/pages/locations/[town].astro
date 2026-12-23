@@ -1,7 +1,8 @@
 ---
 import { getCollection, getEntry, render } from 'astro:content';
 import PageShell from '../../components/PageShell.astro';
-import { serviceNode } from '../../lib/seo';
+import { faqNode, serviceNode } from '../../lib/seo';
+import { shared } from '../../lib/content';
 
 export async function getStaticPaths() {
   const locations = await getCollection('locations');
@@ -14,10 +15,18 @@ export async function getStaticPaths() {
 const { entry } = Astro.props;
 const { Content } = await render(entry);
 const areasPage = await getEntry('morePages', 'areas');
+const locations = (await getCollection('locations')).sort((a, b) => a.data.order - b.data.order);
+const otherTowns = locations.filter((location) => location.id !== entry.id);
+const faqs = entry.data.faqs ?? [];
+const forecastBox = shared.forecastBox;
 const crumbs = [
   { name: 'Home', href: '/' },
   { name: 'Areas', href: '/locations/' },
   { name: entry.data.town, href: `/locations/${entry.id}/` },
+];
+const extraLd = [
+  serviceNode(`${entry.data.town} short-let management`, 'Local short-let management', `/locations/${entry.id}/`),
+  ...(faqs.length > 0 ? [faqNode(faqs)] : []),
 ];
 ---
 
@@ -27,13 +36,40 @@ const crumbs = [
   description={entry.data.description}
   lede={entry.data.intro}
   crumbs={crumbs}
-  extraLd={[serviceNode(`${entry.data.town} short-let management`, 'Local short-let management', `/locations/${entry.id}/`)]}
+  extraLd={extraLd}
 >
   <Content />
+  {faqs.length > 0 && (
+    <>
+      <h2>{entry.data.town} questions landlords ask</h2>
+      {faqs.map((faq) => (
+        <>
+          <h3>{faq.question}</h3>
+          <p>{faq.answer}</p>
+        </>
+      ))}
+    </>
+  )}
+  <h2>Ask about a property in {entry.data.town}</h2>
+  <p>Send the postcode with a free revenue projection. We will tell you if we can look after the home properly.</p>
+  <form class="forecast-pill town-forecast" action="/free-revenue-forecast/" method="get">
+    <label class="field pill-field">
+      <span class="visually-hidden">{forecastBox.fieldLabel}</span>
+      <svg class="pill-icon" width="22" height="22" viewBox="0 0 24 24" aria-hidden="true" focusable="false">
+        <path d="M12 21s-6.5-5.9-6.5-11a6.5 6.5 0 0 1 13 0c0 5.1-6.5 11-6.5 11Z" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round" />
+        <circle cx="12" cy="10" r="2.3" fill="none" stroke="currentColor" stroke-width="1.7" />
+      </svg>
+      <input name="postcode" required autocomplete="postal-code" placeholder={forecastBox.fieldPlaceholder} />
+    </label>
+    <button class="btn btn-enquiry" type="submit">{forecastBox.button}</button>
+  </form>
   <h2>{areasPage?.data.otherTownsHeading ?? 'Other towns'}</h2>
   <p>
-    <a href="/locations/milton-keynes/">Milton Keynes</a>,
-    <a href="/locations/bedford/">Bedford</a>,
-    <a href="/locations/northampton/">Northampton</a>.
+    {otherTowns.map((location, index) => (
+      <>
+        {index > 0 && (index === otherTowns.length - 1 ? ' and ' : ', ')}
+        <a href={`/locations/${location.id}/`}>{location.data.town}</a>
+      </>
+    ))}.
   </p>
 </PageShell>

@@ -24,6 +24,14 @@ const locations = defineCollection({
     description: z.string(),
     intro: z.string(),
     order: z.number(),
+    faqs: z
+      .array(
+        z.object({
+          question: z.string(),
+          answer: z.string(),
+        }),
+      )
+      .default([]),
   }),
 });
 

@@ -1551,6 +1551,13 @@ collections:
       - { label: Meta description, name: description, widget: text }
       - { label: Intro, name: intro, widget: text }
       - { label: Order, name: order, widget: number }
+      - label: Town FAQs
+        name: faqs
+        widget: list
+        required: false
+        fields:
+          - { label: Question, name: question, widget: string }
+          - { label: Answer, name: answer, widget: text }
       - { label: Body, name: body, widget: markdown }
   - name: faqs
     label: FAQs

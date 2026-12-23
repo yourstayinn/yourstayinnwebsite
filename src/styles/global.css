@@ -1189,6 +1189,14 @@ textarea {
   margin-top: 2rem;
 }
 
+.rich h3 {
+  margin-top: 1.35rem;
+}
+
+.town-forecast {
+  margin: 1rem 0 1.5rem;
+}
+
 .rich ul,
 .rich ol {
   margin: 0 0 1rem;
@@ -1416,7 +1424,7 @@ body {
   }
 
   .area-grid {
-    grid-template-columns: 1fr 1fr 1fr;
+    grid-template-columns: 1fr 1fr;
   }
 }
 
