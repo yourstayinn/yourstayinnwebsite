@@ -1,6 +1,6 @@
 # YourStayInn
 
-YourStayInn Ltd is a short-let and serviced accommodation management company serving landlords within about 45 minutes of Milton Keynes, including Bedford, Northampton and Luton.
+YourStayInn Ltd is a short-let and serviced accommodation management company serving landlords in Milton Keynes, Bedford, Northampton, Luton and surrounding areas.
 
 - Home: https://yourstayinn.com/
 - Airbnb management: https://yourstayinn.com/airbnb-management/

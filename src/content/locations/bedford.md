@@ -28,7 +28,7 @@ Parking, a usable kitchen and a quiet enough bedroom matter as much as the postc
 
 ## How management works in Bedford
 
-Listing, pricing, guest communication, cleans and a monthly payout. The same written agreement as our other towns. If the home is too far for us to service properly, the forecast will say that. About 45 minutes from Milton Keynes is a guide, not a line on a map.
+Listing, pricing, guest communication, cleans and a monthly payout. The same written agreement as our other towns. If the home is too far for us to service properly, the forecast will say that. Send the postcode and we will confirm coverage.
 
 Read [what full-service management includes](/guides/what-full-service-management-includes/), [how it works](/how-it-works/) and [our services](/services/). Hands-off management means we run the day-to-day calendar, guest messages and changeovers. You receive one statement and payout each month.
 

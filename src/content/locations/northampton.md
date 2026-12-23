@@ -9,7 +9,7 @@ faqs:
   - question: "Does Silverstone race week mean my Northampton property will book?"
     answer: "No. Silverstone is in the county, not in the town, and race weeks change demand for some properties nearby. That is not a promise for every street. The forecast is about your home."
   - question: "Do you manage homes across Northampton, not only the town centre?"
-    answer: "Yes, where a forecast says we can service the property properly. About 45 minutes from Milton Keynes is a guide, not a line on a map. Send the postcode."
+    answer: "Yes, where a forecast says we can service the property properly. Send the postcode and we will confirm coverage."
   - question: "My property is let to a tenant. Can I switch later?"
     answer: "Yes. Tell us when the tenancy ends and we will plan the switch with you, so the home can be prepared once it is available."
   - question: "Do I need consent before offering short stays in Northampton?"
@@ -28,7 +28,7 @@ A home that is hard to reach from the M1, or that has no practical parking, may 
 
 ## How management works here
 
-Listing, pricing, guest communication, cleans and a monthly payout. The same written agreement as our other towns. If the home is too far for us to service properly, the forecast will say that. About 45 minutes from Milton Keynes is a guide, not a line on a map.
+Listing, pricing, guest communication, cleans and a monthly payout. The same written agreement as our other towns. If the home is too far for us to service properly, the forecast will say that. Send the postcode and we will confirm coverage.
 
 Read [what full-service management includes](/guides/what-full-service-management-includes/), [how it works](/how-it-works/) and [our services](/services/). Hands-off management means we run the calendar, guest messages, cleans and maintenance coordination. You receive one statement and payout each month.
 
