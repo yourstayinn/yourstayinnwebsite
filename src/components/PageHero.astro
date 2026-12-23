@@ -7,11 +7,12 @@ interface Props {
   title: string;
   lede: string;
   crumbs: Crumb[];
+  compact?: boolean;
 }
-const { title, lede, crumbs } = Astro.props;
+const { title, lede, crumbs, compact = false } = Astro.props;
 ---
 
-<header class="page-hero">
+<header class:list={['page-hero', { 'page-hero-compact': compact }]}>
   <div class="wrap">
     <nav aria-label="Breadcrumb">
       <ol class="crumbs">

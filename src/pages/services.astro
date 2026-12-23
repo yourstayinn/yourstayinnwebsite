@@ -4,6 +4,7 @@ import Photo from '../components/Photo.astro';
 import HowItWorks from '../components/HowItWorks.astro';
 import LandlordFaqs from '../components/LandlordFaqs.astro';
 import ForecastStart from '../components/ForecastStart.astro';
+import AreasStrip from '../components/AreasStrip.astro';
 import { faqNode, serviceNode } from '../lib/seo';
 import { pages } from '../lib/content';
 import apartment from '../assets/placeholders/apartment.jpg';
@@ -66,6 +67,7 @@ const serviceLd = serviceNode(
             <p>{copy.directBookings.exampleText}</p>
           </aside>
           <p class="direct-note">{copy.directBookings.note}</p>
+          <p class="service-more"><a href="/direct-bookings/">More about direct bookings</a></p>
         </div>
         <div class="direct-why">
           <h3>{copy.directBookings.reasonsHeading}</h3>
@@ -87,10 +89,12 @@ const serviceLd = serviceNode(
       <h2 id="services-heading">{copy.ourServices.heading}</h2>
       <p class="lede">{copy.ourServices.lede}</p>
       <div class="card-grid three">
-        {copy.ourServices.cards.map((item) => (
+        {copy.ourServices.cards.map((item, index) => (
           <article class="card service-card">
             <h3>{item.title}</h3>
             <p>{item.text}</p>
+            {index === 0 && <p class="service-more"><a href="/airbnb-management/">Airbnb management</a></p>}
+            {index === 1 && <p class="service-more"><a href="/serviced-accommodation-management/">Serviced accommodation management</a></p>}
           </article>
         ))}
       </div>
@@ -119,6 +123,12 @@ const serviceLd = serviceNode(
     buttonHref="#where-is-the-property"
     headingId="how-heading"
   />
+  <div class="wrap service-related">
+    <p><a href="/how-it-works/">How short-let management works</a></p>
+    <p><a href="/management-fees/">How management fees are agreed</a></p>
+  </div>
+
+  <AreasStrip />
 
   <LandlordFaqs
     heading={pages.home.faqs.heading}

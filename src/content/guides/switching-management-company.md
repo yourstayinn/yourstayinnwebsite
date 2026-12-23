@@ -16,7 +16,7 @@ Moving manager is ordinary. Doing it in a rush is how calendars get double booke
 - Ask who owns the listing photos and the guest reviews on the platform accounts.
 - List future stays that are already paid, and who holds that money.
 - Confirm who tells current guests about the change of host.
-- Check whether platform accounts are in your name or the company's.
+- Check whether platform accounts are in your name or the company’s.
 
 ## What we need from you
 

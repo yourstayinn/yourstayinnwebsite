@@ -12,7 +12,7 @@ A direct booking is a stay arranged with the host or the manager, rather than on
 
 ## Why owners care
 
-The stay is not dependent on one platform's ranking. You also are not paying that platform's commission on that particular booking. Repeat guests are easier to look after because the property is already known to them.
+The stay is not dependent on one platform’s ranking. You also are not paying that platform’s commission on that particular booking. Repeat guests are easier to look after because the property is already known to them.
 
 ## How a guest books
 

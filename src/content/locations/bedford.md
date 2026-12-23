@@ -7,7 +7,7 @@ intro: "Bedford is a county town with direct rail towards London, a hospital, an
 order: 2
 ---
 
-Bedford's rental market is smaller than Milton Keynes and easier to talk about in local terms: a town centre, residential streets, rail links, and employers and projects in the wider borough. Cranfield, with its university and technology work, sits nearby and brings people who need a furnished place for more than a weekend.
+Bedford’s rental market is smaller than Milton Keynes and easier to talk about in local terms: a town centre, residential streets, rail links, and employers and projects in the wider borough. Cranfield, with its university and technology work, sits nearby and brings people who need a furnished place for more than a weekend.
 
 ## Who the stays suit
 

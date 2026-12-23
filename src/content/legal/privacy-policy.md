@@ -34,7 +34,7 @@ We do not sell your information and we do not use it for marketing unless you ha
 ## Who we share it with
 
 - **Netlify, Inc.** hosts this website and processes form submissions on our behalf. Netlify may store submissions in the United States.
-- **Google Workspace** delivers form notifications to hello@yourstayinn.com, because the domain's email is handled by Google.
+- **Google Workspace** delivers form notifications to hello@yourstayinn.com, because the domain’s email is handled by Google.
 - **WhatsApp (Meta)** processes messages you choose to send us on WhatsApp, under its own privacy notice.
 - **Property owners or accommodation partners**, only where needed to arrange a stay you have asked us about, and only the details they need.
 
@@ -50,7 +50,7 @@ We keep enquiries for as long as we need to respond and keep a record of the con
 
 You can ask us for a copy of your information, to correct it, to delete it, to restrict or object to how we use it, or to move it to another provider. Email hello@yourstayinn.com and we will respond within one month.
 
-If you are unhappy with how we have handled your information, please tell us first. You can also complain to the Information Commissioner's Office at ico.org.uk or on 0303 123 1113.
+If you are unhappy with how we have handled your information, please tell us first. You can also complain to the Information Commissioner’s Office at ico.org.uk or on 0303 123 1113.
 
 ## Cookies
 

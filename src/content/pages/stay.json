@@ -119,11 +119,11 @@
       "flexibleDetailsLabel": "Flexible dates details (optional)",
       "locationPlaceholder": "For example, a town, city or postcode anywhere in the UK",
       "locationLabel": "Preferred location or postcode",
-      "onBehalfLabel": "I'm booking on behalf of someone else"
+      "onBehalfLabel": "I’m booking on behalf of someone else"
     }
   },
   "seo": {
     "title": "Furnished Accommodation for Work & Relocation | YourStayInn",
-    "description": "Enquire about furnished accommodation anywhere in the UK for business travel, contractor stays, relocations or insurance bookings. We search our nationwide property network for suitable options."
+    "description": "Enquire about furnished accommodation anywhere in the UK for business, contractor, relocation or insurance stays. We search our network for options."
   }
 }

@@ -4,10 +4,13 @@
     {
       "heading": "Services",
       "links": [
-        "Direct bookings",
         "Our services",
-        "What we handle",
+        "Airbnb management",
+        "Serviced accommodation management",
+        "Direct bookings",
         "How it works",
+        "Management fees",
+        "Areas we cover",
         "Landlord FAQs"
       ]
     },
@@ -36,6 +39,7 @@
   "legalLinks": [
     "Privacy Policy",
     "Terms of Service",
-    "Cookie Policy"
+    "Cookie Policy",
+    "Accessibility"
   ]
 }

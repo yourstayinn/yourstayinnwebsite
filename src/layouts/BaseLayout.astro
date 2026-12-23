@@ -72,7 +72,7 @@ const ld = jsonLdScript(graph);
     <meta property="og:url" content={canonical} />
     <meta property="og:image" content={`${site.siteUrl}/og-default.png`} />
     <meta property="og:image:width" content="1200" />
-    <meta property="og:image:height" content="1200" />
+    <meta property="og:image:height" content="630" />
     <meta property="og:image:alt" content="YourStayInn" />
     <meta name="twitter:card" content="summary_large_image" />
     <meta name="twitter:title" content={title} />
@@ -81,7 +81,7 @@ const ld = jsonLdScript(graph);
     <slot name="head" />
     <script type="application/ld+json" set:html={ld} />
   </head>
-  <body>
+  <body class:list={[{ 'no-mobile-bar': !showMobileBar }]}>
     <CookieConsent />
     <Header />
     <main id="main">

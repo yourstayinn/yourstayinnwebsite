@@ -7,7 +7,7 @@ intro: "Northampton is a county town on the M1, with logistics, a university and
 order: 3
 ---
 
-Northampton's short-stay demand is tied to work as much as to weekends. Distribution and other employment along the M1 bring contractors. The university and the general hospital bring their own visitors. Silverstone is in the county, not in the town, and race weeks change demand for some properties nearby.
+Northampton’s short-stay demand is tied to work as much as to weekends. Distribution and other employment along the M1 bring contractors. The university and the general hospital bring their own visitors. Silverstone is in the county, not in the town, and race weeks change demand for some properties nearby.
 
 ## How management works here
 
