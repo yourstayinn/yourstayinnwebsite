@@ -23,25 +23,16 @@ const values = {
   title={copy.seo.title}
   description={copy.seo.description}
   crumbs={crumbs}
+  showMobileBar={false}
 >
   <PageHero
     title={copy.hero.heading}
     lede={copy.hero.lede}
     crumbs={crumbs}
+    compact
   />
-  <section class="section forecast-page" aria-label="Request your forecast">
+  <section class="section forecast-page" id="forecast-form" aria-label="Request your forecast">
     <div class="wrap forecast-layout">
-      <aside class="forecast-aside">
-        <h2>{copy.howItWorks.heading}</h2>
-        <ol class="forecast-points">
-          {copy.howItWorks.points.map((point) => (
-            <li>
-              <h3>{point.title}</h3>
-              <p>{point.text}</p>
-            </li>
-          ))}
-        </ol>
-      </aside>
       <div class="forecast-main">
       <div class="form-card">
         <p class="carried" data-carried hidden></p>
@@ -64,6 +55,17 @@ const values = {
         }
       </script>
       </div>
+      <aside class="forecast-aside">
+        <h2>{copy.howItWorks.heading}</h2>
+        <ol class="forecast-points">
+          {copy.howItWorks.points.map((point) => (
+            <li>
+              <h3>{point.title}</h3>
+              <p>{point.text}</p>
+            </li>
+          ))}
+        </ol>
+      </aside>
     </div>
   </section>
 </BaseLayout>

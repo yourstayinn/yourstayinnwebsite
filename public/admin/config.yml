@@ -979,6 +979,9 @@ collections:
               - label: Send button
                 name: submitButton
                 widget: string
+              - label: Reassurance line under the send button
+                name: reassurance
+                widget: text
           - label: Search results (not shown on the page)
             name: seo
             widget: object
@@ -1284,7 +1287,7 @@ collections:
             name: mobileMenu
             widget: list
             collapsed: false
-            hint: Services, Guides, About, Book Your Stay, FAQs, Contact. Wording only.
+            hint: Services, Guides, About, Book Your Stay, Areas we cover, FAQs, Contact. Wording only.
             allow_add: false
             allow_remove: false
             allow_reorder: false
@@ -1349,7 +1352,7 @@ collections:
             name: legalLinks
             widget: list
             collapsed: false
-            hint: Privacy Policy, Terms of Service, Cookie Policy. Wording only.
+            hint: Privacy Policy, Terms of Service, Cookie Policy, Accessibility. Wording only.
             allow_add: false
             allow_remove: false
             allow_reorder: false

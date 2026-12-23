@@ -13,7 +13,7 @@ A short let fails more often on permission than on paint colour. Before photogra
 ## Consents to ask about
 
 - Mortgage or lender: does the loan allow short stays?
-- Leasehold: does the lease restrict Airbnb-style use, or require the freeholder's consent?
+- Leasehold: does the lease restrict Airbnb-style use, or require the freeholder’s consent?
 - Insurance: is a standard home policy enough, or do you need a policy that covers paying guests?
 - Planning: your council decides whether a change of use needs permission. Ask them. Do not rely on a neighbouring street as proof.
 - Safety: gas, electrics and fire precautions for paying guests. GOV.UK publishes guidance for holiday lets in England. Follow the current page, not a summary from a forum.

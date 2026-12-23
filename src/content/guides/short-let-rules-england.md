@@ -12,7 +12,7 @@ This note records public guidance as at 3 December 2026. Rules change. It is not
 
 ## Short-term lets registration
 
-GOV.UK's page "Letting out a self-catering holiday home in England", reviewed on 2 October 2026, says a mandatory national registration scheme for short-term lets is expected to begin in March 2027. It was not in force when this guide was written. The fee, the portal and the penalties had not been published as operating rules. The power sits in section 228 of the Levelling-up and Regeneration Act 2023.
+GOV.UK’s page "Letting out a self-catering holiday home in England", reviewed on 2 October 2026, says a mandatory national registration scheme for short-term lets is expected to begin in March 2027. It was not in force when this guide was written. The fee, the portal and the penalties had not been published as operating rules. The power sits in section 228 of the Levelling-up and Regeneration Act 2023.
 
 Do not assume you can register today. Check the GOV.UK page before you act.
 

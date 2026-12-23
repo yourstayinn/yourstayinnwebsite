@@ -8,7 +8,7 @@ category: setup
 author: YourStayInn
 ---
 
-Full service means you are not the person turning the property around between guests. YourStayInn's version of that includes:
+Full service means you are not the person turning the property around between guests. YourStayInn’s version of that includes:
 
 - Pricing and updates to the listing
 - Photographs and listing copy, or use of photos you supply

@@ -9,7 +9,7 @@ const year = new Date().getFullYear();
 
 // Link destinations are fixed here; the wording comes from src/content/shared/footer.json.
 const columnHrefs = [
-  ['/services/#direct-bookings', '/services/#our-services', '/services/#what-we-handle', '/services/#how-it-works', '/services/#faqs'],
+  ['/services/', '/airbnb-management/', '/serviced-accommodation-management/', '/direct-bookings/', '/how-it-works/', '/management-fees/', '/locations/', '/faqs/'],
   ['/stay/#what-we-arrange', '/stay/#property-network', '/stay/#how-it-works', '/stay/#reviews', '/stay/#booking-enquiry'],
   ['/about/', '/guides/', '/contact/'],
 ];
@@ -17,7 +17,7 @@ const columns = copy.columns.map((column, columnIndex) => ({
   heading: column.heading,
   links: (columnHrefs[columnIndex] ?? []).map((href, linkIndex) => ({ label: column.links[linkIndex] ?? '', href })),
 }));
-const legalHrefs = ['/privacy-policy/', '/terms-of-service/', '/cookie-policy/'];
+const legalHrefs = ['/privacy-policy/', '/terms-of-service/', '/cookie-policy/', '/accessibility/'];
 
 // Social icons are always visible. A filled URL in site.json (socials.*) turns that icon into a link.
 // An empty URL stays a non-linked span so the icons look final before the profiles exist.

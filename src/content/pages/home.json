@@ -15,7 +15,7 @@
     "imageAlt": "Sunlit living room with a tan sofa, pale chairs and a large window."
   },
   "whySwitch": {
-    "heading": "Why Landlords are Switching",
+    "heading": "Why landlords are switching",
     "paragraphs": [
       "With the costs of owning a rental rising and private tenancy rules changing in England, many landlords are taking a fresh look at how they let their properties. Short lets and serviced accommodation give you more control over your property, with the potential to earn more than a standard tenancy.",
       "YourStayInn is based near Bedford and Milton Keynes and helps landlords across the UK with the day-to-day running of their short lets. If you’re wondering what your property could earn, start with a free revenue estimate."
@@ -53,7 +53,7 @@
         "managed": "We run everything day to day. You receive one clear monthly statement and payout"
       }
     ],
-    "footnote": "Short-term letting isn't right for every property. Your Free Revenue Projection will show whether it suits yours, and we'll tell you honestly if it doesn't.",
+    "footnote": "Short-term letting isn’t right for every property. Your Free Revenue Projection will show whether it suits yours, and we’ll tell you honestly if it doesn’t.",
     "button": "Get My Free Revenue Projection"
   },
   "included": {
@@ -73,8 +73,8 @@
         "text": "We adjust your nightly rates based on local demand, events and time of year. "
       },
       {
-        "title": "Guest Communication",
-        "text": "We answer enquiries, share check-in details. Our team is available 24/7 while their stay is underway."
+        "title": "Guest communication",
+        "text": "We answer enquiries and share check-in details. Our team is available 24/7 while their stay is underway."
       },
       {
         "title": "Professional cleaning ",
@@ -86,7 +86,7 @@
       },
       {
         "title": "Maintenance & Repairs",
-        "text": "We coordinate repairs when issues arise. You don't field the calls yourself."
+        "text": "We coordinate repairs when issues arise. You don’t field the calls yourself."
       },
       {
         "title": "Owner Updates & Monthly Payouts",
@@ -99,11 +99,11 @@
     "steps": [
       {
         "title": "Request your free revenue projection",
-        "text": "We run through your properties projected income, from the guests type to the demand in your area. You’ll get a clear projection of what it could earn and what it would cost to run. "
+        "text": "We run through your property’s projected income, from the type of guest to the demand in your area. You’ll get a clear projection of what it could earn and what it would cost to run. "
       },
       {
         "title": "Onboarding Call",
-        "text": "Once you’re happy with the figures, we’ll talk through your property and how you’d like us to manage it. When we’re clear on how we can best help, we'll agree the terms together."
+        "text": "Once you’re happy with the figures, we’ll talk through your property and how you’d like us to manage it. When we’re clear on how we can best help, we’ll agree the terms together."
       },
       {
         "title": "We prepare and launch the listing",
@@ -128,7 +128,7 @@
         "answer": "We agree a launch date with you after the projection and the written agreement. Typically we aim to go live within 7-10 working days of signing."
       },
       {
-        "question": "Do I need my lender's or freeholder's permission?",
+        "question": "Do I need my lender’s or freeholder’s permission?",
         "answer": "Some mortgages and leases require consent before you can offer short stays. We’ll go through any consent requirements with you before launch. "
       },
       {

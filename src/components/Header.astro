@@ -5,12 +5,13 @@ import { shared } from '../lib/content';
 
 const copy = shared.header;
 const navHrefs = ['/services/', '/guides/', '/about/', '/stay/'];
-const mobileHrefs = ['/services/', '/guides/', '/about/', '/stay/', '/faqs/', '/contact/'];
+const mobileHrefs = ['/services/', '/guides/', '/about/', '/stay/', '/locations/', '/faqs/', '/contact/'];
 
 const path = Astro.url.pathname;
 const onStay = path === '/stay/' || path === '/stay';
+const onForecast = path === '/free-revenue-forecast/' || path === '/free-revenue-forecast';
 const current = (href: string) => (href === '/' ? path === '/' : path === href || path.startsWith(href));
-const ctaHref = onStay ? '#booking-enquiry' : '/#start-forecast';
+const ctaHref = onStay ? '#booking-enquiry' : onForecast ? '#forecast-form' : '/#start-forecast';
 const ctaLabel = onStay ? 'Book your stay' : '';
 ---
 

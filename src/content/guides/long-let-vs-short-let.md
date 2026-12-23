@@ -1,5 +1,5 @@
 ---
-title: "Long let or short let: a landlord's checklist"
+title: "Long let or short let: a landlord’s checklist"
 seoTitle: "Long let or short let: a checklist | YourStayInn"
 description: "A practical checklist for landlords comparing a standard tenancy with professionally managed short letting. No income promises."
 pubDate: 2026-12-03

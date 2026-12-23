@@ -61,6 +61,7 @@ const bedrooms = values.bedrooms ?? '';
   <div class="form-nav">
     <button class="btn btn-enquiry" type="submit">{copy.submitButton}</button>
   </div>
+  {copy.reassurance && <p class="form-reassurance">{copy.reassurance}</p>}
   <p class="form-error" data-forecast-error hidden role="alert"></p>
 </form>
 

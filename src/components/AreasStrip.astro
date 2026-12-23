@@ -1,0 +1,22 @@
+---
+import { getCollection, getEntry } from 'astro:content';
+
+const locations = (await getCollection('locations')).sort((a, b) => a.data.order - b.data.order);
+const areas = await getEntry('morePages', 'areas');
+if (!areas) throw new Error('Missing page content: areas');
+---
+
+<section class="section areas-strip" aria-labelledby="areas-strip-heading">
+  <div class="wrap">
+    <h2 id="areas-strip-heading">{areas.data.title}</h2>
+    <p class="lede">{areas.data.lede}</p>
+    <ul class="areas-strip-list">
+      {locations.map((location) => (
+        <li>
+          <a href={`/locations/${location.id}/`}>{location.data.town}</a>
+        </li>
+      ))}
+      <li><a href="/locations/">See all areas</a></li>
+    </ul>
+  </div>
+</section>
