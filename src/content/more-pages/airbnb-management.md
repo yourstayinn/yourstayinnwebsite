@@ -19,7 +19,7 @@ Airbnb management at YourStayInn means the property is professionally looked aft
 
 ## Where we do this
 
-Milton Keynes, Bedford and Northampton, and other homes within about 45 minutes of Milton Keynes if the forecast says we can look after them properly. See the [areas we cover](/locations/).
+Milton Keynes, Bedford, Northampton, Luton and surrounding areas, if the forecast says we can look after the property properly. Send the postcode and we will confirm coverage. See the [areas we cover](/locations/).
 
 ## The forecast
 

@@ -1189,6 +1189,15 @@ textarea {
   margin-top: 2rem;
 }
 
+.rich h3 {
+  margin-top: 1.35rem;
+}
+
+.town-forecast {
+  margin: 1.25rem 0 2rem;
+  max-width: 42rem;
+}
+
 .rich ul,
 .rich ol {
   margin: 0 0 1rem;
@@ -1416,7 +1425,7 @@ body {
   }
 
   .area-grid {
-    grid-template-columns: 1fr 1fr 1fr;
+    grid-template-columns: 1fr 1fr;
   }
 }
 
@@ -1519,7 +1528,8 @@ body {
   margin: 1.75rem 0 0;
 }
 
-.forecast-start .forecast-pill {
+.forecast-start .forecast-pill,
+.town-forecast {
   display: flex;
   flex-direction: column;
   flex-wrap: nowrap;
@@ -1547,7 +1557,7 @@ body {
   color: var(--color-navy);
 }
 
-.forecast-start .forecast-pill input {
+.forecast-pill input {
   flex: 1 1 auto;
   width: 100%;
   min-width: 0;
@@ -1595,7 +1605,8 @@ body {
     grid-template-columns: 1fr;
   }
 
-  .forecast-start .forecast-pill {
+  .forecast-start .forecast-pill,
+  .town-forecast {
     flex-direction: row;
     align-items: center;
     gap: 0.5rem;

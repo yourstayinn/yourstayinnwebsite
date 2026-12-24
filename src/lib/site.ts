@@ -40,4 +40,10 @@ export const areas = [
     county: 'Northamptonshire',
     summary: 'A logistics and university town on the M1, with event demand from the wider county.',
   },
+  {
+    slug: 'luton',
+    town: 'Luton',
+    county: 'Bedfordshire',
+    summary: 'A large town with an international airport, rail links and work-stay demand nearby.',
+  },
 ] as const;

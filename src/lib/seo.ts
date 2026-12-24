@@ -5,6 +5,9 @@ export function canonicalUrl(pathname: string): string {
 }
 
 export function organizationNode() {
+  const sameAs = [site.socials.instagram, site.socials.facebook, site.socials.linkedin]
+    .map((url) => url.trim())
+    .filter(Boolean);
   return {
     '@type': ['Organization', 'ProfessionalService'],
     '@id': `${site.siteUrl}/#organization`,
@@ -17,6 +20,7 @@ export function organizationNode() {
     logo: `${site.siteUrl}${site.logo.onLight}`,
     image: `${site.siteUrl}/og-default.png`,
     areaServed: site.serviceAreas.map((name) => ({ '@type': 'City', name })),
+    ...(sameAs.length > 0 ? { sameAs } : {}),
   };
 }
 
